@@ -268,6 +268,70 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .btn:disabled { filter: grayscale(0.7); opacity: 0.6; cursor: default; transform: none; }
 .shop-hint { margin: 10px 0 0 !important; min-height: 1.3em; font-size: 13px !important; text-align: center; opacity: 0.7; }
 #earned { margin: 0 0 4px; font-weight: 800; }
+
+/* Le compte */
+.avatar-mini {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 15px;
+}
+.avatar-mini[hidden] { display: none; }
+#authTabs[hidden], #authForm[hidden], .or[hidden], .provider[hidden], #signedIn[hidden], #signedOut[hidden], .signup-only[hidden] { display: none; }
+.field { display: block; margin: 0 0 10px; }
+.field span { display: block; margin: 0 0 4px; font-size: 13px; font-weight: 800; }
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid rgba(30, 20, 64, 0.14);
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.field input:focus { outline: none; border-color: var(--ink); }
+.link { display: block; margin: 10px auto 0; padding: 4px; border: none; background: none; font: inherit; font-size: 14px; font-weight: 800; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.link.danger { color: #C2183D; }
+.link[hidden] { display: none; }
+.or { display: flex; align-items: center; gap: 10px; margin: 14px 0; font-size: 13px; font-weight: 800; opacity: 0.55; }
+.or::before, .or::after { content: ""; flex: 1; height: 2px; background: rgba(30, 20, 64, 0.15); border-radius: 2px; }
+.provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin: 0 0 8px;
+  border: 2px solid rgba(30, 20, 64, 0.14);
+  border-radius: 14px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1f1f1f;
+  cursor: pointer;
+}
+.provider svg { width: 22px; height: 22px; }
+.provider.apple { background: #000; border-color: #000; color: #fff; }
+.provider.facebook { background: #1877F2; border-color: #1877F2; color: #fff; }
+.provider:disabled, .btn:disabled { opacity: 0.6; }
+.auth-msg { margin: 10px 0 0 !important; min-height: 1.2em; font-size: 14px !important; font-weight: 700; text-align: center; }
+.auth-msg.error { color: #C2183D; }
+.profile { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.profile .avatar { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); font-size: 24px; font-weight: 900; }
+.profile b { display: block; font-size: 18px; }
+.profile small { display: block; opacity: 0.65; font-size: 13px; word-break: break-all; }
+.owner-badge { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--accent); font-size: 13px; font-weight: 900; white-space: nowrap; }
+.owner-badge[hidden] { display: none; }
 .ios-tip { margin: 10px 0 0 !important; padding: 10px 12px; border-radius: 14px; background: rgba(30, 20, 64, 0.06); font-size: 14px !important; }
 .ios-tip[hidden] { display: none; }
 
@@ -342,6 +406,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 <div id="tools">
   <button class="icon-btn" id="peekBtn" aria-label="Utiliser un coup d'œil" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="badge" id="peekCount">0</span></button>
   <button class="icon-btn" id="shopBtn" aria-label="Boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></button>
+  <button class="icon-btn" id="accountBtn" aria-label="Mon compte" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span class="avatar-mini" id="accountInitial" hidden></span></button>
   <button class="icon-btn" id="soundBtn" aria-label="Couper le son"></button>
   <button class="icon-btn" id="helpBtn" aria-label="Les règles et les modes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.4-1.5 1.2-1.5 2.2v.6"/><circle cx="12" cy="18.6" r="0.6" fill="currentColor"/></svg>
@@ -361,6 +426,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   </div>
   <button class="ghost" id="installBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></svg>Installer sur le téléphone</button>
   <p class="ios-tip" id="iosTip" hidden>Sur iPhone et iPad : touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>Sur l'écran d'accueil</b>.</p>
+  <button class="ghost" id="introAccount" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span id="introAccountText">Se connecter ou créer un compte</span></button>
   <button class="ghost" id="introShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>Boutique<span class="coins" id="introWallet">0 ✨</span></button>
 </section>
 
@@ -380,6 +446,42 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button class="btn lime" id="switchMode">Tryhard</button>
   </div>
   <button class="ghost" id="endShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>Boutique<span class="coins" id="endWallet">0 ✨</span></button>
+</section>
+
+<section class="sheet away" id="account" aria-label="Compte">
+  <div class="shop-head">
+    <h2 id="accountTitle">Ton compte</h2>
+    <button class="icon-btn" id="accountClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="signedOut">
+    <button type="button" class="provider" data-provider="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuer avec Google</button>
+    <button type="button" class="provider apple" data-provider="apple"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.29-.88-2.3-3.48zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.56-1.21z"/></svg>Continuer avec Apple</button>
+    <button type="button" class="provider facebook" data-provider="facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.03.28-1.73 1.76-1.73z"/></svg>Continuer avec Facebook</button>
+    <div class="or" id="orLine"><span>ou avec ton adresse mail</span></div>
+    <div class="tabs" id="authTabs">
+      <button type="button" data-mode="login" class="on">Connexion</button>
+      <button type="button" data-mode="signup">Créer un compte</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label class="field signup-only" hidden><span>Pseudo</span><input id="authName" maxlength="20" autocomplete="nickname" placeholder="Ton nom dans le jeu"></label>
+      <label class="field"><span>Adresse mail</span><input type="email" id="authEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+      <label class="field"><span>Mot de passe</span><input type="password" id="authPassword" autocomplete="current-password" minlength="6"></label>
+      <button class="btn lime wide" type="submit" id="authSubmit">Se connecter</button>
+      <button type="button" class="link" id="forgotBtn">Mot de passe oublié ?</button>
+    </form>
+    <p class="auth-msg" id="authMsg" role="status"></p>
+  </div>
+  <div id="signedIn" hidden>
+    <div class="profile">
+      <span class="avatar" id="avatar">?</span>
+      <div><b id="profileName"></b><small id="profileEmail"></small></div>
+      <span class="owner-badge" id="ownerBadge" hidden>Créateur</span>
+    </div>
+    <p class="soft" id="syncText"></p>
+    <button class="ghost" id="signOutBtn">Se déconnecter</button>
+    <button type="button" class="link danger" id="deleteBtn">Supprimer mon compte</button>
+    <p class="auth-msg" id="authMsg2" role="status"></p>
+  </div>
 </section>
 
 <section class="sheet shop away" id="shop" aria-label="Boutique">
@@ -461,6 +563,22 @@ const SHOP = {
     { id: "boost", name: "Aura x2", price: 1500, icon: "⚡", boosts: 1,
       about: "Ta prochaine partie rapporte deux fois plus d'aura." },
   ],
+};
+
+// ===== LES COMPTES · la configuration de ton projet Firebase =====
+// Console Firebase → Paramètres du projet → Tes applications → Configuration du SDK.
+// Ces informations peuvent être publiques : ce sont les règles Firebase qui protègent les données.
+// Laisse firebase: null pour jouer sans comptes.
+const ACCOUNTS = {
+  firebase: {
+    apiKey: "AIzaSyB8YbtSeX5mzEQb735pgubSKFoEe-uYr7s",
+    authDomain: "memory-3d.firebaseapp.com",
+    projectId: "memory-3d",
+    storageBucket: "memory-3d.firebasestorage.app",
+    messagingSenderId: "571544500467",
+    appId: "1:571544500467:web:b01d5eee21c04bb4f41f86",
+  },
+  providers: ["email", "google"],   // ajoute "apple" et "facebook" quand ils sont activés dans Firebase
 };
 
 // ===== Ne touche pas en dessous, sauf pour ton défi d'une ligne
@@ -2743,8 +2861,8 @@ function showSound() {
   button.setAttribute("aria-label", soundOn ? "Couper le son" : "Remettre le son");
 }
 function showScreen(name) {
-  if (name === "intro") { document.querySelector("#introWallet").textContent = fmt(bank.aura) + " ✨"; }
-  ["intro", "end", "shop"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
+  if (name === "intro") { document.querySelector("#introWallet").textContent = walletText() + " ✨"; }
+  ["intro", "end", "shop", "account"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
   document.querySelector("#hud").classList.toggle("on", name === null);
   document.querySelector("#tools").classList.toggle("on", name === null);
   const sheet = name ? document.querySelector("#" + name) : null;
@@ -2756,7 +2874,7 @@ function showScreen(name) {
 }
 function showEnd(stars, rank, recordLine, isRecord, earned, boosted) {
   document.querySelector("#earned").textContent = "+" + fmt(earned) + " ✨ dans ta banque" + (boosted ? " (boost x2)" : "");
-  document.querySelector("#endWallet").textContent = fmt(bank.aura) + " ✨";
+  document.querySelector("#endWallet").textContent = walletText() + " ✨";
   document.querySelector("#rank").textContent = rank;
   document.querySelector("#endMoves").textContent = moves;
   document.querySelector("#endTime").textContent = formatTime(seconds);
@@ -2814,20 +2932,46 @@ document.querySelector("#tryhardBtn small").textContent = tryhardPairs + " paire
 // ----- la banque et la boutique -----
 const SAVE_KEY = "memory-boutique";
 const bank = { aura: 0, owned: [], equipped: { cartes: "", tapis: "", mascottes: "" }, peeks: 0, boosts: 0 };
+// Sans compte, la banque est gardée sur l'appareil ; avec un compte, aussi en ligne
+function bankKey() { return currentUser ? SAVE_KEY + "-" + currentUser.uid : SAVE_KEY; }
+function readSaved(key) {
+  try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
+}
+function resetBank() {
+  bank.aura = 0;
+  bank.owned = [];
+  bank.equipped = { cartes: "", tapis: "", mascottes: "" };
+  bank.peeks = 0;
+  bank.boosts = 0;
+}
+// replace = on remplace tout ; sinon on garde le meilleur des deux (plus d'aura, tous les objets)
+function mergeBank(data, replace) {
+  if (!data) { return; }
+  const num = function (v) { return Math.max(0, Number(v) || 0); };
+  bank.aura = replace ? num(data.aura) : Math.max(bank.aura, num(data.aura));
+  bank.owned = Array.from(new Set((replace ? [] : bank.owned).concat(Array.isArray(data.owned) ? data.owned : [])));
+  bank.equipped = Object.assign({ cartes: "", tapis: "", mascottes: "" }, replace ? {} : bank.equipped, data.equipped || {});
+  bank.peeks = replace ? num(data.peeks) : Math.max(bank.peeks, num(data.peeks));
+  bank.boosts = replace ? num(data.boosts) : Math.max(bank.boosts, num(data.boosts));
+}
+function bankData() {
+  return { aura: bank.aura, owned: bank.owned, equipped: bank.equipped, peeks: bank.peeks, boosts: bank.boosts };
+}
 function loadBank() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
-    if (saved) { Object.assign(bank, saved); bank.equipped = Object.assign({ cartes: "", tapis: "", mascottes: "" }, saved.equipped); }
-  } catch (e) { /* pas de sauvegarde, tant pis */ }
+  resetBank();
+  mergeBank(readSaved(bankKey()), true);
 }
 function saveBank() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(bank)); } catch (e) { /* tant pis */ }
+  try { localStorage.setItem(bankKey(), JSON.stringify(bankData())); } catch (e) { /* tant pis */ }
+  pushCloud();
 }
+// Le créateur du jeu a tout, gratuitement
+function walletText() { return ownerMode ? "∞" : fmt(bank.aura); }
 function fmt(n) { return Math.round(n).toLocaleString("fr-FR"); }
 function itemOf(rayon, id) {
   return SHOP[rayon].find(function (it) { return it.id === id; }) || SHOP[rayon][0];
 }
-function isOwned(rayon, item) { return item.price === 0 || bank.owned.indexOf(rayon + ":" + item.id) >= 0; }
+function isOwned(rayon, item) { return ownerMode || item.price === 0 || bank.owned.indexOf(rayon + ":" + item.id) >= 0; }
 // Pose sur la table les cartes, le tapis et la mascotte choisis
 function applyLook(choice) {
   const card = itemOf("cartes", choice.cartes), mat = itemOf("tapis", choice.tapis), pet = itemOf("mascottes", choice.mascottes);
@@ -2893,7 +3037,7 @@ function swatchStyle(rayon, item) {
   return "";
 }
 function renderShop() {
-  document.querySelector("#wallet").textContent = fmt(bank.aura);
+  document.querySelector("#wallet").textContent = walletText();
   document.querySelectorAll("#shopTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === shopTab); });
   const box = document.querySelector("#shopItems");
   box.innerHTML = "";
@@ -2948,6 +3092,10 @@ function updateShopAction() {
   if (shopTab === "bonus") {
     const have = item.peeks ? bank.peeks : bank.boosts;
     hint.textContent = item.about + " Tu en as " + have + ".";
+    if (ownerMode) {
+      button.textContent = "Prendre (gratuit pour toi)";
+      return;
+    }
     button.textContent = missing > 0 ? "Il te manque " + fmt(missing) + " ✨" : "Acheter pour " + fmt(item.price) + " ✨";
     button.disabled = missing > 0;
     return;
@@ -2959,7 +3107,7 @@ function updateShopAction() {
     hint.textContent = "";
   } else if (isOwned(shopTab, item)) {
     button.textContent = "Équiper";
-    hint.textContent = "Tu l'as déjà.";
+    hint.textContent = ownerMode ? "Mode créateur : toute la boutique est à toi." : "Tu l'as déjà.";
   } else {
     button.textContent = missing > 0 ? "Il te manque " + fmt(missing) + " ✨" : "Acheter pour " + fmt(item.price) + " ✨";
     button.disabled = missing > 0;
@@ -2969,8 +3117,10 @@ function updateShopAction() {
 function shopAction() {
   const item = currentItem();
   if (shopTab === "bonus") {
-    if (bank.aura < item.price) { return; }
-    bank.aura -= item.price;
+    if (!ownerMode) {
+      if (bank.aura < item.price) { return; }
+      bank.aura -= item.price;
+    }
     if (item.peeks) { bank.peeks += item.peeks; }
     if (item.boosts) { bank.boosts += item.boosts; }
     celebrateBuy();
@@ -3025,6 +3175,266 @@ document.querySelector("#peekBtn").addEventListener("click", function () {
   updatePeekButton();
   peek();
 });
+
+
+// ----- les comptes (Firebase : mail et mot de passe, Google, Apple, Facebook) -----
+const FIREBASE_VERSION = "10.12.2";
+let fb = null;             // les outils Firebase, une fois chargés
+let currentUser = null;    // le joueur connecté (null = joue sans compte)
+let ownerMode = false;     // vrai seulement pour le créateur du jeu
+let authMode = "login";
+let accountReturn = null;
+let cloudTimer = null;
+let deleteArmed = false;
+const AUTH_ERRORS = {
+  "auth/invalid-email": "Cette adresse mail n'est pas valide.",
+  "auth/missing-email": "Il manque l'adresse mail.",
+  "auth/missing-password": "Il manque le mot de passe.",
+  "auth/weak-password": "Mot de passe trop court : au moins 6 caractères.",
+  "auth/email-already-in-use": "Un compte existe déjà avec cette adresse. Passe sur « Connexion ».",
+  "auth/invalid-credential": "Adresse mail ou mot de passe incorrect.",
+  "auth/invalid-login-credentials": "Adresse mail ou mot de passe incorrect.",
+  "auth/wrong-password": "Adresse mail ou mot de passe incorrect.",
+  "auth/user-not-found": "Aucun compte avec cette adresse. Passe sur « Créer un compte ».",
+  "auth/user-disabled": "Ce compte a été désactivé.",
+  "auth/too-many-requests": "Trop d'essais. Attends un peu avant de réessayer.",
+  "auth/network-request-failed": "Pas de connexion internet.",
+  "auth/popup-closed-by-user": "La fenêtre de connexion a été fermée avant la fin.",
+  "auth/cancelled-popup-request": "",
+  "auth/operation-not-allowed": "Cette façon de se connecter n'est pas encore activée.",
+  "auth/unauthorized-domain": "Ce site n'est pas encore autorisé pour les comptes.",
+  "auth/account-exists-with-different-credential": "Cette adresse est déjà liée à une autre façon de te connecter. Utilise celle-là.",
+  "auth/requires-recent-login": "Pour supprimer ton compte : déconnecte-toi, reconnecte-toi, puis réessaie.",
+};
+function accountsEnabled() {
+  return !!(ACCOUNTS.firebase && ACCOUNTS.firebase.apiKey) && /^https?:$/.test(location.protocol);
+}
+function hasProvider(name) { return ACCOUNTS.providers.indexOf(name) >= 0; }
+function setAuthMsg(text, isError) {
+  [document.querySelector("#authMsg"), document.querySelector("#authMsg2")].forEach(function (el) {
+    el.textContent = text || "";
+    el.classList.toggle("error", !!isError);
+  });
+}
+function showAuthError(e) {
+  const code = e && e.code;
+  const text = code in AUTH_ERRORS ? AUTH_ERRORS[code] : "Ça n'a pas marché (" + (code || "erreur inconnue") + ").";
+  if (text) { setAuthMsg(text, true); }
+}
+function setAuthBusy(on) {
+  document.querySelectorAll("#account button, #account input").forEach(function (el) {
+    if (el.id !== "accountClose") { el.disabled = on; }
+  });
+}
+
+// Charge Firebase (seulement si le jeu est en ligne et qu'un projet est configuré)
+function setupAccounts() {
+  const on = accountsEnabled();
+  document.querySelector("#accountBtn").hidden = !on;
+  document.querySelector("#introAccount").hidden = !on;
+  if (!on) { return; }
+  const social = ["google", "apple", "facebook"].filter(hasProvider);
+  document.querySelectorAll(".provider").forEach(function (b) { b.hidden = !hasProvider(b.dataset.provider); });
+  document.querySelector("#authForm").hidden = !hasProvider("email");
+  document.querySelector("#authTabs").hidden = !hasProvider("email");
+  document.querySelector("#orLine").hidden = !hasProvider("email") || social.length === 0;
+  renderAccount();
+  const base = "https://www.gstatic.com/firebasejs/" + FIREBASE_VERSION + "/";
+  Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")])
+    .then(function (mods) {
+      const app = mods[0].initializeApp(ACCOUNTS.firebase);
+      fb = { A: mods[1], S: mods[2], auth: mods[1].getAuth(app), db: mods[2].getFirestore(app) };
+      fb.auth.languageCode = "fr";
+      fb.A.getRedirectResult(fb.auth).catch(showAuthError);
+      fb.A.onAuthStateChanged(fb.auth, onUser);
+    })
+    .catch(function () {
+      setAuthMsg("Les comptes ne répondent pas (pas d'internet ?). Tu peux jouer sans compte.", true);
+    });
+}
+
+// Quelqu'un se connecte ou se déconnecte
+function onUser(user) {
+  currentUser = user;
+  ownerMode = false;
+  deleteArmed = false;
+  loadBank();
+  refreshBank();
+  renderAccount();
+  if (!user) { return; }
+  const S = fb.S;
+  const mine = S.doc(fb.db, "players", user.uid);
+  Promise.all([
+    S.getDoc(mine),
+    S.getDoc(S.doc(fb.db, "admins", user.uid)).catch(function () { return null; }),
+  ]).then(function (res) {
+    if (currentUser !== user) { return; }
+    ownerMode = !!(res[1] && res[1].exists());
+    if (res[0].exists()) {
+      mergeBank(res[0].data(), false);
+    } else {
+      // nouveau compte : il récupère ce que le joueur avait gagné sans compte sur cet appareil
+      mergeBank(readSaved(SAVE_KEY), false);
+    }
+    saveBank();
+    refreshBank();
+    renderAccount();
+  }).catch(function () {
+    setAuthMsg("Connecté, mais la sauvegarde en ligne ne répond pas.", true);
+  });
+}
+// Envoie la banque en ligne (un peu après le dernier changement)
+function pushCloud() {
+  if (!fb || !currentUser) { return; }
+  const user = currentUser;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(function () {
+    const data = bankData();
+    data.name = user.displayName || "";
+    data.updatedAt = fb.S.serverTimestamp();
+    fb.S.setDoc(fb.S.doc(fb.db, "players", user.uid), data, { merge: true }).catch(function () {});
+  }, 700);
+}
+function refreshBank() {
+  applyLook(bank.equipped);
+  updatePeekButton();
+  document.querySelector("#introWallet").textContent = walletText() + " ✨";
+  document.querySelector("#endWallet").textContent = walletText() + " ✨";
+  if (currentScreen === "shop") { renderShop(); }
+}
+function renderAccount() {
+  const user = currentUser;
+  document.querySelector("#signedOut").hidden = !!user;
+  document.querySelector("#signedIn").hidden = !user;
+  const name = user ? (user.displayName || (user.email || "").split("@")[0] || "Joueur") : "";
+  const initial = document.querySelector("#accountInitial");
+  initial.hidden = !user;
+  initial.textContent = name ? name[0].toUpperCase() : "";
+  document.querySelector("#accountBtn svg").style.display = user ? "none" : "";
+  document.querySelector("#introAccountText").textContent = user ? "Compte : " + name + (ownerMode ? " (créateur)" : "") : "Se connecter ou créer un compte";
+  document.querySelector("#accountTitle").textContent = user ? "Ton compte" : (authMode === "signup" ? "Créer un compte" : "Se connecter");
+  document.querySelectorAll("#authTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.mode === authMode); });
+  document.querySelector(".signup-only").hidden = authMode !== "signup";
+  document.querySelector("#authSubmit").textContent = authMode === "signup" ? "Créer mon compte" : "Se connecter";
+  document.querySelector("#authPassword").setAttribute("autocomplete", authMode === "signup" ? "new-password" : "current-password");
+  document.querySelector("#forgotBtn").hidden = authMode === "signup";
+  document.querySelector("#deleteBtn").textContent = deleteArmed ? "Confirmer : supprimer définitivement" : "Supprimer mon compte";
+  if (user) {
+    document.querySelector("#avatar").textContent = name[0].toUpperCase();
+    document.querySelector("#profileName").textContent = name;
+    document.querySelector("#profileEmail").textContent = user.email || "";
+    document.querySelector("#ownerBadge").hidden = !ownerMode;
+    document.querySelector("#syncText").textContent = ownerMode
+      ? "Mode créateur : toute la boutique est à toi, gratuitement."
+      : "Ta progression est sauvegardée en ligne : tu la retrouves sur tous tes appareils.";
+  }
+}
+function openAccount(from) {
+  accountReturn = from;
+  if (from === null) {
+    if (!playing) { return; }
+    playing = false;
+    clearInterval(clock);
+    clock = null;
+  }
+  setAuthMsg("");
+  deleteArmed = false;
+  renderAccount();
+  sfx.ui();
+  showScreen("account");
+}
+function closeAccount() {
+  sfx.ui();
+  if (accountReturn === null) {
+    playing = true;
+    if (moves > 0 || opened.length > 0) { startClock(); }
+    showScreen(null);
+  } else {
+    showScreen(accountReturn);
+  }
+}
+function submitAuth(e) {
+  e.preventDefault();
+  if (!fb) { setAuthMsg("Les comptes ne sont pas encore prêts. Réessaie dans un instant.", true); return; }
+  const email = document.querySelector("#authEmail").value.trim();
+  const password = document.querySelector("#authPassword").value;
+  const name = document.querySelector("#authName").value.trim();
+  if (!email || !password) { setAuthMsg("Remplis l'adresse mail et le mot de passe.", true); return; }
+  const A = fb.A;
+  setAuthBusy(true);
+  setAuthMsg("Un instant…");
+  const job = authMode === "signup"
+    ? A.createUserWithEmailAndPassword(fb.auth, email, password).then(function (cred) {
+        if (!name) { return null; }
+        return A.updateProfile(cred.user, { displayName: name }).then(function () { renderAccount(); pushCloud(); });
+      })
+    : A.signInWithEmailAndPassword(fb.auth, email, password);
+  job.then(function () {
+    document.querySelector("#authPassword").value = "";
+    setAuthMsg(authMode === "signup" ? "Compte créé, bienvenue !" : "Te revoilà !");
+    sfx.coin();
+    mascotReact("🥳", 1.6);
+  }).catch(showAuthError).finally(function () { setAuthBusy(false); });
+}
+function providerFor(name) {
+  const A = fb.A;
+  if (name === "google") { return new A.GoogleAuthProvider(); }
+  if (name === "facebook") { return new A.FacebookAuthProvider(); }
+  const apple = new A.OAuthProvider("apple.com");
+  apple.addScope("email");
+  apple.addScope("name");
+  apple.setCustomParameters({ locale: "fr" });
+  return apple;
+}
+function signInWith(name) {
+  if (!fb) { setAuthMsg("Les comptes ne sont pas encore prêts. Réessaie dans un instant.", true); return; }
+  const A = fb.A, provider = providerFor(name);
+  setAuthMsg("");
+  // dans l'appli installée sur iPhone, les fenêtres surgissantes marchent mal : on change de page
+  const go = isIOS && isStandalone() ? A.signInWithRedirect : A.signInWithPopup;
+  go(fb.auth, provider).then(function (res) {
+    if (res) { sfx.coin(); mascotReact("🥳", 1.6); }
+  }).catch(function (e) {
+    if (e && e.code === "auth/popup-blocked") { return A.signInWithRedirect(fb.auth, provider); }
+    showAuthError(e);
+  });
+}
+document.querySelector("#authForm").addEventListener("submit", submitAuth);
+document.querySelectorAll("#authTabs button").forEach(function (b) {
+  b.addEventListener("click", function () { authMode = b.dataset.mode; setAuthMsg(""); sfx.ui(); renderAccount(); frameCamera(false); });
+});
+document.querySelectorAll(".provider").forEach(function (b) {
+  b.addEventListener("click", function () { audioReady(); signInWith(b.dataset.provider); });
+});
+document.querySelector("#forgotBtn").addEventListener("click", function () {
+  const email = document.querySelector("#authEmail").value.trim();
+  if (!fb) { return; }
+  if (!email) { setAuthMsg("Écris d'abord ton adresse mail, puis touche « Mot de passe oublié ? ».", true); return; }
+  fb.A.sendPasswordResetEmail(fb.auth, email)
+    .then(function () { setAuthMsg("Si un compte existe avec cette adresse, tu vas recevoir un mail pour changer ton mot de passe."); })
+    .catch(showAuthError);
+});
+document.querySelector("#signOutBtn").addEventListener("click", function () {
+  if (!fb) { return; }
+  fb.A.signOut(fb.auth).then(function () { setAuthMsg("Tu es déconnecté. Ta progression reste dans ton compte."); sfx.ui(); });
+});
+document.querySelector("#deleteBtn").addEventListener("click", function () {
+  if (!fb || !currentUser) { return; }
+  if (!deleteArmed) { deleteArmed = true; renderAccount(); setAuthMsg("Touche encore une fois pour tout effacer : ton compte et ta progression.", true); return; }
+  const user = currentUser;
+  setAuthBusy(true);
+  fb.S.deleteDoc(fb.S.doc(fb.db, "players", user.uid)).catch(function () {})
+    .then(function () { return fb.A.deleteUser(user); })
+    .then(function () {
+      try { localStorage.removeItem(SAVE_KEY + "-" + user.uid); } catch (e) { /* tant pis */ }
+      setAuthMsg("Ton compte a été supprimé.");
+    })
+    .catch(showAuthError)
+    .finally(function () { deleteArmed = false; setAuthBusy(false); renderAccount(); });
+});
+document.querySelector("#accountBtn").addEventListener("click", function () { audioReady(); openAccount(null); });
+document.querySelector("#introAccount").addEventListener("click", function () { audioReady(); openAccount("intro"); });
+document.querySelector("#accountClose").addEventListener("click", closeAccount);
 
 // ----- le dessin de chaque image -----
 let lit, depthProg, spriteProg, pointProg, confettiProg;
@@ -3406,6 +3816,7 @@ function start() {
   document.title = SETTINGS.title;
   loadBank();
   applyLook(bank.equipped);
+  setupAccounts();
   showSound();
   updatePeekButton();
   setLayout(pairCount);

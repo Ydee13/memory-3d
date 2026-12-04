@@ -1,0 +1,25 @@
+// Règles de sécurité Firestore du Memory 3D.
+// À coller dans : Console Firebase → Firestore Database → Règles → Publier.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // La progression de chaque joueur : lui seul peut la lire et la modifier.
+    match /players/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.aura is number
+        && request.resource.data.aura >= 0
+        && request.resource.data.aura < 100000000
+        && request.resource.data.owned is list
+        && request.resource.data.owned.size() < 300;
+    }
+
+    // Les créateurs du jeu (tout gratuit dans la boutique).
+    // Personne ne peut s'y ajouter depuis le jeu : seulement depuis la console Firebase.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

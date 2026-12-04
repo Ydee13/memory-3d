@@ -22,6 +22,16 @@ La 3D (cartes en volume, lumière, ombres, confettis) est dessinée par un petit
 
 Une fois installé, le jeu s'ouvre en plein écran et marche sans internet.
 
+## Les comptes
+
+On peut jouer sans compte (la progression reste sur l'appareil), ou se connecter avec une adresse mail
+et un mot de passe, Google, Apple ou Facebook pour retrouver sa progression partout.
+Les comptes passent par Firebase : la configuration est en haut de `index.html` (`ACCOUNTS`),
+les règles de sécurité sont dans `firestore.rules`, et la page de confidentialité dans `confidentialite.html`.
+
+Le créateur du jeu a toute la boutique gratuitement : son compte est déclaré dans la collection
+`admins` de Firestore, que seule la console Firebase peut modifier.
+
 ## Le modifier
 
 Tout est dans `index.html`, en haut du code :
@@ -39,6 +49,8 @@ Le site se met à jour tout seul à chaque modification envoyée sur la branche 
 | `index.html` | le jeu |
 | `manifest.webmanifest` | le nom, l'icône et les couleurs de l'appli installée |
 | `sw.js` | garde une copie du jeu dans le téléphone pour jouer hors ligne |
+| `firestore.rules` | les règles de sécurité des comptes (à coller dans Firebase) |
+| `confidentialite.html` | la page de confidentialité |
 | `icons/` | les icônes de l'appli |
 
 ---

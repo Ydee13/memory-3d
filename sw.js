@@ -1,7 +1,7 @@
 // Le « service worker » garde une copie du jeu dans le téléphone,
 // pour qu'il marche même sans internet.
 // Si tu modifies les icônes, change le numéro de version ci-dessous.
-const CACHE = "memory-v1";
+const CACHE = "memory-v2";
 const FILES = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const FILES = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
+  "./confidentialite.html",
 ];
 
 self.addEventListener("install", function (event) {
@@ -33,6 +34,8 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   const request = event.request;
   if (request.method !== "GET") { return; }
+  // Les comptes (Firebase) passent directement par internet
+  if (new URL(request.url).origin !== self.location.origin) { return; }
   // La page du jeu : d'abord internet (pour voir tes dernières modifications),
   // et la copie gardée seulement si internet ne répond pas.
   if (request.mode === "navigate") {
