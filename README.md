@@ -65,7 +65,7 @@ Le site se met à jour tout seul à chaque modification envoyée sur la branche 
 | `manifest.webmanifest` | le nom, l'icône et les couleurs de l'appli installée |
 | `sw.js` | garde une copie du jeu dans le téléphone pour jouer hors ligne |
 | `firestore.rules` | les règles de sécurité des comptes, du classement et des battles (à coller dans Firebase) |
-| `paiements/` | la fonction qui donne les étoiles après un paiement Stripe |
+| `paiements/` | le programme qui donne les étoiles et les Pass après un paiement Stripe (`worker.js` pour Cloudflare, gratuit ; `index.js` pour Google Cloud) |
 | `PAIEMENTS.md` | comment brancher les paiements |
 | `confidentialite.html` | la page de confidentialité |
 | `icons/` | les icônes de l'appli |
