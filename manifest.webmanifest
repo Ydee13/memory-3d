@@ -1,0 +1,20 @@
+{
+  "name": "Memory 3D",
+  "short_name": "Memory",
+  "description": "Le Memory en 3D de Professeur Binoclard : retrouve les paires, fais monter ton aura et dépense-la à la boutique.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#CCCCFF",
+  "theme_color": "#CCCCFF",
+  "categories": ["games", "kids", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
