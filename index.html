@@ -406,7 +406,9 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 const SETTINGS = {
   title: "Memory",                          // le titre, imprimé sur le tapis
   emoji: "🤓",                               // la mascotte, debout sur le tapis
-  symbols: ["❀", "✿", "❁", "✾", "⁂", "❋"],  // les six dessins des paires
+  // Les icônes 3D possibles : etoile, coeur, diamant, donut, cube, planete, eclair, glace
+  // (tu peux aussi mettre un emoji, comme "🍕" : il sera dessiné à plat sur la carte)
+  symbols: ["etoile", "coeur", "diamant", "donut", "cube", "planete"],  // les six icônes des paires
   cardBack: "❔",                            // le dessin en relief au dos des cartes
   flipDelay: 800,                           // temps pour voir deux cartes ratées, en ms
   sky: "#CCCCFF",                           // la couleur de la table
@@ -955,6 +957,9 @@ uniform vec4 uRings[4];
 uniform float uRainbow;
 uniform float uDisco;
 uniform float uFinish;
+uniform vec3 uIconColor;
+uniform float uIconMetal;
+uniform float uIconGloss;
 uniform vec3 uFog;
 uniform float uFogNear;
 uniform float uFogFar;
@@ -1110,6 +1115,16 @@ void main() {
     emissive += uAccent * (rim * 0.7 + 0.08 * (1.0 - sym.a * bot)) * uState.x * (0.75 + 0.25 * sin(uTime * 4.0));
     emissive += vec3(1.0, 0.96, 1.0) * rim * uState.z * 0.45;
     hueAmt = top + side * s;
+  } else if (uMaterial == 3) {
+    // ===== une icône 3D, en plastique brillant =====
+    albedo = uIconColor * (0.9 + 0.14 * N.y);
+    gloss = uIconGloss;
+    spec = 0.85;
+    metal = uIconMetal;
+    metalTint = uIconColor;
+    float iconRim = pow(1.0 - max(dot(N, V), 0.0), 2.5);
+    emissive += mix(uIconColor, vec3(1.0), 0.45) * iconRim * 0.35;
+    hueAmt = 0.0;
   } else if (uMaterial == 1) {
     // ===== le tapis en feutrine, avec ses impressions =====
     vec2 uv = vec2(vLocal.x / (2.0 * uHalf.x) + 0.5, vLocal.z / (2.0 * uHalf.z) + 0.5);
@@ -1434,7 +1449,26 @@ function drawAtlas(symbols) {
   ctx.clearRect(0, 0, 1024, 1024);
   symbols.forEach(function (symbol, i) {
     const c = cellOf(i % 15);
-    drawGlyph(ctx, symbol, c[0] * 256 + 128, c[1] * 256 + 128, 150, INK, GLYPH_FONT);
+    const cx = c[0] * 256 + 128, cy = c[1] * 256 + 128;
+    if (ICONS[symbol]) {
+      // sous une icône 3D : une tache de couleur douce, comme un socle
+      const col = srgbOf(ICONS[symbol][0].color);
+      const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, 104);
+      g.addColorStop(0, cssRgb(col, 0.5));
+      g.addColorStop(0.55, cssRgb(col, 0.2));
+      g.addColorStop(1, cssRgb(col, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 104, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = cssRgb(col, 0.55);
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      drawGlyph(ctx, symbol, cx, cy, 150, INK, GLYPH_FONT);
+    }
   });
   // le dos des cartes (case 15) : un cadre et le dessin, en relief
   const ox = 3 * 256, oy = 3 * 256;
@@ -1540,6 +1574,219 @@ function drawPrint() {
   if (printTex) { uploadTexture(printTex, printCanvas, true); } else { printTex = makeTexture(printCanvas, true); }
 }
 
+
+// ----- les icônes 3D des cartes -----
+// Chaque icône est faite d'une ou deux pièces : une forme, une couleur, et sa position sur la carte.
+const ICONS = {
+  etoile: [{ mesh: "star", color: "#FFC21A", metal: 0.35, gloss: 120 }],
+  coeur: [{ mesh: "heart", color: "#FF2E5B" }],
+  diamant: [{ mesh: "gem", color: "#35D6FF", metal: 0.55, gloss: 220 }],
+  donut: [{ mesh: "donut", color: "#FF8A1F", y: 0.26, rx: Math.PI / 2 }],
+  cube: [{ mesh: "cube", color: "#7A4DFF", y: 0.24, rx: 0.55, rz: 0.62 }],
+  planete: [{ mesh: "sphere", color: "#2F5BFF", y: 0.22 }, { mesh: "ring", color: "#FFC21A", y: 0.22, rx: 0.45, rz: -0.3, metal: 0.4, gloss: 140 }],
+  eclair: [{ mesh: "bolt", color: "#14D49A" }],
+  glace: [{ mesh: "cone", color: "#E9A55C", y: 0.02, rx: -0.42 }, { mesh: "scoop", color: "#FF8CC6", y: 0.48, z: -0.2 }],
+};
+const ICON_MESHES = {};
+
+// Oriente chaque triangle vers l'extérieur, puis envoie la forme à la carte graphique
+function orientedMesh(pos, nor, tris) {
+  const idx = [];
+  tris.forEach(function (t) {
+    const a = t[0], b = t[1], c = t[2];
+    const pa = [pos[a * 3], pos[a * 3 + 1], pos[a * 3 + 2]], pb = [pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]], pc = [pos[c * 3], pos[c * 3 + 1], pos[c * 3 + 2]];
+    const n = cross3(sub3(pb, pa), sub3(pc, pa));
+    const m = [nor[a * 3] + nor[b * 3] + nor[c * 3], nor[a * 3 + 1] + nor[b * 3 + 1] + nor[c * 3 + 1], nor[a * 3 + 2] + nor[b * 3 + 2] + nor[c * 3 + 2]];
+    if (dot3(n, m) < 0) { idx.push(a, c, b); } else { idx.push(a, b, c); }
+  });
+  return makeMesh(pos, nor, idx);
+}
+// Découpe un contour (même creux, comme une étoile) en triangles : la méthode des « oreilles »
+function triangulate(pts) {
+  const left = pts.map(function (p, i) { return i; });
+  const tris = [];
+  function cross(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+  function inside(p, a, b, c) { return cross(a, b, p) >= 0 && cross(b, c, p) >= 0 && cross(c, a, p) >= 0; }
+  let guard = 0;
+  while (left.length > 3 && guard++ < 10000) {
+    let cut = false;
+    for (let i = 0; i < left.length; i++) {
+      const a = left[(i + left.length - 1) % left.length], b = left[i], c = left[(i + 1) % left.length];
+      if (cross(pts[a], pts[b], pts[c]) <= 1e-9) { continue; }
+      let blocked = false;
+      for (let k = 0; k < left.length; k++) {
+        const j = left[k];
+        if (j !== a && j !== b && j !== c && inside(pts[j], pts[a], pts[b], pts[c])) { blocked = true; break; }
+      }
+      if (blocked) { continue; }
+      tris.push([a, b, c]);
+      left.splice(i, 1);
+      cut = true;
+      break;
+    }
+    if (!cut) { break; }
+  }
+  if (left.length === 3) { tris.push(left.slice()); }
+  return tris;
+}
+// Une forme plate gonflée, aux bords bien arrondis (étoile, cœur, éclair)
+function makePuffy(outline, depth, bevel, steps) {
+  let pts = outline.map(function (p) { return p.slice(); });
+  let area = 0;
+  for (let i = 0; i < pts.length; i++) { const j = (i + 1) % pts.length; area += pts[i][0] * pts[j][1] - pts[j][0] * pts[i][1]; }
+  if (area < 0) { pts.reverse(); }
+  const minY = Math.min.apply(null, pts.map(function (p) { return p[1]; }));
+  pts = pts.map(function (p) { return [p[0], p[1] - minY + bevel]; });
+  const n = pts.length;
+  const nrm = pts.map(function (p, i) {
+    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
+    const e1 = [p[0] - a[0], p[1] - a[1]], e2 = [b[0] - p[0], b[1] - p[1]];
+    const l1 = Math.hypot(e1[0], e1[1]) || 1, l2 = Math.hypot(e2[0], e2[1]) || 1;
+    const nx = e1[1] / l1 + e2[1] / l2, ny = -e1[0] / l1 - e2[0] / l2;
+    const l = Math.hypot(nx, ny) || 1;
+    return [nx / l, ny / l];
+  });
+  const pos = [], nor = [], tris = [], rings = [];
+  const wall = depth / 2 - bevel;
+  function ring(theta, zc) {
+    const inset = bevel * (1 - Math.cos(theta)), z = zc + bevel * Math.sin(theta);
+    rings.push(pos.length / 3);
+    pts.forEach(function (p, i) {
+      pos.push(p[0] - nrm[i][0] * inset, p[1] - nrm[i][1] * inset, z);
+      nor.push(nrm[i][0] * Math.cos(theta), nrm[i][1] * Math.cos(theta), Math.sin(theta));
+    });
+  }
+  for (let j = 0; j <= steps; j++) { ring(-Math.PI / 2 + (j / steps) * Math.PI / 2, -wall); }
+  for (let j = 0; j <= steps; j++) { ring((j / steps) * Math.PI / 2, wall); }
+  for (let r = 0; r < rings.length - 1; r++) {
+    for (let i = 0; i < n; i++) {
+      const a = rings[r] + i, b = rings[r] + (i + 1) % n, c = rings[r + 1] + i, d = rings[r + 1] + (i + 1) % n;
+      tris.push([a, b, c], [b, d, c]);
+    }
+  }
+  const cap = triangulate(pts.map(function (p, i) { return [p[0] - nrm[i][0] * bevel, p[1] - nrm[i][1] * bevel]; }));
+  const front = rings[rings.length - 1], back = rings[0];
+  cap.forEach(function (t) {
+    tris.push([front + t[0], front + t[1], front + t[2]]);
+    tris.push([back + t[0], back + t[1], back + t[2]]);
+  });
+  return orientedMesh(pos, nor, tris);
+}
+function makeSphere(r, cy, squash) {
+  const pos = [], nor = [], tris = [], seg = 28, rings = 18;
+  for (let j = 0; j <= rings; j++) {
+    const phi = j / rings * Math.PI;
+    for (let i = 0; i <= seg; i++) {
+      const th = i / seg * Math.PI * 2;
+      const nx = Math.sin(phi) * Math.cos(th), ny = Math.cos(phi), nz = Math.sin(phi) * Math.sin(th);
+      pos.push(nx * r, cy + ny * r * squash, nz * r);
+      nor.push(nx, ny / squash, nz);
+    }
+  }
+  for (let j = 0; j < rings; j++) {
+    for (let i = 0; i < seg; i++) {
+      const a = j * (seg + 1) + i, b = a + seg + 1;
+      tris.push([a, b, a + 1], [b, b + 1, a + 1]);
+    }
+  }
+  return orientedMesh(pos, nor, tris);
+}
+function makeTorus(R, r, flat) {
+  const pos = [], nor = [], tris = [], segU = 40, segV = 18;
+  for (let j = 0; j <= segU; j++) {
+    const u = j / segU * Math.PI * 2, cu = Math.cos(u), su = Math.sin(u);
+    for (let i = 0; i <= segV; i++) {
+      const v = i / segV * Math.PI * 2, cv = Math.cos(v), sv = Math.sin(v);
+      pos.push((R + r * cv) * cu, r * sv * flat, (R + r * cv) * su);
+      nor.push(cv * cu, sv / flat, cv * su);
+    }
+  }
+  for (let j = 0; j < segU; j++) {
+    for (let i = 0; i < segV; i++) {
+      const a = j * (segV + 1) + i, b = a + segV + 1;
+      tris.push([a, b, a + 1], [b, b + 1, a + 1]);
+    }
+  }
+  return orientedMesh(pos, nor, tris);
+}
+// Un diamant taillé : des facettes plates qui accrochent la lumière
+function makeGem() {
+  const pos = [], nor = [], tris = [], sides = 8;
+  const center = [0, 0.3, 0];
+  function facet(a, b, c) {
+    let n = norm3(cross3(sub3(b, a), sub3(c, a)));
+    const mid = scale3(add3(add3(a, b), c), 1 / 3);
+    if (dot3(n, sub3(mid, center)) < 0) { const tmp = b; b = c; c = tmp; n = scale3(n, -1); }
+    const k = pos.length / 3;
+    [a, b, c].forEach(function (p) { pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); });
+    tris.push([k, k + 1, k + 2]);
+  }
+  const top = [], girdle = [];
+  for (let i = 0; i < sides; i++) {
+    const a = i / sides * Math.PI * 2, b = a + Math.PI / sides;
+    top.push([Math.cos(b) * 0.13, 0.46, Math.sin(b) * 0.13]);
+    girdle.push([Math.cos(a) * 0.25, 0.34, Math.sin(a) * 0.25]);
+  }
+  const tip = [0, 0.02, 0], table = [0, 0.46, 0];
+  for (let i = 0; i < sides; i++) {
+    const j = (i + 1) % sides;
+    facet(table, top[i], top[j]);
+    facet(top[i], girdle[j], top[j]);
+    facet(girdle[i], girdle[j], top[i]);
+    facet(girdle[i], girdle[j], tip);
+  }
+  return orientedMesh(pos, nor, tris);
+}
+function makeCone(r, h) {
+  const pos = [], nor = [], tris = [], seg = 28;
+  const k = Math.hypot(h, r);
+  for (let i = 0; i <= seg; i++) {
+    const th = i / seg * Math.PI * 2, c = Math.cos(th), s = Math.sin(th);
+    pos.push(0, 0, 0); nor.push(c * h / k, -r / k, s * h / k);
+    pos.push(c * r, h, s * r); nor.push(c * h / k, -r / k, s * h / k);
+  }
+  for (let i = 0; i < seg; i++) { const a = i * 2; tris.push([a, a + 1, a + 3]); }
+  const center = pos.length / 3;
+  pos.push(0, h, 0); nor.push(0, 1, 0);
+  for (let i = 0; i <= seg; i++) {
+    const th = i / seg * Math.PI * 2;
+    pos.push(Math.cos(th) * r, h, Math.sin(th) * r); nor.push(0, 1, 0);
+  }
+  for (let i = 0; i < seg; i++) { tris.push([center, center + 1 + i, center + 2 + i]); }
+  return orientedMesh(pos, nor, tris);
+}
+function buildIcons() {
+  const star = [];
+  for (let k = 0; k < 10; k++) {
+    const a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 === 0 ? 0.29 : 0.125;
+    star.push([Math.cos(a) * r, Math.sin(a) * r]);
+  }
+  const heart = [];
+  for (let i = 0; i < 64; i++) {
+    const t = i / 64 * Math.PI * 2;
+    const sn = Math.sin(t);
+    const hy = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.0165;
+    heart.push([16 * Math.sign(sn) * Math.pow(Math.abs(sn), 2.2) * 0.0165, hy < 0 ? hy * 0.86 : hy]);
+  }
+  const bolt = [[0.05, 0.3], [0.17, 0.3], [0.05, 0.06], [0.16, 0.06], [-0.09, -0.3], [-0.01, -0.03], [-0.13, -0.03]].map(function (p) { return [p[0] * 1.05, p[1] * 1.05]; });
+  ICON_MESHES.star = makePuffy(star, 0.13, 0.045, 4);
+  ICON_MESHES.heart = makePuffy(heart, 0.15, 0.045, 4);
+  ICON_MESHES.bolt = makePuffy(bolt, 0.11, 0.035, 4);
+  ICON_MESHES.gem = makeGem();
+  ICON_MESHES.donut = makeTorus(0.165, 0.085, 1);
+  ICON_MESHES.cube = makeSlab(0.15, 0.15, 0.15, 0.065, 0.055, 4, 4);
+  ICON_MESHES.sphere = makeSphere(0.2, 0, 1);
+  ICON_MESHES.ring = makeTorus(0.31, 0.028, 0.45);
+  ICON_MESHES.cone = makeCone(0.15, 0.44);
+  ICON_MESHES.scoop = makeSphere(0.17, 0, 0.9);
+  Object.keys(ICONS).forEach(function (name) {
+    ICONS[name].forEach(function (part) {
+      part.local = m4compose([0, part.y || 0, part.z || 0], part.rx || 0, 0, part.rz || 0, [1, 1, 1]);
+      part.lin = linOf(part.color);
+    });
+  });
+}
+
 // ----- les cartes -----
 let tileMesh = null;
 let leaving = [];
@@ -1558,6 +1805,8 @@ function createTile(symbol, index, cell) {
     flipAngle: 0, baseYaw: 0, tiltX: 0, tiltZ: 0, lift: 0,
     foundGlow: 0, miss: 0, hoverGlow: 0, lastClack: -1,
     model: new Float32Array(16), normalMat: new Float32Array(9),
+    icon: ICONS[symbol] || null, iconPop: Spring(0, 260, 13), iconSpin: Spring(0, 40, 8),
+    iconPhase: Math.random() * 6.28, iconVisible: false, iconModels: [],
   };
 }
 
@@ -1578,7 +1827,8 @@ function dealTiles(pairTotal) {
   hovered = null;
   focusIndex = -1;
   auraShown = 0;
-  const symbols = SETTINGS.symbols.concat(["✺", "❃"]).slice(0, pairTotal);
+  const extras = ["eclair", "glace", "diamant", "etoile", "✺", "❃"].filter(function (x) { return SETTINGS.symbols.indexOf(x) < 0; });
+  const symbols = SETTINGS.symbols.concat(extras).slice(0, pairTotal);
   drawAtlas(symbols);
   setLayout(pairTotal);
   frameCamera();
@@ -1656,6 +1906,7 @@ function turnTile(t, dir) {
 function celebrateTile(t, order) {
   later(order * 0.09, function () {
     t.py.v += 5.8;
+    t.iconSpin.x -= Math.PI * 2;
     t.baseYaw += Math.PI * 2 * (order === 0 ? 1 : -1);
     t.ry.target = t.baseYaw;
     burst(t);
@@ -1737,6 +1988,26 @@ function finishTile(t, dt) {
   const sxz = 1 + (1 - sq) * 0.35;
   t.model = m4compose([t.px.x, t.py.x, t.pz.x], t.rx.x, t.ry.x, t.rz.x, [s * sxz, s * sq, s * sxz]);
   t.normalMat = normalMatrix(t.model);
+  updateIcon(t, dt);
+}
+// L'icône 3D sort de la carte quand elle est face visible, se balance, et rentre quand on la retourne
+function updateIcon(t, dt) {
+  if (!t.icon) { return; }
+  const faceUp = Math.cos(t.rz.x) < -0.55;
+  if (faceUp && t.iconPop.target === 0) { t.iconSpin.x = -Math.PI * 2; t.iconSpin.v = 0; }
+  t.iconPop.target = faceUp ? 1 : 0;
+  for (let k = 0; k < 2; k++) { stepSpring(t.iconPop, dt / 2); stepSpring(t.iconSpin, dt / 2); }
+  t.iconVisible = t.iconPop.x > 0.01 || t.iconPop.target > 0;
+  if (!t.iconVisible) { return; }
+  const pop = Math.max(0, t.iconPop.x);
+  const sway = (reduceMotion ? 0 : Math.sin(time * 1.6 + t.iconPhase) * 0.45) + t.iconSpin.x;
+  const bob = 0.05 + (reduceMotion ? 0 : Math.sin(time * 2.2 + t.iconPhase) * 0.025);
+  const face = m4mul(t.model, m4compose([0, -TILE.hy, 0], 0, 0, Math.PI, [1, 1, 1]));
+  const m = m4mul(face, m4compose([0, bob, 0], 0, sway, 0, [pop, pop, pop]));
+  t.iconModels = t.icon.map(function (part) {
+    const pm = m4mul(m, part.local);
+    return { model: pm, normal: normalMatrix(pm), part: part };
+  });
 }
 // La carte vitrine : elle tourne en l'air pendant que la boutique est ouverte
 let showcase = null;
@@ -2772,6 +3043,7 @@ function setupGL() {
   pointProg = compile(POINT_VS, POINT_FS, { aPos: 0, aSize: 1, aColor: 2 });
   confettiProg = compile(CONFETTI_VS, CONFETTI_FS, { aCorner: 0, iPos: 1, iQuat: 2, iColor: 3, iSize: 4 });
   tileMesh = makeSlab(TILE.hx, TILE.hy, TILE.hz, TILE.corner, TILE.bevel, 5, 7);
+  buildIcons();
   tableMesh = makeMesh([-60, 0, -60, 60, 0, -60, 60, 0, 60, -60, 0, 60], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], [0, 2, 1, 0, 3, 2]);
 
   // un carré pour les images flottantes et les confettis
@@ -2875,6 +3147,24 @@ function drawTiles(u, forShadow) {
     gl.drawElements(gl.TRIANGLES, tileMesh.count, gl.UNSIGNED_SHORT, 0);
   });
 }
+function drawIcons(u, forShadow) {
+  tiles.concat(leaving, showcase ? [showcase] : []).forEach(function (t) {
+    if (!t.iconVisible || t.size.x < 0.01) { return; }
+    t.iconModels.forEach(function (im) {
+      const mesh = ICON_MESHES[im.part.mesh];
+      if (!mesh) { return; }
+      gl.bindVertexArray(mesh.vao);
+      gl.uniformMatrix4fv(u.uModel, false, im.model);
+      if (!forShadow) {
+        gl.uniformMatrix3fv(u.uNormalMat, false, im.normal);
+        gl.uniform3fv(u.uIconColor, im.part.lin);
+        gl.uniform1f(u.uIconMetal, im.part.metal || 0);
+        gl.uniform1f(u.uIconGloss, im.part.gloss || 90);
+      }
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+    });
+  });
+}
 function matModel() { return m4compose([0, MAT_HY, layout.mcz], 0, 0, 0, [1, 1, 1]); }
 
 function render() {
@@ -2897,6 +3187,7 @@ function render() {
   gl.bindVertexArray(matMesh.vao);
   gl.drawElements(gl.TRIANGLES, matMesh.count, gl.UNSIGNED_SHORT, 0);
   drawTiles(depthProg.u, true);
+  drawIcons(depthProg.u, true);
 
   // 2. la scène, vue depuis la caméra
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -2964,6 +3255,8 @@ function render() {
   gl.uniform1i(u.uMaterial, 0);
   gl.uniform3f(u.uHalf, TILE.hx, TILE.hy, TILE.hz);
   drawTiles(u, false);
+  gl.uniform1i(u.uMaterial, 3);
+  drawIcons(u, false);
 
   // les confettis
   if (pieces.length) {

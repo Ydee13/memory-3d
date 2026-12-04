@@ -26,7 +26,7 @@ Une fois installé, le jeu s'ouvre en plein écran et marche sans internet.
 
 Tout est dans `index.html`, en haut du code :
 
-- `SETTINGS` : le titre, la mascotte, les dessins des cartes, les couleurs, les sons.
+- `SETTINGS` : le titre, la mascotte, les icônes 3D des cartes (etoile, coeur, diamant, donut, cube, planete, eclair, glace), les couleurs, les sons.
 - `SHOP` : les articles de la boutique et leurs prix. Tu peux ajouter les tiens.
 - Le défi d'une ligne : cherche `DÉFI` et déclenche un super-pouvoir (`confetti()`, `snowStorm()`, `shake()`, `rainbowSky()`, `giant()`, `disco()`, `peek()`).
 
