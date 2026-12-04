@@ -1,0 +1,11 @@
+{
+  "name": "memory-3d-paiements",
+  "version": "1.0.0",
+  "description": "Reçoit les paiements Stripe et donne les étoiles du Memory 3D",
+  "main": "index.js",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^3.4.0",
+    "firebase-admin": "^12.7.0"
+  }
+}

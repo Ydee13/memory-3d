@@ -27,15 +27,24 @@
   <p>Si tu crées un compte (adresse mail et mot de passe, Google, Apple ou Facebook), le jeu garde :</p>
   <ul>
     <li>ton adresse mail et le pseudo que tu choisis (ou le nom donné par Google, Apple ou Facebook) ;</li>
-    <li>ta progression : ton aura, les objets que tu as achetés et ceux que tu utilises.</li>
+    <li>ta progression : ton aura, les objets que tu as achetés et ceux que tu utilises, tes niveaux tryhard.</li>
   </ul>
   <p>Ces informations servent seulement à te connecter et à retrouver ta progression sur tes appareils.
   Elles sont gardées par Google Firebase (Firebase Authentication et Cloud Firestore).
   Le mot de passe n'est jamais visible par le créateur du jeu. Rien n'est vendu ni partagé, et il n'y a pas de publicité.</p>
 
+  <h2>Le classement et la battle</h2>
+  <p>Si ton adresse mail est vérifiée, tu apparais dans le classement, que tout le monde peut voir :
+  ton pseudo (pour un compte Google, seulement ton prénom), ta mascotte, ton titre et l'aura gagnée en jouant.
+  Ton adresse mail n'est jamais montrée. Tu peux changer ton pseudo dans <b>Ton compte</b>.
+  Pendant une battle, ton adversaire voit ton pseudo, ta mascotte et les cartes que tu retournes.</p>
+  <h2>Les achats</h2>
+  <p>Si des packs d'étoiles sont achetés, le paiement se fait chez Stripe (carte bancaire, Apple Pay, Google Pay ou PayPal).
+  Le jeu ne voit jamais la carte. Il garde seulement le nombre d'étoiles achetées, l'adresse mail donnée à Stripe,
+  le montant et la date de chaque achat, pour pouvoir t'aider en cas de problème.</p>
   <h2>Supprimer ton compte et tes données</h2>
   <p>Dans le jeu, ouvre <b>Ton compte</b> puis touche <b>Supprimer mon compte</b> (deux fois pour confirmer).
-  Ton compte et ta progression sont alors effacés définitivement.
+  Ton compte, ta progression et ta ligne du classement sont alors effacés définitivement.
   Tu peux aussi le demander en ouvrant une demande sur la page GitHub du jeu :
   <a href="https://github.com/Ydee13/memory-3d/issues">github.com/Ydee13/memory-3d/issues</a>.</p>
 

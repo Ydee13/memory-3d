@@ -4,10 +4,15 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    // Un vrai joueur : adresse mail vérifiée (Google, Apple… le sont déjà), ou le créateur
+    function realPerson() { return signedIn() && (request.auth.token.email_verified == true || isAdmin()); }
+
     // La progression de chaque joueur : lui seul peut la lire et la modifier.
     match /players/{uid} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
         && request.resource.data.aura is number
         && request.resource.data.aura >= 0
         && request.resource.data.aura < 100000000
@@ -15,11 +20,77 @@ service cloud.firestore {
         && request.resource.data.owned.size() < 300;
     }
 
-    // Les créateurs du jeu (tout gratuit dans la boutique).
+    // Les créateurs du jeu (tout gratuit dans la boutique, 1 milliard au classement).
     // Personne ne peut s'y ajouter depuis le jeu : seulement depuis la console Firebase.
     match /admins/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if signedIn() && request.auth.uid == uid;
       allow write: if false;
+    }
+
+    // Le classement : tout le monde peut le voir ; chacun ne touche qu'à sa ligne.
+    // Un joueur ne peut ajouter que 40 000 d'aura par partie, et une partie toutes les 10 secondes.
+    match /leaderboard/{uid} {
+      function entryOk() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'emoji', 'title', 'score', 'creator', 'updated'])
+          && d.name is string && d.name.size() >= 2 && d.name.size() <= 16
+          && d.emoji is string && d.emoji.size() <= 12
+          && (!('title' in d) || (d.title is string && d.title.size() <= 30))
+          && d.score is int && d.score >= 0
+          && d.creator == isAdmin()
+          && d.updated == request.time;
+      }
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid && realPerson() && entryOk()
+        && (isAdmin() ? request.resource.data.score <= 1000000000 : request.resource.data.score <= 40000);
+      allow update: if signedIn() && request.auth.uid == uid && realPerson() && entryOk()
+        && (isAdmin()
+          ? request.resource.data.score <= 1000000000
+          : (request.resource.data.score >= resource.data.score
+            && request.resource.data.score - resource.data.score <= 40000
+            && (request.resource.data.score == resource.data.score
+              || request.time > resource.data.updated + duration.value(10, 's'))));
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Les battles 1 contre 1 : seuls les deux joueurs peuvent jouer dans leur partie.
+    match /battles/{code} {
+      function inGame() { return request.auth.uid == resource.data.host || request.auth.uid == resource.data.guest; }
+      function sameGame() {
+        return request.resource.data.host == resource.data.host
+          && request.resource.data.deck == resource.data.deck
+          && request.resource.data.symbols == resource.data.symbols;
+      }
+      allow read: if signedIn();
+      allow create: if realPerson()
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.guest == null
+        && request.resource.data.status == 'waiting'
+        && request.resource.data.deck is list && request.resource.data.deck.size() <= 48;
+      allow update: if realPerson() && sameGame() && (
+        // quelqu'un rejoint une partie qui attend
+        (resource.data.status == 'waiting' && resource.data.guest == null
+          && request.resource.data.guest == request.auth.uid && request.auth.uid != resource.data.host
+          && request.resource.data.status == 'playing')
+        // un coup : seulement celui dont c'est le tour
+        || (inGame() && request.resource.data.guest == resource.data.guest
+          && resource.data.status == 'playing' && resource.data.turn == request.auth.uid
+          && request.resource.data.seq == resource.data.seq + 1)
+        // la fin (abandon, forfait) ou une revanche
+        || (inGame() && request.resource.data.guest == resource.data.guest
+          && request.resource.data.status == 'done'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'winner', 'reason', 'updated', 'next']))
+      );
+      allow delete: if signedIn() && request.auth.uid == resource.data.host && resource.data.status == 'waiting';
+    }
+
+    // Les étoiles achetées avec de l'argent : écrites seulement par le serveur (la fonction de paiement).
+    match /wallets/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /payments/{id} {
+      allow read, write: if false;
     }
   }
 }

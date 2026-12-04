@@ -218,7 +218,18 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   font-variant-numeric: tabular-nums;
 }
 .wallet b { display: inline-block; }
-.tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 15px; background: rgba(30, 20, 64, 0.07); }
+.tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 15px; background: rgba(30, 20, 64, 0.07); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+#shopTabs button { flex: 1 0 auto; padding: 8px 11px; }
+.shop-progress { margin: -6px 0 10px !important; font-size: 13px !important; font-weight: 700; opacity: 0.65; }
+.item .rarity { font-size: 10.5px; font-weight: 900; letter-spacing: 0.02em; padding: 1px 7px; border-radius: 999px; }
+.r-base { color: #6B6B80; background: rgba(30, 20, 64, 0.06); }
+.r-commun { color: #4E5566; background: rgba(78, 85, 102, 0.12); }
+.r-rare { color: #1467C8; background: rgba(30, 123, 224, 0.14); }
+.r-epique { color: #7A2FE8; background: rgba(138, 63, 252, 0.14); }
+.r-legendaire { color: #9A5A00; background: linear-gradient(90deg, rgba(255, 194, 26, 0.35), rgba(255, 140, 0, 0.25)); }
+.item.legendaire .swatch { box-shadow: 0 0 0 2px #FFC21A, 0 4px 14px -2px rgba(255, 170, 0, 0.7); }
+.dark-table #hud { color: #F3F0FF; }
 .tabs button {
   flex: 1;
   border: none;
@@ -334,6 +345,92 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .owner-badge[hidden] { display: none; }
 .ios-tip { margin: 10px 0 0 !important; padding: 10px 12px; border-radius: 14px; background: rgba(30, 20, 64, 0.06); font-size: 14px !important; }
 .ios-tip[hidden] { display: none; }
+.verify { margin: 0 0 12px; padding: 12px; border-radius: 16px; background: #FFF4C2; }
+.verify[hidden] { display: none; }
+.verify p { font-size: 14px !important; }
+.verify .ghost { margin: 0; justify-content: center; background: #fff; }
+.verify .pair { margin: 0; }
+.name-row { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 4px; }
+.name-row[hidden] { display: none; }
+.name-row .field { flex: 1; margin: 0; }
+.name-row .ghost { width: auto; margin: 0; min-height: 48px; padding: 0 18px; }
+.btn.battle-btn { --c: #29E6FF; --edge: #1287A8; width: 100%; margin-top: 10px; }
+#bQuit { display: none; }
+.in-battle #bQuit { display: grid; }
+.in-battle #tools .icon-btn:not(#soundBtn):not(#bQuit) { display: none; }
+.in-battle #hud .stats { visibility: hidden; }
+#battleBar { position: fixed; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; margin: 0 auto; width: max-content; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 26px; background: rgba(255, 252, 247, 0.92); box-shadow: 0 10px 30px -12px rgba(30, 20, 64, 0.5); font-weight: 900; color: var(--ink); flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); }
+#battleBar[hidden] { display: none; }
+.bp { display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 5px; border-radius: 999px; border: 2.5px solid transparent; transition: background 0.2s, border-color 0.2s, transform 0.25s; }
+.bp .face { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 19px; box-shadow: 0 2px 6px -2px rgba(30, 20, 64, 0.35); }
+.bp .nm { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.bp b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.bp.turn { background: var(--accent); border-color: var(--ink); transform: scale(1.06); }
+.bp.rival.turn { background: #9ED8FF; }
+.bturn { font-size: 13px; opacity: 0.75; min-width: 70px; text-align: center; }
+@media (max-width: 430px) {
+  #battleBar { gap: 4px; padding: 5px; }
+  .bp { gap: 5px; padding: 4px 9px 4px 4px; }
+  .bp .face { width: 28px; height: 28px; font-size: 17px; }
+  .bp .nm { max-width: 64px; font-size: 13px; }
+  .bp b { font-size: 19px; }
+  .bturn { min-width: 0; max-width: 76px; font-size: 11.5px; line-height: 1.15; }
+}
+.forfeit { width: auto; margin: 0; min-height: 36px; padding: 0 14px; font-size: 13px; background: #FFE1E8; }
+.forfeit[hidden] { display: none; }
+.b-wait { display: flex; align-items: center; gap: 10px; font-size: 17px !important; font-weight: 800; }
+.b-dots { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 3.5px solid rgba(30, 20, 64, 0.15); border-top-color: var(--ink); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.b-code { margin: 6px 0 12px; padding: 14px; border-radius: 18px; background: rgba(30, 20, 64, 0.06); text-align: center; }
+.b-code[hidden] { display: none; }
+.b-code small { display: block; font-size: 13px; font-weight: 800; opacity: 0.65; }
+.b-code b { display: block; margin: 4px 0 2px; font-size: 44px; font-weight: 900; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
+.b-result { margin: 0 0 4px !important; font-size: 34px !important; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05 !important; }
+.b-score { display: flex; gap: 8px; margin: 4px 0 10px; }
+.b-score div { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; background: rgba(30, 20, 64, 0.06); font-weight: 900; }
+.b-score div.win { background: var(--accent); }
+.b-score .face { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 21px; }
+.b-score .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-score b { font-size: 26px; }
+.b-reward { font-weight: 800; }
+.item .rarity.r-pack { color: #fff; background: #E0115F; }
+.swatch.pack { background: radial-gradient(circle at 35% 30%, #FFF6C9, #FFC21A 55%, #E08A00); font-size: 22px; }
+.swatch.title { width: auto !important; min-width: 44px; padding: 0 8px; border-radius: 999px !important; background: var(--ink); color: #fff; font-size: 20px; }
+#packsTab[hidden] { display: none; }
+.ranks .ttl { display: block; font-size: 11.5px; font-weight: 800; opacity: 0.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ranks li.creator .ttl { opacity: 0.8; color: var(--accent); }
+.lvl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+@media (max-width: 520px) { .lvl-grid { grid-template-columns: repeat(2, 1fr); } }
+.lvl { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px 9px; border: 2.5px solid transparent; border-radius: 17px; background: rgba(30, 20, 64, 0.06); font: inherit; color: var(--ink); cursor: pointer; transition: transform 0.12s; }
+.lvl:active { transform: scale(0.94); }
+.lvl b { font-size: 26px; font-weight: 900; line-height: 1.1; }
+.lvl .lvl-name { font-size: 12.5px; font-weight: 900; text-align: center; line-height: 1.15; }
+.lvl small { font-size: 11px; font-weight: 700; opacity: 0.65; text-align: center; }
+.lvl .lvl-stars { font-size: 15px; letter-spacing: 1px; color: #F2A007; }
+.lvl.current { border-color: var(--ink); background: var(--accent); }
+.lvl.done { background: #fff; }
+.lvl.locked { opacity: 0.45; cursor: default; }
+#time.hurry { color: #E0115F; animation: hurry 0.5s ease-in-out infinite alternate; }
+@keyframes hurry { to { transform: scale(1.15); } }
+.me-card { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 12px 14px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 800; }
+.me-card[hidden] { display: none; }
+.me-card .btn { margin-left: auto; min-height: 0; padding: 9px 14px; font-size: 14px; }
+.me-card .big { font-size: 26px; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ranks { list-style: none; margin: 0; padding: 2px; max-height: 44vh; overflow-y: auto; }
+.ranks li { display: flex; align-items: center; gap: 10px; min-height: 52px; margin: 0 0 6px; padding: 6px 12px 6px 8px; border-radius: 15px; background: rgba(30, 20, 64, 0.05); font-weight: 800; }
+.ranks li.me { background: #fff; box-shadow: 0 0 0 2.5px var(--ink); }
+.ranks li.top1 { background: linear-gradient(90deg, rgba(255, 205, 60, 0.45), rgba(255, 205, 60, 0.12)); }
+.ranks li.top2 { background: linear-gradient(90deg, rgba(190, 200, 220, 0.55), rgba(190, 200, 220, 0.15)); }
+.ranks li.top3 { background: linear-gradient(90deg, rgba(222, 150, 95, 0.4), rgba(222, 150, 95, 0.1)); }
+.ranks li.creator { background: linear-gradient(90deg, var(--ink), #3B2A7A); color: #fff; }
+.ranks .pos { width: 34px; flex: none; text-align: center; font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; opacity: 0.75; }
+.ranks .medal { font-size: 24px; opacity: 1; }
+.ranks .face { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 21px; box-shadow: 0 2px 6px -2px rgba(30, 20, 64, 0.35); }
+.ranks .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15.5px; }
+.ranks .tag { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 11px; font-weight: 900; vertical-align: 2px; }
+.ranks .pts { flex: none; font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.ranks li.creator .pts { color: var(--accent); }
+.ranks .empty { justify-content: center; min-height: 80px; font-weight: 700; opacity: 0.7; background: none; }
 
 /* ----- Téléphone en portrait ----- */
 @media (max-width: 560px) {
@@ -397,14 +494,23 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 <div id="hud">
   <div class="stats">
     <div class="stat"><small>coups</small><b id="moves">0</b></div>
-    <div class="stat"><small>paires</small><b><span id="pairs">0</span>/<span id="total">6</span></b></div>
+    <div class="stat"><small id="pairsLabel">paires</small><b><span id="pairs">0</span>/<span id="total">6</span></b></div>
     <div class="stat"><small>temps</small><b id="time">0:00</b></div>
     <div class="stat"><small>aura</small><b id="aura">0</b></div>
     <div class="stat combo" id="comboBox"><small>combo</small><b id="combo">x0</b></div>
   </div>
 </div>
+<div id="battleBar" hidden>
+  <div class="bp" id="bpMe"><span class="face"></span><span class="nm"></span><b>0</b></div>
+  <div class="bturn" id="bTurn"></div>
+  <div class="bp rival" id="bpThem"><span class="face"></span><span class="nm"></span><b>0</b></div>
+  <button class="ghost forfeit" id="bForfeit" hidden>Gagner par forfait</button>
+</div>
 <div id="tools">
+  <button class="icon-btn" id="bQuit" aria-label="Quitter la battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg></button>
   <button class="icon-btn" id="peekBtn" aria-label="Utiliser un coup d'œil" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="badge" id="peekCount">0</span></button>
+  <button class="icon-btn" id="hintBtn" aria-label="Utiliser un indice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="badge" id="hintCount">0</span></button>
+  <button class="icon-btn" id="rankBtn" aria-label="Classement" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7l-.6-3h-5.8z"/></svg></button>
   <button class="icon-btn" id="shopBtn" aria-label="Boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></button>
   <button class="icon-btn" id="accountBtn" aria-label="Mon compte" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span class="avatar-mini" id="accountInitial" hidden></span></button>
   <button class="icon-btn" id="soundBtn" aria-label="Couper le son"></button>
@@ -424,10 +530,12 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button class="btn" id="chillBtn">Chill<small>6 paires</small></button>
     <button class="btn lime" id="tryhardBtn">Tryhard<small>8 paires</small></button>
   </div>
+  <button class="btn wide battle-btn" id="battleBtn" hidden>Battle 1 contre 1<small>contre de vrais joueurs, en ligne</small></button>
   <button class="ghost" id="installBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></svg>Installer sur le téléphone</button>
   <p class="ios-tip" id="iosTip" hidden>Sur iPhone et iPad : touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>Sur l'écran d'accueil</b>.</p>
   <button class="ghost" id="introAccount" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span id="introAccountText">Se connecter ou créer un compte</span></button>
   <button class="ghost" id="introShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>Boutique<span class="coins" id="introWallet">0 ✨</span></button>
+  <button class="ghost" id="introRank" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7l-.6-3h-5.8z"/></svg>Classement<span class="coins" id="introRankText"></span></button>
 </section>
 
 <section class="sheet away" id="end" aria-label="Fin de la partie">
@@ -446,6 +554,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button class="btn lime" id="switchMode">Tryhard</button>
   </div>
   <button class="ghost" id="endShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>Boutique<span class="coins" id="endWallet">0 ✨</span></button>
+  <button class="ghost" id="endRank" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7l-.6-3h-5.8z"/></svg>Classement<span class="coins" id="endRankText"></span></button>
 </section>
 
 <section class="sheet away" id="account" aria-label="Compte">
@@ -478,10 +587,94 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
       <span class="owner-badge" id="ownerBadge" hidden>Créateur</span>
     </div>
     <p class="soft" id="syncText"></p>
+    <div class="verify" id="verifyBox" hidden>
+      <p><b>Vérifie ton adresse mail</b> pour entrer dans le classement. On t'a envoyé un mail avec un lien : ouvre-le, puis reviens ici.</p>
+      <div class="pair">
+        <button type="button" class="ghost" id="verifyDone">C'est fait</button>
+        <button type="button" class="ghost" id="verifyResend">Renvoyer le mail</button>
+      </div>
+    </div>
+    <form class="name-row" id="nameForm">
+      <label class="field"><span>Ton pseudo dans le classement</span><input id="nameInput" maxlength="16" autocomplete="nickname" spellcheck="false"></label>
+      <button class="ghost" type="submit" id="nameSave">OK</button>
+    </form>
     <button class="ghost" id="signOutBtn">Se déconnecter</button>
     <button type="button" class="link danger" id="deleteBtn">Supprimer mon compte</button>
     <p class="auth-msg" id="authMsg2" role="status"></p>
   </div>
+</section>
+
+<section class="sheet away" id="parent" aria-label="Demande à un adulte">
+  <h2>Demande à un adulte</h2>
+  <p>Ce pack coûte du vrai argent : <b id="parentPack"></b>. Un adulte doit répondre pour continuer.</p>
+  <form id="parentForm">
+    <label class="field"><span id="parentQuestion"></span><input id="parentAnswer" inputmode="numeric" autocomplete="off"></label>
+    <div class="pair">
+      <button class="btn lime" type="submit">Continuer vers le paiement</button>
+      <button class="btn" type="button" id="parentCancel">Annuler</button>
+    </div>
+  </form>
+  <p class="soft" style="margin-top: 12px">Le paiement se fait sur la page sécurisée de Stripe (carte, Apple Pay, Google Pay ou PayPal). Le jeu ne voit jamais ta carte. Les étoiles arrivent dans ton compte juste après.</p>
+  <p class="auth-msg" id="parentMsg" role="status"></p>
+</section>
+
+<section class="sheet shop away" id="battle" aria-label="Battle">
+  <div class="shop-head">
+    <h2>Battle 1 contre 1</h2>
+    <button class="icon-btn" id="battleClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="bMenu">
+    <p class="shop-progress">Chacun son tour sur le même tapis : trouve plus de paires que l'autre. Une victoire rapporte <span id="bWinText">1 500</span> ✨.</p>
+    <div class="me-card" id="bGate" hidden></div>
+    <div id="bActions">
+      <button class="btn wide" id="bQuick">Partie rapide<small>contre un vrai joueur au hasard</small></button>
+      <button class="btn lime wide" id="bCreate">Défier un ami<small>tu reçois un code à lui envoyer</small></button>
+      <form class="name-row" id="bJoinForm">
+        <label class="field"><span>Un ami t'a donné un code ?</span><input id="bCode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE"></label>
+        <button class="ghost" type="submit">Rejoindre</button>
+      </form>
+    </div>
+  </div>
+  <div id="bWait" hidden>
+    <p class="b-wait"><span class="b-dots"></span><span id="bWaitText">On cherche un adversaire…</span></p>
+    <div class="b-code" id="bCodeBox" hidden>
+      <small>Le code de ta partie</small>
+      <b id="bCodeShow"></b>
+      <button class="btn lime wide" id="bShare">Envoyer le code</button>
+    </div>
+    <button class="ghost" id="bCancel">Annuler</button>
+  </div>
+  <div id="bEnd" hidden>
+    <p class="b-result" id="bResult"></p>
+    <p class="shop-progress" id="bResultSub"></p>
+    <div class="b-score" id="bScore"></div>
+    <p class="b-reward" id="bReward"></p>
+    <div class="pair">
+      <button class="btn" id="bRematch">Revanche</button>
+      <button class="btn lime" id="bLeave">Quitter</button>
+    </div>
+  </div>
+  <p class="auth-msg" id="bMsg" role="status"></p>
+</section>
+
+<section class="sheet shop away" id="levels" aria-label="Niveaux tryhard">
+  <div class="shop-head">
+    <h2>Niveaux tryhard</h2>
+    <button class="icon-btn" id="levelsClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="shop-progress" id="levelsInfo"></p>
+  <div class="lvl-grid" id="levelGrid"></div>
+</section>
+
+<section class="sheet shop away" id="ranking" aria-label="Classement">
+  <div class="shop-head">
+    <h2>Classement</h2>
+    <button class="icon-btn" id="rankClose" aria-label="Fermer le classement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="shop-progress">Que des vrais joueurs, avec un vrai compte vérifié. On compte toute l'aura gagnée en jouant.</p>
+  <div class="me-card" id="rankMe" hidden></div>
+  <ol class="ranks" id="rankList"></ol>
+  <p class="shop-hint" id="rankHint"></p>
 </section>
 
 <section class="sheet shop away" id="shop" aria-label="Boutique">
@@ -490,11 +683,17 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <span class="wallet">✨ <b id="wallet">0</b></span>
     <button class="icon-btn" id="shopClose" aria-label="Fermer la boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <p class="shop-progress" id="shopProgress"></p>
   <div class="tabs" id="shopTabs">
     <button data-tab="cartes" class="on">Cartes</button>
     <button data-tab="tapis">Tapis</button>
+    <button data-tab="tables">Tables</button>
     <button data-tab="mascottes">Mascottes</button>
+    <button data-tab="effets">Effets</button>
+    <button data-tab="sons">Sons</button>
+    <button data-tab="titres">Titres</button>
     <button data-tab="bonus">Bonus</button>
+    <button data-tab="packs" id="packsTab" hidden>Étoiles</button>
   </div>
   <div class="items" id="shopItems"></div>
   <button class="btn lime wide" id="shopAction">Équipé</button>
@@ -508,7 +707,8 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 const SETTINGS = {
   title: "Memory",                          // le titre, imprimé sur le tapis
   emoji: "🤓",                               // la mascotte, debout sur le tapis
-  // Les icônes 3D possibles : etoile, coeur, diamant, donut, cube, planete, eclair, glace
+  // Les icônes 3D possibles : etoile, coeur, diamant, donut, cube, planete, eclair, glace,
+  // lune, trefle, goutte, fleur, pomme, triangle, hexagone, plus, pyramide, bonbon
   // (tu peux aussi mettre un emoji, comme "🍕" : il sera dessiné à plat sur la carte)
   symbols: ["etoile", "coeur", "diamant", "donut", "cube", "planete"],  // les six icônes des paires
   cardBack: "❔",                            // le dessin en relief au dos des cartes
@@ -526,42 +726,198 @@ const SETTINGS = {
               "c'est pas ça 🙃", "skill issue 🫠"],                         // quand tu te trompes
 };
 
+// ===== LES NIVEAUX TRYHARD · gagner un niveau débloque le suivant =====
+// pairs = le nombre de paires (18 au maximum), time = le chrono en secondes (0 = pas de chrono),
+// shuffle = true : après chaque erreur, deux cartes cachées échangent leur place.
+const LEVELS = [
+  { name: "Échauffement", pairs: 8, time: 0, shuffle: false },
+  { name: "Ça chauffe", pairs: 10, time: 0, shuffle: false },
+  { name: "Concentré", pairs: 12, time: 0, shuffle: false },
+  { name: "Contre la montre", pairs: 12, time: 150, shuffle: false },
+  { name: "Le mélangeur", pairs: 14, time: 0, shuffle: true },
+  { name: "Chaos", pairs: 14, time: 200, shuffle: true },
+  { name: "Cerveau XXL", pairs: 16, time: 0, shuffle: false },
+  { name: "Le boss", pairs: 16, time: 230, shuffle: true },
+  { name: "Légende", pairs: 18, time: 0, shuffle: true },
+  { name: "GOAT ultime", pairs: 18, time: 260, shuffle: true },
+];
+
+// ===== LA BATTLE · 1 contre 1 en ligne, chacun son tour sur le même tapis =====
+const BATTLE = {
+  pairs: 8,       // le nombre de paires d'une battle
+  win: 1500,      // l'aura gagnée en cas de victoire
+  draw: 600,      // en cas d'égalité
+  lose: 200,      // pour avoir joué jusqu'au bout
+  idle: 60,       // secondes sans jouer avant que l'autre puisse gagner par forfait
+};
+
 // ===== LA BOUTIQUE · tu peux ajouter tes propres articles ! =====
 // Chaque partie remplit ta banque avec l'aura gagnée. price = le prix en aura.
 // Le premier article de chaque rayon est gratuit : c'est celui du départ.
-// Pour les cartes, finish peut valoir "holo", "metal" ou "galaxy".
+// Plus c'est cher, plus c'est rare : commun, rare, épique, légendaire.
+// Pour les cartes, finish peut valoir "holo", "metal", "galaxy", "neon", "marble", "carbon" ou "rainbow".
+// Pour les tapis, pattern peut valoir "pois", "rayures", "damier", "etoiles", "vagues" ou "grille".
 const SHOP = {
   cartes: [
     { id: "holo", name: "Holo", price: 0, color: SETTINGS.pop, finish: "holo" },
-    { id: "menthe", name: "Menthe glacée", price: 1200, color: "#5FE3C0", finish: "holo" },
-    { id: "lave", name: "Lave", price: 2000, color: "#FF5A1F", finish: "holo" },
+    { id: "menthe", name: "Menthe glacée", price: 900, color: "#5FE3C0", finish: "holo" },
+    { id: "citron", name: "Citron pop", price: 900, color: "#FFE14A", finish: "holo" },
+    { id: "lave", name: "Lave", price: 1400, color: "#FF5A1F", finish: "holo" },
+    { id: "lagon", name: "Lagon", price: 1400, color: "#2EC5FF", finish: "holo" },
+    { id: "bronze", name: "Bronze", price: 1800, color: "#C8834A", finish: "metal" },
+    { id: "marbre", name: "Marbre blanc", price: 2400, color: "#F1EEF2", finish: "marble" },
     { id: "chrome", name: "Chrome", price: 2500, color: "#D9DEEA", finish: "metal" },
+    { id: "carbone", name: "Carbone", price: 2800, color: "#2A2E3A", finish: "carbon" },
+    { id: "neonrose", name: "Néon rose", price: 3000, color: "#FF3FD8", finish: "neon" },
+    { id: "neonbleu", name: "Néon bleu", price: 3000, color: "#29E6FF", finish: "neon" },
+    { id: "marbrenoir", name: "Marbre noir", price: 3400, color: "#23202B", finish: "marble" },
     { id: "galaxie", name: "Galaxie", price: 3500, color: "#1E1650", finish: "galaxy" },
+    { id: "rubis", name: "Rubis", price: 4200, color: "#E0115F", finish: "metal" },
+    { id: "emeraude", name: "Émeraude", price: 4200, color: "#10B26C", finish: "metal" },
+    { id: "saphir", name: "Saphir", price: 4200, color: "#2457FF", finish: "metal" },
+    { id: "nebuleuse", name: "Nébuleuse", price: 4800, color: "#3A0F4F", finish: "galaxy" },
+    { id: "arcenciel", name: "Arc-en-ciel", price: 5500, color: "#FF5FD2", finish: "rainbow" },
     { id: "or", name: "Or 24 carats", price: 6700, color: "#F2B53A", finish: "metal" },
+    { id: "neonor", name: "Néon doré", price: 7500, color: "#FFC21A", finish: "neon" },
   ],
   tapis: [
     { id: "ultraviolet", name: "Ultraviolet", price: 0, color: SETTINGS.mat },
-    { id: "billard", name: "Billard", price: 800, color: "#12784A" },
-    { id: "bonbon", name: "Bonbon", price: 1200, color: "#FF6FAE" },
-    { id: "ocean", name: "Océan", price: 1500, color: "#1274C4" },
-    { id: "minuit", name: "Minuit", price: 2000, color: "#19173D" },
-    { id: "sunset", name: "Coucher de soleil", price: 2500, color: "#EE5E2C" },
+    { id: "billard", name: "Billard", price: 600, color: "#12784A" },
+    { id: "bonbon", name: "Bonbon", price: 800, color: "#FF6FAE" },
+    { id: "ocean", name: "Océan", price: 900, color: "#1274C4" },
+    { id: "corail", name: "Corail", price: 900, color: "#F05A4A" },
+    { id: "jade", name: "Jade", price: 900, color: "#1F9E7A" },
+    { id: "ardoise", name: "Ardoise", price: 1200, color: "#3C4454" },
+    { id: "minuit", name: "Minuit", price: 1500, color: "#19173D" },
+    { id: "sunset", name: "Coucher de soleil", price: 1500, color: "#EE5E2C" },
+    { id: "pois", name: "Bonbon à pois", price: 1800, color: "#FF6FAE", pattern: "pois" },
+    { id: "marine", name: "Marinière", price: 1800, color: "#1A4FA0", pattern: "rayures" },
+    { id: "damier", name: "Damier", price: 2200, color: "#2B2B44", pattern: "damier" },
+    { id: "vagues", name: "Vagues", price: 2400, color: "#1A8FB8", pattern: "vagues" },
+    { id: "etoile", name: "Ciel étoilé", price: 2600, color: "#19173D", pattern: "etoiles" },
+    { id: "arcade", name: "Arcade", price: 3000, color: "#140F33", pattern: "grille" },
+    { id: "royal", name: "Or royal", price: 4000, color: "#8C6414", pattern: "damier" },
+  ],
+  tables: [
+    { id: "lavande", name: "Lavande", price: 0, color: SETTINGS.sky },
+    { id: "peche", name: "Pêche", price: 500, color: "#FFD3BF" },
+    { id: "menthe", name: "Menthe", price: 500, color: "#C6F2E2" },
+    { id: "ciel", name: "Ciel", price: 500, color: "#C2E2FF" },
+    { id: "citron", name: "Citron", price: 700, color: "#FFF1A8" },
+    { id: "barbe", name: "Barbe à papa", price: 700, color: "#FFD0EA" },
+    { id: "sable", name: "Sable", price: 900, color: "#EADCC4" },
+    { id: "graphite", name: "Graphite", price: 2000, color: "#3A3A4A" },
+    { id: "nuit", name: "Nuit", price: 2500, color: "#1C1B2E" },
   ],
   mascottes: [
     { id: "binoclard", name: "Binoclard", price: 0, emoji: SETTINGS.emoji },
-    { id: "grenouille", name: "Grenouille", price: 600, emoji: "🐸" },
-    { id: "chat", name: "Chat", price: 900, emoji: "😺" },
-    { id: "pingouin", name: "Pingouin", price: 1200, emoji: "🐧" },
+    { id: "poussin", name: "Poussin", price: 400, emoji: "🐥" },
+    { id: "grenouille", name: "Grenouille", price: 400, emoji: "🐸" },
+    { id: "chat", name: "Chat", price: 500, emoji: "😺" },
+    { id: "chien", name: "Chien", price: 500, emoji: "🐶" },
+    { id: "cochon", name: "Cochon", price: 500, emoji: "🐷" },
+    { id: "singe", name: "Singe", price: 600, emoji: "🐵" },
+    { id: "caca", name: "Caca", price: 666, emoji: "💩" },
+    { id: "renard", name: "Renard", price: 700, emoji: "🦊" },
+    { id: "panda", name: "Panda", price: 700, emoji: "🐼" },
+    { id: "koala", name: "Koala", price: 800, emoji: "🐨" },
+    { id: "abeille", name: "Abeille", price: 800, emoji: "🐝" },
+    { id: "tigre", name: "Tigre", price: 900, emoji: "🐯" },
+    { id: "pingouin", name: "Pingouin", price: 900, emoji: "🐧" },
+    { id: "tortue", name: "Tortue", price: 900, emoji: "🐢" },
+    { id: "lion", name: "Lion", price: 1000, emoji: "🦁" },
+    { id: "clown", name: "Clown", price: 1000, emoji: "🤡" },
+    { id: "hibou", name: "Hibou", price: 1100, emoji: "🦉" },
+    { id: "papillon", name: "Papillon", price: 1200, emoji: "🦋" },
+    { id: "citrouille", name: "Citrouille", price: 1200, emoji: "🎃" },
+    { id: "pieuvre", name: "Pieuvre", price: 1300, emoji: "🐙" },
+    { id: "baleine", name: "Baleine", price: 1400, emoji: "🐳" },
+    { id: "dauphin", name: "Dauphin", price: 1400, emoji: "🐬" },
+    { id: "fantome", name: "Fantôme", price: 1500, emoji: "👻" },
+    { id: "boss", name: "Le boss", price: 1500, emoji: "😎" },
+    { id: "requin", name: "Requin", price: 1600, emoji: "🦈" },
     { id: "alien", name: "Alien", price: 1800, emoji: "👽" },
+    { id: "cowboy", name: "Cowboy", price: 1800, emoji: "🤠" },
+    { id: "diable", name: "Petit diable", price: 2000, emoji: "😈" },
     { id: "robot", name: "Robot", price: 2200, emoji: "🤖" },
+    { id: "flamme", name: "Flamme", price: 2400, emoji: "🔥" },
+    { id: "ninja", name: "Ninja", price: 2600, emoji: "🥷" },
     { id: "licorne", name: "Licorne", price: 3000, emoji: "🦄" },
+    { id: "dino", name: "T-rex", price: 3200, emoji: "🦖" },
+    { id: "astronaute", name: "Astronaute", price: 3500, emoji: "🧑‍🚀" },
+    { id: "dragon", name: "Dragon", price: 3800, emoji: "🐲" },
+    { id: "couronne", name: "Majesté", price: 5000, emoji: "👑" },
     { id: "goat", name: "Le GOAT", price: 6700, emoji: "🐐" },
+  ],
+  effets: [
+    { id: "classique", name: "Confettis", price: 0, palette: [SETTINGS.pop, SETTINGS.accent, "#7B5CFF", "#FFB020", "#3FD0FF", "#F2F2F2"], emojis: SETTINGS.confettiEmojis },
+    { id: "or", name: "Pluie d'or", price: 1500, palette: ["#FFD24A", "#F2B53A", "#FFF1B0", "#C8902A"], emojis: ["✨", "⭐"] },
+    { id: "coeurs", name: "Cœurs", price: 1500, palette: ["#FF2E5B", "#FF7EB6", "#FFC2DA", "#E0115F"], emojis: ["💖", "💗", "💕"] },
+    { id: "bonbons", name: "Bonbons", price: 1800, palette: ["#FFB3D9", "#B3E5FF", "#C8FFB3", "#FFF0A8", "#D9B3FF"], emojis: ["🍬", "🍭", "🧁"] },
+    { id: "feu", name: "Feu d'artifice", price: 2200, palette: ["#FF5A1F", "#FFB020", "#FFE14A", "#E0115F"], emojis: ["🔥", "💥"] },
+    { id: "blizzard", name: "Blizzard", price: 2200, palette: ["#FFFFFF", "#C2E2FF", "#7FD8FF", "#B0C4FF"], emojis: ["❄️", "⛄"] },
+    { id: "billets", name: "Pluie de billets", price: 3000, palette: ["#2BB58F", "#8FE3B0", "#F2B53A", "#FFFFFF"], emojis: ["💸", "💰", "🤑"] },
+    { id: "fete", name: "Méga fête", price: 3500, palette: ["#FF3B30", "#FF9500", "#FFCC00", "#34C759", "#29E6FF", "#7B5CFF", "#FF5FD2"], emojis: ["🎉", "🥳", "🎊"] },
+    { id: "cosmos", name: "Cosmos", price: 4500, palette: ["#3A0F4F", "#7B5CFF", "#2EC5FF", "#FFFFFF"], emojis: ["🪐", "⭐", "🚀"] },
+    { id: "gg", name: "GG", price: 5000, palette: ["#C8FF3D", "#FF3FD8", "#29E6FF"], emojis: ["🎮", "🏆", "👾"] },
+  ],
+  sons: [
+    { id: "classique", name: "Classique", price: 0, icon: "🎵" },
+    { id: "doux", name: "Tout doux", price: 1000, icon: "🌙", wave: "sine", pitch: 1, decay: 1.3, volume: 0.6 },
+    { id: "retro", name: "Rétro 8-bit", price: 1200, icon: "👾", wave: "square", pitch: 1, decay: 0.7 },
+    { id: "cristal", name: "Cristal", price: 1500, icon: "🔔", wave: "sine", pitch: 2, decay: 1.6 },
+    { id: "grave", name: "Grave", price: 1500, icon: "🥁", wave: "triangle", pitch: 0.5, decay: 1.2 },
+    { id: "arcade", name: "Arcade", price: 2000, icon: "🕹️", wave: "sawtooth", pitch: 1.5, decay: 0.6 },
+  ],
+  // Les titres s'affichent à côté de ton pseudo, dans le classement
+  titres: [
+    { id: "aucun", name: "Sans titre", price: 0, icon: "🏷️", title: "" },
+    { id: "chill", name: "Chill guy", price: 600, icon: "😎", title: "Chill guy 😎" },
+    { id: "genie", name: "Petit génie", price: 800, icon: "🧠", title: "Petit génie 🧠" },
+    { id: "hibou", name: "Insomniaque", price: 1000, icon: "🦉", title: "Insomniaque 🦉" },
+    { id: "elephant", name: "Mémoire d'éléphant", price: 1200, icon: "🐘", title: "Mémoire d'éléphant 🐘" },
+    { id: "speed", name: "Speedrunner", price: 1500, icon: "⚡", title: "Speedrunner ⚡" },
+    { id: "tryharder", name: "Tryharder", price: 1800, icon: "💪", title: "Tryharder 💪" },
+    { id: "fer", name: "Main de fer", price: 2200, icon: "🦾", title: "Main de fer 🦾" },
+    { id: "combo", name: "Roi du combo", price: 2500, icon: "🔥", title: "Roi du combo 🔥" },
+    { id: "ninja", name: "Ninja des paires", price: 2600, icon: "🥷", title: "Ninja des paires 🥷" },
+    { id: "zero", name: "Zéro erreur", price: 3000, icon: "🎯", title: "Zéro erreur 🎯" },
+    { id: "farmer", name: "Aura farmer", price: 3500, icon: "✨", title: "Aura farmer ✨" },
+    { id: "boss", name: "Boss final", price: 4000, icon: "💀", title: "Boss final 💀" },
+    { id: "legende", name: "Légende vivante", price: 5000, icon: "🌟", title: "Légende vivante 🌟" },
+    { id: "roi", name: "Roi du Memory", price: 6000, icon: "👑", title: "Roi du Memory 👑" },
+    { id: "goat", name: "Le GOAT", price: 6700, icon: "🐐", title: "Le GOAT 🐐" },
   ],
   bonus: [
     { id: "coupdoeil", name: "Coup d'œil x3", price: 900, icon: "👀", peeks: 3,
       about: "Montre toutes les cartes une seconde, pendant la partie." },
+    { id: "coupdoeil10", name: "Coup d'œil x10", price: 2500, icon: "👀", peeks: 10,
+      about: "Dix coups d'œil, moins cher à l'unité." },
+    { id: "indice", name: "Indice x3", price: 800, icon: "💡", hints: 3,
+      about: "Après avoir retourné une carte, montre où se cache sa jumelle." },
+    { id: "indice10", name: "Indice x10", price: 2200, icon: "💡", hints: 10,
+      about: "Dix indices, moins cher à l'unité." },
+    { id: "bouclier", name: "Bouclier x3", price: 1200, icon: "🛡️", shields: 3,
+      about: "Une erreur ne casse pas ton combo : le bouclier s'utilise tout seul." },
+    { id: "bouclier10", name: "Bouclier x10", price: 3200, icon: "🛡️", shields: 10,
+      about: "Dix boucliers, moins cher à l'unité." },
     { id: "boost", name: "Aura x2", price: 1500, icon: "⚡", boosts: 1,
       about: "Ta prochaine partie rapporte deux fois plus d'aura." },
+    { id: "boost3", name: "Aura x2 (3 parties)", price: 3900, icon: "⚡", boosts: 3,
+      about: "Tes trois prochaines parties rapportent deux fois plus d'aura." },
+  ],
+};
+
+// ===== LES ACHATS · des packs d'étoiles ✨ avec du vrai argent =====
+// Le paiement se fait sur la page sécurisée de Stripe : carte bancaire, Apple Pay, Google Pay et PayPal.
+// Un pack reste caché tant que son link est vide. Tout est expliqué dans PAIEMENTS.md.
+// Les prix doivent être les mêmes que dans paiements/index.js (c'est lui qui donne les étoiles).
+const PAYMENTS = {
+  packs: [
+    { id: "poignee", name: "Poignée d'étoiles", aura: 2500, price: "0,99 €", link: "" },
+    { id: "sac", name: "Sac d'étoiles", aura: 7000, price: "2,49 €", link: "" },
+    { id: "coffre", name: "Coffre d'étoiles", aura: 16000, price: "4,99 €", link: "", best: "le plus pris" },
+    { id: "tresor", name: "Trésor d'étoiles", aura: 35000, price: "9,99 €", link: "", best: "meilleur prix" },
   ],
 };
 
@@ -611,8 +967,9 @@ function peek() { peekAll(1.1); }
 
 // ===== LE JEU =====
 const chillPairs = SETTINGS.symbols.length;   // le mode chill
-const tryhardPairs = chillPairs + 2;          // le mode tryhard : deux paires de plus
+let level = 0;         // 0 = chill, sinon le numéro du niveau tryhard
 let pairCount = chillPairs;
+function levelInfo() { return level > 0 ? LEVELS[level - 1] : { name: "Chill", pairs: chillPairs, time: 0, shuffle: false }; }
 let tiles = [];        // les cartes posées sur le tapis
 let opened = [];       // les cartes retournées, en attente de comparaison
 let moves = 0;
@@ -647,14 +1004,82 @@ function newGame() {
 function startClock() {
   clock = setInterval(function () {
     seconds = seconds + 1;
-    document.querySelector("#time").textContent = formatTime(seconds);
-    if (seconds === 67) { sayBig("6-7", "", "hype"); }   // 👀
+    showTime();
+    const limit = levelInfo().time;
+    if (limit) {
+      const left = limit - seconds;
+      if (left <= 10 && left > 0) { tone(left <= 3 ? 1320 : 990, 0, 0.07, "square", 0.05); }
+      if (left === 30) { sayBig("30 secondes", "dépêche-toi", "oops"); }
+      if (left <= 0) { timeUp(); }
+    } else if (seconds === 67) { sayBig("6-7", "", "hype"); }   // 👀
   }, 1000);
+}
+// Le chrono : il monte, ou il descend dans les niveaux contre la montre
+function showTime() {
+  const limit = levelInfo().time;
+  const el = document.querySelector("#time");
+  el.textContent = formatTime(limit ? Math.max(0, limit - seconds) : seconds);
+  el.classList.toggle("hurry", !!limit && limit - seconds <= 10);
+}
+// Plus de temps : la partie est perdue (l'aura gagnée reste à toi)
+function timeUp() {
+  if (!playing) { return; }
+  playing = false;
+  clearInterval(clock);
+  clock = null;
+  sfx.miss();
+  buzz([40, 60, 40]);
+  shake();
+  mascotReact("😵", 2);
+  sayBig("Temps écoulé ⏱️", "retente ta chance", "oops");
+  const earned = Math.max(0, aura);
+  bank.aura = bank.aura + earned;
+  saveBank();
+  addToLeaderboard(earned);
+  const thisRound = round;
+  later(1.6, function () {
+    if (thisRound === round) { showEnd(0, "Temps écoulé", "Niveau " + level + " : " + levelInfo().name, false, earned, false, true); }
+  });
+}
+// Le mélangeur : deux cartes cachées échangent leur place en volant
+function shuffleTwo() {
+  const hidden = tiles.filter(function (t) { return !t.open && !t.found && !t.sliding; });
+  if (hidden.length < 3) { return; }
+  const a = pick(hidden);
+  const b = pick(hidden.filter(function (t) { return t !== a; }));
+  const slotA = a.slot;
+  slideTile(a, b.slot, 1);
+  slideTile(b, slotA, -1);
+  sfx.whoosh(0.8);
+  sayBig("Mélange 🔀", "", "combo");
+}
+function slideTile(t, slot, side) {
+  t.slot = slot;
+  t.sliding = true;
+  const from = [t.px.x, t.py.x, t.pz.x];
+  const to = [slot.x, REST_Y, slot.z];
+  ["px", "py", "pz"].forEach(function (k) { t[k].held = true; });
+  let prev = from.slice();
+  tween(0.6, function (p, dt) {
+    const e = easeInOut(p);
+    const now = [lerp(from[0], to[0], e), lerp(from[1], to[1], e) + Math.sin(Math.PI * p) * 0.9, lerp(from[2], to[2], e) + Math.sin(Math.PI * p) * 0.35 * side];
+    ["px", "py", "pz"].forEach(function (k, j) {
+      t[k].x = now[j];
+      if (dt > 0) { t[k].v = (now[j] - prev[j]) / dt; }
+    });
+    prev = now;
+  }, function () {
+    t.px.target = to[0];
+    t.pz.target = to[2];
+    ["px", "py", "pz"].forEach(function (k) { t[k].held = false; });
+    t.sliding = false;
+  });
 }
 
 // Retourne une carte ; à la deuxième, on compare
 function flip(tile, dir) {
-  if (!playing || peeking || opened.length === 2 || tile.open || tile.found) { return; }
+  if (battle && battle.started) { battleFlip(tile, dir); return; }
+  if (!playing || peeking || opened.length === 2 || tile.open || tile.found || tile.sliding) { return; }
   if (clock === null) { startClock(); }
   tile.open = true;
   turnTile(tile, dir || 1);
@@ -697,6 +1122,7 @@ function compare(first, second) {
       turnTile(first, first.dir);
       turnTile(second, second.dir);
       opened = [];
+      if (levelInfo().shuffle) { later(0.35, function () { if (thisRound === round && playing) { shuffleTwo(); } }); }
     });
   }
 }
@@ -724,6 +1150,16 @@ function cheer(first, second) {
 
 // Quand tu te trompes : les cartes disent non, le combo retombe
 function oops(first, second) {
+  // Un bouclier de la boutique protège le combo (il s'utilise tout seul)
+  if (combo >= 2 && bank.shields > 0) {
+    bank.shields = bank.shields - 1;
+    saveBank();
+    wobbleTile(first, -1);
+    wobbleTile(second, 1);
+    sfx.miss();
+    sayBig("Bouclier 🛡️", "combo sauvé, il t'en reste " + bank.shields, "combo");
+    return;
+  }
   combo = 0;
   aura = aura - 20;
   showCombo(0);
@@ -739,7 +1175,7 @@ function oops(first, second) {
 function endGame() {
   playing = false;
   clearInterval(clock);
-  const key = SETTINGS.title + pairCount;
+  const key = SETTINGS.title + pairCount + (level > 0 ? "-niv" + level : "");
   const record = readRecord(key);
   const ratio = moves / pairCount;   // 1 = parfait : chaque coup a trouvé une paire
   let stars = 1;
@@ -753,12 +1189,24 @@ function endGame() {
     saveRecord(key, moves);
     recordLine = "Nouveau record !";
   }
+  // Un niveau tryhard gagné : un bonus, et le niveau suivant se débloque
+  let levelBonus = 0;
+  if (level > 0) {
+    levelBonus = 250 * level;
+    bank.levelStars[level] = Math.max(bank.levelStars[level] || 0, stars);
+    if (level >= bank.level && level < LEVELS.length) {
+      bank.level = level + 1;
+      later(2.6, function () { sayBig("Niveau " + (level + 1) + " débloqué 🔓", LEVELS[level].name, "combo"); });
+    }
+    recordLine = recordLine + " · bonus niveau +" + fmt(levelBonus) + " ✨";
+  }
   // L'aura gagnée part dans ta banque, pour la boutique
   const boosted = bank.boosts > 0;
-  const earned = Math.max(0, aura) * (boosted ? 2 : 1);
+  const earned = (Math.max(0, aura) + levelBonus) * (boosted ? 2 : 1);
   if (boosted) { bank.boosts = bank.boosts - 1; }
   bank.aura = bank.aura + earned;
   saveBank();
+  addToLeaderboard(earned);
   winParty();
   const thisRound = round;
   later(1.9, function () {
@@ -807,7 +1255,8 @@ function updateHud() {
   document.querySelector("#moves").textContent = moves;
   document.querySelector("#pairs").textContent = pairs;
   document.querySelector("#total").textContent = pairCount;
-  document.querySelector("#time").textContent = formatTime(seconds);
+  showTime();
+  document.querySelector("#pairsLabel").textContent = level > 0 ? "niv. " + level : "paires";
   showCombo(combo);
 }
 // Remet les super-pouvoirs à zéro (au début de chaque partie)
@@ -986,17 +1435,22 @@ function cssRgb(rgb, alpha) {
 }
 const COL = {};
 // Ce qui est sur la table en ce moment (la boutique peut le changer)
-const look = { pop: SETTINGS.pop, mat: SETTINGS.mat, emoji: SETTINGS.emoji, finish: 0 };
-const FINISHES = { holo: 0, metal: 1, galaxy: 2 };
+const look = { pop: SETTINGS.pop, mat: SETTINGS.mat, matPattern: "", sky: SETTINGS.sky, emoji: SETTINGS.emoji, finish: 0, effect: null, sound: {} };
+const FINISHES = { holo: 0, metal: 1, galaxy: 2, neon: 3, marble: 4, carbon: 5, rainbow: 6 };
 function loadColors() {
-  COL.sky = linOf(SETTINGS.sky);
+  COL.sky = linOf(look.sky);
   COL.mat = linOf(look.mat);
   COL.pop = linOf(look.pop);
   COL.accent = linOf(SETTINGS.accent);
+  COL.rival = linOf("#3FA7FF");
   COL.pearl = linOf("#FFF8EF");
-  COL.bg = mixRgb(srgbOf(SETTINGS.sky).map(function (v) { return v * 0.84; }), srgbOf(look.mat), 0.12);
+  COL.bg = mixRgb(srgbOf(look.sky).map(function (v) { return v * 0.84; }), srgbOf(look.mat), 0.12);
+  const effect = look.effect || { palette: [SETTINGS.pop, SETTINGS.accent, "#7B5CFF", "#FFB020", "#3FD0FF", "#F2F2F2"], emojis: SETTINGS.confettiEmojis };
+  COL.effect = effect.palette.map(linOf);
+  const skyS = srgbOf(look.sky);
+  document.body.classList.toggle("dark-table", skyS[0] * 0.3 + skyS[1] * 0.59 + skyS[2] * 0.11 < 0.45);
   const root = document.documentElement.style;
-  root.setProperty("--sky", SETTINGS.sky);
+  root.setProperty("--sky", look.sky);
   root.setProperty("--pop", SETTINGS.pop);
   root.setProperty("--accent", SETTINGS.accent);
 }
@@ -1167,7 +1621,7 @@ void main() {
     vec2 uvB = vec2(1.0 - uvT.x, uvT.y);
 
     // le dos holographique, avec un motif en relief
-    vec2 aUV = (uBackCell + 0.03 + uvT * 0.94) / 4.0;
+    vec2 aUV = (uBackCell + 0.03 + uvT * 0.94) / 5.0;
     float pat = texture(uAtlas, aUV).a;
     float e = 1.5 / 1024.0;
     float hx = texture(uAtlas, aUV + vec2(e, 0.0)).a - texture(uAtlas, aUV - vec2(e, 0.0)).a;
@@ -1198,7 +1652,7 @@ void main() {
       topGloss = 150.0;
       topSpec = 1.0;
       glint *= 0.5;
-    } else {
+    } else if (uFinish < 2.5) {
       // galaxie : nébuleuse et étoiles
       float n1 = vnoise(uvT * 3.0 + uTime * 0.03), n2 = vnoise(uvT * 6.0 - 2.7);
       vec3 neb = hsv2rgb(vec3(fract(0.72 + n1 * 0.35 + view * 0.15), 0.75, 1.0));
@@ -1209,10 +1663,54 @@ void main() {
       emissive += vec3(1.0, 0.95, 0.85) * star * 1.6 * top;
       backCol = mix(backCol, holo * 0.75, pat * 0.7);
       topGloss = 130.0;
+    } else if (uFinish < 3.5) {
+      // néon : fond sombre et motif qui brille
+      float pulse = 0.82 + 0.18 * sin(uTime * 3.0);
+      vec2 gq = abs(fract(uvT * 8.0) - 0.5);
+      float grid = smoothstep(0.46, 0.5, max(gq.x, gq.y));
+      backCol = uPop * 0.07 + vec3(0.02, 0.015, 0.04);
+      emissive += uPop * (pat * 2.6 * pulse + grid * 0.22) * top;
+      topGloss = 140.0;
+      topSpec = 0.6;
+      glint *= 0.3;
+    } else if (uFinish < 4.5) {
+      // marbre poli, avec un motif incrusté d'or
+      float mn = vnoise(uvT * 3.0) * 0.6 + vnoise(uvT * 7.0) * 0.3 + vnoise(uvT * 17.0) * 0.1;
+      float vein = pow(1.0 - abs(sin((uvT.x * 2.2 + uvT.y * 1.4 + mn * 3.5) * 3.14159)), 10.0);
+      float lum = dot(uPop, vec3(0.3, 0.59, 0.11));
+      vec3 veinCol = lum > 0.3 ? uPop * 0.22 : vec3(0.85, 0.7, 0.4);
+      backCol = mix(uPop * (0.92 + 0.1 * mn), veinCol, vein * 0.85);
+      backCol = mix(backCol, vec3(0.95, 0.72, 0.3), pat * 0.8);
+      metal = 0.65 * pat * top;
+      metalTint = vec3(1.0, 0.75, 0.3);
+      topGloss = 170.0;
+      topSpec = 0.95;
+      glint *= 0.4;
+    } else if (uFinish < 5.5) {
+      // fibre de carbone tissée
+      vec2 cg = uvT * 34.0;
+      float cell = mod(floor(cg.x) + floor(cg.y), 2.0);
+      float weave = cell > 0.5 ? fract(cg.x) : fract(cg.y);
+      float shade = 0.55 + 0.45 * sin(weave * 3.14159);
+      float sheen = cell > 0.5 ? abs(V.x) : abs(V.z);
+      backCol = uPop * (0.6 + 0.6 * shade) * (0.8 + 0.7 * sheen);
+      backCol = mix(backCol, vec3(0.75, 0.78, 0.85), pat * 0.7);
+      metal = 0.35 * top;
+      metalTint = vec3(0.6, 0.65, 0.75);
+      topGloss = 150.0;
+      topSpec = 0.9;
+      glint *= 0.3;
+    } else {
+      // arc-en-ciel qui défile
+      float hh = fract(uvT.x * 0.6 + uvT.y * 0.4 + uTime * 0.12 + view * 0.3);
+      vec3 rb = hsv2rgb(vec3(hh, 0.7, 1.0));
+      backCol = rb * rb * 0.9;
+      backCol = mix(backCol, vec3(1.0), pat * 0.7);
+      topGloss = 130.0;
     }
 
     // la face avec le dessin
-    vec4 sym = texture(uAtlas, (uCell + 0.03 + uvB * 0.94) / 4.0);
+    vec4 sym = texture(uAtlas, (uCell + 0.03 + uvB * 0.94) / 5.0);
     sym.rgb = pow(max(sym.rgb, 0.0), vec3(2.2));
     vec3 paper = mix(uPearl, uAccent, uState.x);
     paper *= 0.97 + 0.08 * hsv2rgb(vec3(fract(view * 0.8 + 0.3), 0.25, 1.0));
@@ -1232,6 +1730,7 @@ void main() {
     float rim = pow(1.0 - max(dot(N, V), 0.0), 2.2);
     emissive += uAccent * (rim * 0.7 + 0.08 * (1.0 - sym.a * bot)) * uState.x * (0.75 + 0.25 * sin(uTime * 4.0));
     emissive += vec3(1.0, 0.96, 1.0) * rim * uState.z * 0.45;
+    emissive += vec3(1.0, 0.82, 0.2) * (rim * 1.2 + 0.3) * uState.w * (0.6 + 0.4 * sin(uTime * 12.0));
     hueAmt = top + side * s;
   } else if (uMaterial == 3) {
     // ===== une icône 3D, en plastique brillant =====
@@ -1559,14 +2058,16 @@ function drawGlyph(ctx, text, cx, cy, box, color, font) {
 
 // L'atlas : tous les dessins des cartes sur une seule image (4 x 4 cases)
 const atlasCanvas = document.createElement("canvas");
-atlasCanvas.width = atlasCanvas.height = 1024;
+atlasCanvas.width = atlasCanvas.height = 1280;
 let atlasTex = null;
-function cellOf(i) { return [i % 4, Math.floor(i / 4)]; }
+// L'atlas des dessins : 5 x 5 cases de 256 pixels (la dernière, c'est le dos des cartes)
+const ATLAS_CELLS = 5;
+function cellOf(i) { return [i % ATLAS_CELLS, Math.floor(i / ATLAS_CELLS)]; }
 function drawAtlas(symbols) {
   const ctx = atlasCanvas.getContext("2d");
-  ctx.clearRect(0, 0, 1024, 1024);
+  ctx.clearRect(0, 0, 1280, 1280);
   symbols.forEach(function (symbol, i) {
-    const c = cellOf(i % 15);
+    const c = cellOf(i % 24);
     const cx = c[0] * 256 + 128, cy = c[1] * 256 + 128;
     if (ICONS[symbol]) {
       // sous une icône 3D : une tache de couleur douce, comme un socle
@@ -1588,8 +2089,8 @@ function drawAtlas(symbols) {
       drawGlyph(ctx, symbol, cx, cy, 150, INK, GLYPH_FONT);
     }
   });
-  // le dos des cartes (case 15) : un cadre et le dessin, en relief
-  const ox = 3 * 256, oy = 3 * 256;
+  // le dos des cartes (dernière case) : un cadre et le dessin, en relief
+  const ox = 4 * 256, oy = 4 * 256;
   ctx.strokeStyle = "#fff";
   ctx.lineWidth = 9;
   roundRect(ctx, ox + 26, oy + 26, 204, 204, 30);
@@ -1621,10 +2122,23 @@ let matMesh = null;
 const printCanvas = document.createElement("canvas");
 let printTex = null;
 
+// Combien de colonnes : 4 jusqu'à 16 cartes, puis plus large (encore plus sur un écran en largeur)
+function columnsFor(count) {
+  if (count <= 16) { return 4; }
+  const portrait = innerHeight > innerWidth * 1.05;
+  if (!portrait) { return Math.ceil(count / 4); }
+  // en hauteur : le moins de cases vides possible, sans que le tapis soit trop long
+  let best = 6, empty = Infinity;
+  [4, 5, 6].forEach(function (c) {
+    const rows = Math.ceil(count / c), holes = rows * c - count;
+    if (rows / c <= 1.75 && holes < empty) { best = c; empty = holes; }
+  });
+  return best;
+}
 function setLayout(pairTotal) {
   const count = pairTotal * 2;
-  layout.cols = 4;
-  layout.rows = Math.ceil(count / 4);
+  layout.cols = columnsFor(count);
+  layout.rows = Math.ceil(count / layout.cols);
   layout.boardW = layout.cols + (layout.cols - 1) * (GAP - 1);
   layout.boardD = layout.rows + (layout.rows - 1) * (GAP - 1);
   const top = -layout.boardD / 2, bottom = layout.boardD / 2;
@@ -1637,9 +2151,9 @@ function setLayout(pairTotal) {
   layout.mascotZ = layout.headerZ + 0.1;
   layout.slots = [];
   for (let i = 0; i < count; i++) {
-    const c = i % 4, r = Math.floor(i / 4);
-    const inRow = Math.min(4, count - r * 4);
-    layout.slots.push({ x: -layout.boardW / 2 + 0.5 + (c + (4 - inRow) / 2) * GAP, z: top + 0.5 + r * GAP });
+    const cols = layout.cols, c = i % cols, r = Math.floor(i / cols);
+    const inRow = Math.min(cols, count - r * cols);
+    layout.slots.push({ x: -layout.boardW / 2 + 0.5 + (c + (cols - inRow) / 2) * GAP, z: top + 0.5 + r * GAP });
   }
   deleteMesh(matMesh);
   matMesh = makeSlab(layout.mhx, MAT_HY, layout.mhz, 0.42, 0.04, 4, 10);
@@ -1647,6 +2161,61 @@ function setLayout(pairTotal) {
 }
 
 // Ce qui est imprimé sur le tapis : le titre, les coutures, l'emplacement des cartes
+// Les motifs des tapis de la boutique, imprimés en clair sur la feutrine
+function drawMatPattern(ctx, pattern, w, h, pxu, col) {
+  const step = pxu * 0.34;
+  ctx.save();
+  ctx.fillStyle = cssRgb(col, 0.17);
+  ctx.strokeStyle = cssRgb(col, 0.17);
+  if (pattern === "pois") {
+    for (let y = 0, row = 0; y < h + step; y += step, row++) {
+      for (let x = (row % 2) * step / 2; x < w + step; x += step) {
+        ctx.beginPath();
+        ctx.arc(x, y, step * 0.15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  } else if (pattern === "rayures") {
+    ctx.lineWidth = step * 0.32;
+    for (let x = -h; x < w + h; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + h, h);
+      ctx.stroke();
+    }
+  } else if (pattern === "damier") {
+    const c = step * 1.3;
+    for (let y = 0, r = 0; y < h; y += c, r++) {
+      for (let x = (r % 2) * c; x < w; x += c * 2) { ctx.fillRect(x, y, c, c); }
+    }
+  } else if (pattern === "etoiles") {
+    for (let i = 0; i < 140; i++) {
+      const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * w;
+      const y = (Math.sin(i * 78.233) * 12345.6789 % 1 + 1) % 1 * h;
+      const r = pxu * (0.03 + ((i * 37) % 10) / 160);
+      ctx.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4, rr = k % 2 === 0 ? r : r * 0.3;
+        ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+      }
+      ctx.fill();
+    }
+  } else if (pattern === "vagues") {
+    ctx.lineWidth = pxu * 0.035;
+    for (let y = step / 2; y < h + step; y += step * 0.75) {
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += pxu * 0.05) { ctx.lineTo(x, y + Math.sin(x / (pxu * 0.18)) * pxu * 0.06); }
+      ctx.stroke();
+    }
+  } else if (pattern === "grille") {
+    ctx.strokeStyle = cssRgb(srgbOf("#FF3FD8"), 0.32);
+    ctx.lineWidth = pxu * 0.012;
+    for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    ctx.strokeStyle = cssRgb(srgbOf("#29E6FF"), 0.32);
+    for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  }
+  ctx.restore();
+}
 function drawPrint() {
   const pxu = 150;
   const w = Math.round(layout.mhx * 2 * pxu), h = Math.round(layout.mhz * 2 * pxu);
@@ -1666,6 +2235,7 @@ function drawPrint() {
   roundRect(ctx, pxu * 0.17, pxu * 0.17, w - pxu * 0.34, h - pxu * 0.34, pxu * 0.27);
   ctx.stroke();
   ctx.setLineDash([]);
+  if (look.matPattern) { drawMatPattern(ctx, look.matPattern, w, h, pxu, light); }
   // les emplacements des cartes
   ctx.lineWidth = pxu * 0.016;
   ctx.strokeStyle = cssRgb(light, 0.32);
@@ -1704,6 +2274,16 @@ const ICONS = {
   planete: [{ mesh: "sphere", color: "#2F5BFF", y: 0.22 }, { mesh: "ring", color: "#FFC21A", y: 0.22, rx: 0.45, rz: -0.3, metal: 0.4, gloss: 140 }],
   eclair: [{ mesh: "bolt", color: "#14D49A" }],
   glace: [{ mesh: "cone", color: "#E9A55C", y: 0.02, rx: -0.42 }, { mesh: "scoop", color: "#FF8CC6", y: 0.48, z: -0.2 }],
+  lune: [{ mesh: "moon", color: "#DCE3F4", metal: 0.5, gloss: 160 }],
+  trefle: [{ mesh: "clover", color: "#22B04B" }],
+  goutte: [{ mesh: "drop", color: "#4AA8FF", gloss: 180 }],
+  fleur: [{ mesh: "flower", color: "#FF7AC8" }, { mesh: "bud", color: "#FFD23F", y: 0.2, z: 0.075 }],
+  pomme: [{ mesh: "apple", color: "#E8323C", y: 0.2 }, { mesh: "leaf", color: "#3BB54A", y: 0.38, z: 0.02, rz: -0.55 }],
+  triangle: [{ mesh: "triangle", color: "#2E2F5B", gloss: 200 }],
+  hexagone: [{ mesh: "hexagon", color: "#F2A007" }],
+  plus: [{ mesh: "plus", color: "#8BD61E" }],
+  pyramide: [{ mesh: "pyramid", color: "#D9A25E", metal: 0.25 }],
+  bonbon: [{ mesh: "candy", color: "#B44CFF" }],
 };
 const ICON_MESHES = {};
 
@@ -1855,6 +2435,73 @@ function makeGem() {
   }
   return orientedMesh(pos, nor, tris);
 }
+// Une pyramide à quatre faces plates (pointe en haut)
+function makePyramid(r, h) {
+  const pos = [], nor = [], tris = [];
+  const base = [[r, 0, r], [-r, 0, r], [-r, 0, -r], [r, 0, -r]];
+  for (let i = 0; i < 4; i++) {
+    const a = base[i], b = base[(i + 1) % 4], top = [0, h, 0];
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [top[0] - a[0], top[1] - a[1], top[2] - a[2]];
+    let n = [v[1] * u[2] - v[2] * u[1], v[2] * u[0] - v[0] * u[2], v[0] * u[1] - v[1] * u[0]];
+    const l = Math.hypot(n[0], n[1], n[2]);
+    n = n.map(function (x) { return x / l; });
+    const k = pos.length / 3;
+    [a, b, top].forEach(function (p) { pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); });
+    tris.push([k, k + 1, k + 2]);
+  }
+  const k = pos.length / 3;
+  base.forEach(function (p) { pos.push(p[0], p[1], p[2]); nor.push(0, -1, 0); });
+  tris.push([k, k + 1, k + 2], [k, k + 2, k + 3]);
+  return orientedMesh(pos, nor, tris);
+}
+// Les contours des nouvelles icônes (ils sont ensuite gonflés en 3D)
+function polarOutline(n, radius) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    const r = radius(a);
+    pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+  }
+  return pts;
+}
+// Un polygone régulier aux coins arrondis (sans points alignés, pour bien le découper en triangles)
+function roundedPolygon(sides, r, corner, turn) {
+  const pts = [], half = Math.PI / sides;
+  const d = r - corner / Math.cos(half);
+  for (let k = 0; k < sides; k++) {
+    const a = turn + k * Math.PI * 2 / sides;
+    const cx = Math.cos(a) * d, cy = Math.sin(a) * d;
+    for (let j = 0; j <= 6; j++) {
+      const f = a - half + j / 6 * half * 2;
+      pts.push([cx + Math.cos(f) * corner, cy + Math.sin(f) * corner]);
+    }
+  }
+  return pts;
+}
+function moonOutline() {
+  const R = 0.29, cx = 0.13, cy = 0.07, r = 0.24;
+  const outer = [], inner = [];
+  const back = Math.atan2(-cy, -cx);
+  for (let i = 0; i < 120; i++) {
+    const a = back + (i / 120 - 0.5) * Math.PI * 2;
+    const p = [Math.cos(a) * R, Math.sin(a) * R];
+    if (Math.hypot(p[0] - cx, p[1] - cy) > r + 0.004) { outer.push(p); }
+  }
+  const front = Math.atan2(-cy, -cx);
+  for (let i = 0; i < 120; i++) {
+    const a = front + (0.5 - i / 120) * Math.PI * 2;
+    const p = [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    if (Math.hypot(p[0], p[1]) < R - 0.004) { inner.push(p); }
+  }
+  return outer.concat(inner);
+}
+function candyOutline() {
+  const pts = [[0.31, -0.12], [0.31, 0.12]];
+  for (let i = 0; i <= 14; i++) { const a = 0.6 + i / 14 * (Math.PI - 1.2); pts.push([Math.cos(a) * 0.15, Math.sin(a) * 0.125]); }
+  pts.push([-0.31, 0.12], [-0.31, -0.12]);
+  for (let i = 0; i <= 14; i++) { const a = Math.PI + 0.6 + i / 14 * (Math.PI - 1.2); pts.push([Math.cos(a) * 0.15, Math.sin(a) * 0.125]); }
+  return pts;
+}
 function makeCone(r, h) {
   const pos = [], nor = [], tris = [], seg = 28;
   const k = Math.hypot(h, r);
@@ -1897,6 +2544,23 @@ function buildIcons() {
   ICON_MESHES.ring = makeTorus(0.31, 0.028, 0.45);
   ICON_MESHES.cone = makeCone(0.15, 0.44);
   ICON_MESHES.scoop = makeSphere(0.17, 0, 0.9);
+  ICON_MESHES.moon = makePuffy(moonOutline(), 0.12, 0.035, 4);
+  ICON_MESHES.clover = makePuffy(polarOutline(96, function (a) { return 0.085 + 0.215 * Math.pow(Math.abs(Math.cos(2 * a + Math.PI / 2)), 0.55); }), 0.11, 0.035, 4);
+  const drop = [];
+  for (let i = 0; i < 72; i++) {
+    const t = i / 72 * Math.PI * 2;
+    drop.push([0.23 * Math.sin(t) * Math.pow(Math.abs(Math.sin(t / 2)), 1.3), 0.3 * Math.cos(t)]);
+  }
+  ICON_MESHES.drop = makePuffy(drop, 0.14, 0.05, 4);
+  ICON_MESHES.flower = makePuffy(polarOutline(100, function (a) { return 0.205 + 0.095 * Math.cos(5 * a + Math.PI / 2); }), 0.1, 0.035, 4);
+  ICON_MESHES.bud = makeSphere(0.085, 0, 0.75);
+  ICON_MESHES.apple = makeSphere(0.2, 0, 0.9);
+  ICON_MESHES.leaf = makePuffy(polarOutline(40, function (a) { return 0.11 / Math.sqrt(Math.pow(Math.cos(a), 2) + Math.pow(Math.sin(a) * 2.2, 2)); }), 0.05, 0.02, 3);
+  ICON_MESHES.triangle = makePuffy(roundedPolygon(3, 0.33, 0.07, Math.PI / 2), 0.13, 0.045, 4);
+  ICON_MESHES.hexagon = makePuffy(roundedPolygon(6, 0.28, 0.06, 0), 0.13, 0.045, 4);
+  ICON_MESHES.plus = makePuffy([[0.09, 0.27], [-0.09, 0.27], [-0.09, 0.09], [-0.27, 0.09], [-0.27, -0.09], [-0.09, -0.09], [-0.09, -0.27], [0.09, -0.27], [0.09, -0.09], [0.27, -0.09], [0.27, 0.09], [0.09, 0.09]], 0.13, 0.045, 4);
+  ICON_MESHES.pyramid = makePyramid(0.22, 0.42);
+  ICON_MESHES.candy = makePuffy(candyOutline(), 0.12, 0.04, 4);
   Object.keys(ICONS).forEach(function (name) {
     ICONS[name].forEach(function (part) {
       part.local = m4compose([0, part.y || 0, part.z || 0], part.rx || 0, 0, part.rz || 0, [1, 1, 1]);
@@ -1921,7 +2585,7 @@ function createTile(symbol, index, cell) {
     rx: Spring(0, 240, 19), ry: Spring(0, 70, 8.5), rz: Spring(0, 240, 19),
     sq: Spring(1, 420, 11), size: Spring(1, 160, 15),
     flipAngle: 0, baseYaw: 0, tiltX: 0, tiltZ: 0, lift: 0,
-    foundGlow: 0, miss: 0, hoverGlow: 0, lastClack: -1,
+    foundGlow: 0, miss: 0, hoverGlow: 0, lastClack: -1, hint: 0, hintGlow: 0,
     model: new Float32Array(16), normalMat: new Float32Array(9),
     icon: ICONS[symbol] || null, iconPop: Spring(0, 260, 13), iconSpin: Spring(0, 40, 8),
     iconPhase: Math.random() * 6.28, iconVisible: false, iconModels: [],
@@ -1929,7 +2593,12 @@ function createTile(symbol, index, cell) {
 }
 
 // Les anciennes cartes s'envolent, les nouvelles sont lancées sur le tapis
-function dealTiles(pairTotal) {
+// Les dessins d'une partie : ceux des réglages, puis les autres icônes 3D, puis des emojis
+function pickSymbols(pairTotal) {
+  const extras = Object.keys(ICONS).concat(["🍕", "🎈", "🌵", "⚽", "🎸", "🚀"]).filter(function (x) { return SETTINGS.symbols.indexOf(x) < 0; });
+  return SETTINGS.symbols.concat(extras).slice(0, Math.min(pairTotal, 24));
+}
+function dealTiles(pairTotal, preset) {
   tiles.forEach(function (t, i) {
     t.leaving = true;
     leaving.push(t);
@@ -1945,15 +2614,14 @@ function dealTiles(pairTotal) {
   hovered = null;
   focusIndex = -1;
   auraShown = 0;
-  const extras = ["eclair", "glace", "diamant", "etoile", "✺", "❃"].filter(function (x) { return SETTINGS.symbols.indexOf(x) < 0; });
-  const symbols = SETTINGS.symbols.concat(extras).slice(0, pairTotal);
+  const symbols = preset ? preset.symbols : pickSymbols(pairTotal);
   drawAtlas(symbols);
   setLayout(pairTotal);
   frameCamera();
-  const deck = shuffle(symbols.map(function (s, i) { return i; }).concat(symbols.map(function (s, i) { return i; })));
+  const deck = preset ? preset.deck.slice() : shuffle(symbols.map(function (s, i) { return i; }).concat(symbols.map(function (s, i) { return i; })));
   const startZ = layout.mcz + layout.mhz + 2.2;
   deck.forEach(function (symbolIndex, i) {
-    const t = createTile(symbols[symbolIndex], i, cellOf(symbolIndex % 15));
+    const t = createTile(symbols[symbolIndex], i, cellOf(symbolIndex % 24));
     t.px.x = t.px.target = rand(-0.4, 0.4);
     t.pz.x = t.pz.target = startZ;
     t.py.x = t.py.target = REST_Y + 2.4 + i * 0.03;
@@ -2100,7 +2768,9 @@ function landTile(t, impact) {
 function finishTile(t, dt) {
   t.foundGlow += ((t.found ? 1 : 0) - t.foundGlow) * Math.min(1, dt * 5);
   t.miss = Math.max(0, t.miss - dt * 1.3);
-  t.hoverGlow += ((t.lift > 0 ? 1 : 0) - t.hoverGlow) * Math.min(1, dt * 10);
+  t.hoverGlow += ((t.lift > 0 && !t.hint ? 1 : 0) - t.hoverGlow) * Math.min(1, dt * 10);
+  t.hint = Math.max(0, t.hint - dt);
+  t.hintGlow += ((t.hint > 0 ? 1 : 0) - t.hintGlow) * Math.min(1, dt * 8);
   const s = Math.max(0.0001, t.size.x);
   const sq = clamp(t.sq.x, 0.7, 1.3);
   const sxz = 1 + (1 - sq) * 0.35;
@@ -2151,7 +2821,10 @@ function updateShowcase(dt) {
   finishTile(showcase, dt);
   if (showcase.size.target === 0 && showcase.size.x < 0.02) { showcase = null; }
 }
-function canFlip(t) { return playing && !peeking && opened.length < 2 && !t.open && !t.found && !t.leaving; }
+function canFlip(t) {
+  if (battle && battle.started) { return !battle.ended && !battle.busy && myTurn() && currentScreen === null && opened.length < 2 && !t.open && !t.found && !t.leaving; }
+  return playing && !peeking && opened.length < 2 && !t.open && !t.found && !t.leaving;
+}
 
 // ----- la mascotte -----
 const mascot = { y: 0, vy: 0, sq: Spring(1, 320, 10), roll: Spring(0, 80, 7), size: Spring(1, 110, 9), face: look.emoji, faceTimer: 0, idle: 2.5 };
@@ -2386,7 +3059,7 @@ let discoTarget = 0;
 let trauma = 0;
 function burst(t) { burstAt(t.px.x, t.py.x + 0.15, t.pz.x); }
 function burstAt(x, y, z) {
-  const colors = [COL.accent, COL.pop, [1, 1, 1], [0.55, 0.45, 1]];
+  const colors = COL.effect.concat([[1, 1, 1]]);
   const n = reduceMotion ? 8 : 22;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + rand(-0.2, 0.2), sp = rand(1.5, 3.6);
@@ -2404,7 +3077,8 @@ function makeSnow(count) {
   }
 }
 function launchConfetti() {
-  const palette = [COL.pop, COL.accent, linOf("#7B5CFF"), linOf("#FFB020"), linOf("#3FD0FF"), [0.95, 0.95, 0.95]];
+  const palette = COL.effect;
+  const effect = look.effect || SHOP.effets[0];
   const n = reduceMotion ? 60 : 170;
   [-1, 1].forEach(function (side) {
     const origin = [side * (layout.mhx + 0.2), MAT_TOP + 0.2, layout.mcz + layout.mhz - 0.1];
@@ -2420,10 +3094,10 @@ function launchConfetti() {
         landed: false, life: 6, phase: rand(0, 6.28),
       });
     }
-    // quelques étoiles des réglages volent avec
-    SETTINGS.confettiEmojis.forEach(function (ch, i) {
+    // quelques emojis de l'effet choisi volent avec
+    effect.emojis.forEach(function (ch, i) {
       for (let k = 0; k < 3; k++) {
-        const entry = emojiTexture(ch, pick(["#FF5FD2", "#FFB020", "#7B5CFF", "#3FD0FF"]));
+        const entry = emojiTexture(ch, pick(effect.palette));
         addSprite(entry, origin, 0.34, { life: 4.5, overlay: false, vel: [-side * rand(0.5, 3), rand(7, 11), -rand(1, 4)], gravity: 9, floor: MAT_TOP + 0.15, spin: rand(-6, 6), drag: 0.35 });
       }
     });
@@ -2491,6 +3165,13 @@ function audioReady() {
 function tone(freq, when, length, wave, volume, freqEnd) {
   const ctx = audioReady();
   if (!ctx || ctx.state !== "running") { return; }
+  // le pack de sons choisi dans la boutique change le timbre, la hauteur et la durée
+  const pack = look.sound || {};
+  if (pack.wave) { wave = pack.wave; }
+  freq = freq * (pack.pitch || 1);
+  if (freqEnd) { freqEnd = freqEnd * (pack.pitch || 1); }
+  length = length * (pack.decay || 1);
+  volume = volume * (pack.volume || 1) * (wave === "square" || wave === "sawtooth" ? 0.55 : 1);
   const t = ctx.currentTime + when;
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = wave;
@@ -2811,7 +3492,7 @@ function updateHover() {
   }
   tiles.forEach(function (t, i) {
     const focused = keyboardMode && i === focusIndex && canFlip(t);
-    t.lift = (t === hovered || focused) ? 0.16 : 0;
+    t.lift = t.hint > 0 ? 0.24 : (t === hovered || focused) ? 0.16 : 0;
   });
   const overMascot = pointer.inside && pointer.mouse && pickMascot(pointer.x, pointer.y);
   canvas.style.cursor = (hovered || overMascot) ? "pointer" : "default";
@@ -2841,9 +3522,10 @@ canvas.addEventListener("keydown", function (e) {
     e.preventDefault();
     keyboardMode = true;
     if (focusIndex < 0) { focusIndex = 0; return; }
-    const col = focusIndex % 4 + keys[e.key][0], row = Math.floor(focusIndex / 4) + keys[e.key][1];
-    const next = row * 4 + col;
-    if (col >= 0 && col < 4 && next >= 0 && next < tiles.length) { focusIndex = next; }
+    const cols = layout.cols;
+    const col = focusIndex % cols + keys[e.key][0], row = Math.floor(focusIndex / cols) + keys[e.key][1];
+    const next = row * cols + col;
+    if (col >= 0 && col < cols && next >= 0 && next < tiles.length) { focusIndex = next; }
   } else if ((e.key === "Enter" || e.key === " ") && focusIndex >= 0) {
     e.preventDefault();
     audioReady();
@@ -2862,7 +3544,8 @@ function showSound() {
 }
 function showScreen(name) {
   if (name === "intro") { document.querySelector("#introWallet").textContent = walletText() + " ✨"; }
-  ["intro", "end", "shop", "account"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
+  if (name === "battle") { renderBattleGate(); }
+  ["intro", "end", "shop", "account", "ranking", "levels", "battle", "parent"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
   document.querySelector("#hud").classList.toggle("on", name === null);
   document.querySelector("#tools").classList.toggle("on", name === null);
   const sheet = name ? document.querySelector("#" + name) : null;
@@ -2872,7 +3555,7 @@ function showScreen(name) {
   keepAwake(name === null);
   if (sheet) { const b = sheet.querySelector("button"); if (b) { b.focus({ preventScroll: true }); } } else { canvas.focus({ preventScroll: true }); }
 }
-function showEnd(stars, rank, recordLine, isRecord, earned, boosted) {
+function showEnd(stars, rank, recordLine, isRecord, earned, boosted, lost) {
   document.querySelector("#earned").textContent = "+" + fmt(earned) + " ✨ dans ta banque" + (boosted ? " (boost x2)" : "");
   document.querySelector("#endWallet").textContent = walletText() + " ✨";
   document.querySelector("#rank").textContent = rank;
@@ -2888,31 +3571,79 @@ function showEnd(stars, rank, recordLine, isRecord, earned, boosted) {
     html += STAR_SVG.replace("FILL", i < stars ? SETTINGS.accent : "none").replace("<svg", '<svg style="animation-delay:' + (0.25 + i * 0.15) + 's"');
   }
   document.querySelector("#stars").innerHTML = html;
-  document.querySelector("#switchMode").textContent = pairCount === chillPairs ? "Tryhard" : "Chill";
+  const next = document.querySelector("#switchMode");
+  if (level === 0) { next.textContent = "Tryhard"; next.dataset.go = "levels"; }
+  else if (lost) { next.textContent = "Niveaux"; next.dataset.go = "levels"; }
+  else if (level < LEVELS.length) { next.textContent = "Niveau " + (level + 1); next.dataset.go = "next"; }
+  else { next.textContent = "Chill"; next.dataset.go = "chill"; }
+  document.querySelector("#replay").textContent = lost ? "Réessayer" : "Rejouer";
   showScreen("end");
 }
-function startMode(count) {
+function startLevel(n) {
   sfx.ui();
-  const unfinished = tiles.length > 0 && pairs < pairCount;
-  if (count === pairCount && unfinished) {
+  if (typeof leaveBattle === "function") { leaveBattle(); }
+  const count = n > 0 ? LEVELS[n - 1].pairs : chillPairs;
+  const unfinished = tiles.length > 0 && pairs < pairCount && seconds < (levelInfo().time || Infinity);
+  if (n === level && count === pairCount && unfinished) {
     // même mode, partie pas finie : on reprend là où on en était
     playing = true;
     if (moves > 0 || opened.length > 0) { startClock(); }
     showScreen(null);
   } else {
+    level = n;
     pairCount = count;
     newGame();
   }
 }
-document.querySelector("#chillBtn").addEventListener("click", function () { audioReady(); startMode(chillPairs); });
-document.querySelector("#tryhardBtn").addEventListener("click", function () { audioReady(); startMode(tryhardPairs); });
+document.querySelector("#chillBtn").addEventListener("click", function () { audioReady(); startLevel(0); });
+document.querySelector("#tryhardBtn").addEventListener("click", function () { audioReady(); openLevels("intro"); });
 document.querySelector("#replay").addEventListener("click", function () { audioReady(); sfx.ui(); newGame(); });
 document.querySelector("#switchMode").addEventListener("click", function () {
   audioReady();
-  sfx.ui();
-  pairCount = pairCount === chillPairs ? tryhardPairs : chillPairs;
-  newGame();
+  const go = this.dataset.go;
+  if (go === "levels") { openLevels("end"); }
+  else if (go === "next") { startLevel(level + 1); }
+  else { startLevel(0); }
 });
+
+// ----- l'écran des niveaux tryhard -----
+let levelsReturn = "intro";
+function levelUnlocked(n) { return ownerMode || n <= bank.level; }
+function openLevels(from) {
+  levelsReturn = from;
+  sfx.ui();
+  renderLevels();
+  showScreen("levels");
+}
+function renderLevels() {
+  const box = document.querySelector("#levelGrid");
+  box.innerHTML = "";
+  LEVELS.forEach(function (info, i) {
+    const n = i + 1, open = levelUnlocked(n), got = bank.levelStars[n] || 0;
+    const b = document.createElement("button");
+    b.className = "lvl" + (open ? "" : " locked") + (got ? " done" : "") + (n === bank.level && !got ? " current" : "");
+    b.disabled = !open;
+    const num = document.createElement("b");
+    num.textContent = open ? n : "🔒";
+    const name = document.createElement("span");
+    name.className = "lvl-name";
+    name.textContent = info.name;
+    const meta = document.createElement("small");
+    meta.textContent = info.pairs + " paires" + (info.time ? " · ⏱️ " + formatTime(info.time) : "") + (info.shuffle ? " · 🔀" : "");
+    const st = document.createElement("span");
+    st.className = "lvl-stars";
+    st.textContent = "★★★".slice(0, got) + "☆☆☆".slice(got);
+    b.append(num, name, meta, st);
+    b.setAttribute("aria-label", "Niveau " + n + " : " + info.name + (open ? "" : " (verrouillé)"));
+    b.addEventListener("click", function () { audioReady(); startLevel(n); });
+    box.append(b);
+  });
+  const done = Object.keys(bank.levelStars).filter(function (k) { return bank.levelStars[k] > 0; }).length;
+  document.querySelector("#levelsInfo").textContent = ownerMode
+    ? "Mode créateur : tous les niveaux sont ouverts."
+    : done + " niveau" + (done > 1 ? "x" : "") + " sur " + LEVELS.length + " gagnés. Gagne un niveau pour ouvrir le suivant.";
+}
+document.querySelector("#levelsClose").addEventListener("click", function () { sfx.ui(); showScreen(levelsReturn); });
 document.querySelector("#helpBtn").addEventListener("click", function () {
   if (!playing) { return; }
   playing = false;
@@ -2926,23 +3657,33 @@ document.querySelector("#soundBtn").addEventListener("click", function () {
   sfx.ui();
 });
 document.querySelector("#chillBtn small").textContent = chillPairs + " paires";
-document.querySelector("#tryhardBtn small").textContent = tryhardPairs + " paires";
+document.querySelector("#tryhardBtn small").textContent = LEVELS.length + " niveaux";
 
 
 // ----- la banque et la boutique -----
 const SAVE_KEY = "memory-boutique";
-const bank = { aura: 0, owned: [], equipped: { cartes: "", tapis: "", mascottes: "" }, peeks: 0, boosts: 0 };
+const bank = { aura: 0, owned: [], equipped: {}, peeks: 0, hints: 0, shields: 0, boosts: 0, level: 1, levelStars: {} };
 // Sans compte, la banque est gardée sur l'appareil ; avec un compte, aussi en ligne
 function bankKey() { return currentUser ? SAVE_KEY + "-" + currentUser.uid : SAVE_KEY; }
 function readSaved(key) {
   try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
 }
+// Les rayons dont on équipe un objet (les bonus, eux, se consomment)
+const EQUIP_RAYONS = ["cartes", "tapis", "tables", "mascottes", "effets", "sons", "titres"];
+const CONSUMABLES = ["peeks", "hints", "shields", "boosts"];
+function emptyEquipped() {
+  const e = {};
+  EQUIP_RAYONS.forEach(function (r) { e[r] = ""; });
+  return e;
+}
 function resetBank() {
   bank.aura = 0;
+  bank.level = 1;
+  bank.levelStars = {};
+  bank.claimed = 0;
   bank.owned = [];
-  bank.equipped = { cartes: "", tapis: "", mascottes: "" };
-  bank.peeks = 0;
-  bank.boosts = 0;
+  bank.equipped = emptyEquipped();
+  CONSUMABLES.forEach(function (k) { bank[k] = 0; });
 }
 // replace = on remplace tout ; sinon on garde le meilleur des deux (plus d'aura, tous les objets)
 function mergeBank(data, replace) {
@@ -2950,12 +3691,19 @@ function mergeBank(data, replace) {
   const num = function (v) { return Math.max(0, Number(v) || 0); };
   bank.aura = replace ? num(data.aura) : Math.max(bank.aura, num(data.aura));
   bank.owned = Array.from(new Set((replace ? [] : bank.owned).concat(Array.isArray(data.owned) ? data.owned : [])));
-  bank.equipped = Object.assign({ cartes: "", tapis: "", mascottes: "" }, replace ? {} : bank.equipped, data.equipped || {});
-  bank.peeks = replace ? num(data.peeks) : Math.max(bank.peeks, num(data.peeks));
-  bank.boosts = replace ? num(data.boosts) : Math.max(bank.boosts, num(data.boosts));
+  bank.equipped = Object.assign(emptyEquipped(), replace ? {} : bank.equipped, data.equipped || {});
+  CONSUMABLES.forEach(function (k) { bank[k] = replace ? num(data[k]) : Math.max(bank[k] || 0, num(data[k])); });
+  bank.level = Math.min(LEVELS.length, Math.max(1, replace ? num(data.level) : Math.max(bank.level || 1, num(data.level))));
+  const stars = replace ? {} : Object.assign({}, bank.levelStars);
+  const theirs = data.levelStars && typeof data.levelStars === "object" ? data.levelStars : {};
+  Object.keys(theirs).forEach(function (k) { stars[k] = Math.min(3, Math.max(stars[k] || 0, num(theirs[k]))); });
+  bank.levelStars = stars;
+  bank.claimed = replace ? num(data.claimed) : Math.max(bank.claimed || 0, num(data.claimed));
 }
 function bankData() {
-  return { aura: bank.aura, owned: bank.owned, equipped: bank.equipped, peeks: bank.peeks, boosts: bank.boosts };
+  const d = { aura: bank.aura, owned: bank.owned, equipped: bank.equipped, level: bank.level, levelStars: bank.levelStars, claimed: bank.claimed || 0 };
+  CONSUMABLES.forEach(function (k) { d[k] = bank[k] || 0; });
+  return d;
 }
 function loadBank() {
   resetBank();
@@ -2975,10 +3723,15 @@ function isOwned(rayon, item) { return ownerMode || item.price === 0 || bank.own
 // Pose sur la table les cartes, le tapis et la mascotte choisis
 function applyLook(choice) {
   const card = itemOf("cartes", choice.cartes), mat = itemOf("tapis", choice.tapis), pet = itemOf("mascottes", choice.mascottes);
-  const matChanged = look.mat !== mat.color;
+  const table = itemOf("tables", choice.tables), effect = itemOf("effets", choice.effets), sound = itemOf("sons", choice.sons);
+  const matChanged = look.mat !== mat.color || look.matPattern !== (mat.pattern || "");
   look.pop = card.color;
   look.finish = FINISHES[card.finish] || 0;
   look.mat = mat.color;
+  look.matPattern = mat.pattern || "";
+  look.sky = table.color;
+  look.effect = effect;
+  look.sound = sound;
   look.emoji = pet.emoji;
   if (mascot.faceTimer <= 0) { mascot.face = look.emoji; }
   loadColors();
@@ -3029,45 +3782,97 @@ function swatchStyle(rayon, item) {
         "radial-gradient(circle at 58% 22%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 35% 72%, rgba(255, 110, 220, 0.65), transparent 55%), " +
         "radial-gradient(circle at 75% 35%, rgba(90, 200, 255, 0.5), transparent 50%), " + item.color;
     }
+    if (item.finish === "neon") {
+      return "background: radial-gradient(circle, transparent 0 34%, " + item.color + " 37% 45%, transparent 49%), #120d1f; box-shadow: 0 0 14px -2px " + item.color + ", inset 0 0 8px " + item.color;
+    }
+    if (item.finish === "marble") {
+      const vein = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 > 0.3 ? "rgba(60,50,70,0.28)" : "rgba(230,190,110,0.75)";
+      return "background: linear-gradient(118deg, transparent 0 38%, " + vein + " 40%, transparent 43% 62%, " + vein + " 63.5%, transparent 65%), " +
+        "linear-gradient(32deg, transparent 0 55%, " + vein + " 56.5%, transparent 58%), " + item.color;
+    }
+    if (item.finish === "carbon") {
+      return "background: conic-gradient(rgba(255,255,255,0.14) 25%, transparent 0 50%, rgba(255,255,255,0.14) 0 75%, transparent 0) 0 0 / 6px 6px, linear-gradient(135deg, #59607a, " + item.color + " 55%, #11131a)";
+    }
+    if (item.finish === "rainbow") {
+      return "background: linear-gradient(135deg, #FF5A5F, #FFB020, #FFE14A, #5FE37A, #2EC5FF, #7B5CFF, #FF5FD2)";
+    }
     return "background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(120,240,255,0.35) 38%, rgba(255,250,140,0.35) 66%, rgba(255,255,255,0.45)), " + item.color;
   }
   if (rayon === "tapis") {
-    return "background: " + item.color + "; outline: 2px dashed rgba(255,255,255,0.55); outline-offset: -7px";
+    const motifs = {
+      pois: "radial-gradient(rgba(255,255,255,0.45) 2.5px, transparent 3px) 0 0 / 11px 11px, ",
+      rayures: "repeating-linear-gradient(45deg, rgba(255,255,255,0.3) 0 4px, transparent 4px 11px), ",
+      damier: "conic-gradient(rgba(255,255,255,0.2) 25%, transparent 0 50%, rgba(255,255,255,0.2) 0 75%, transparent 0) 0 0 / 16px 16px, ",
+      etoiles: "radial-gradient(#fff 1px, transparent 1.6px) 3px 5px / 13px 11px, radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1.6px) 9px 1px / 17px 15px, ",
+      vagues: "radial-gradient(circle at 50% 120%, transparent 6px, rgba(255,255,255,0.35) 7px, transparent 8.5px) 0 0 / 14px 10px, ",
+      grille: "linear-gradient(rgba(41,230,255,0.5) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, rgba(255,63,216,0.5) 1px, transparent 1px) 0 0 / 10px 10px, ",
+    };
+    return "background: " + (motifs[item.pattern] || "") + item.color + "; outline: 2px dashed rgba(255,255,255,0.55); outline-offset: -7px";
+  }
+  if (rayon === "tables") {
+    return "background: " + item.color + "; border-radius: 50%; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.12), 0 4px 10px -4px rgba(30,20,64,0.5)";
+  }
+  if (rayon === "effets") {
+    const stops = item.palette.map(function (c, i) { return c + " " + Math.round(i / item.palette.length * 100) + "% " + Math.round((i + 1) / item.palette.length * 100) + "%"; });
+    return "background: conic-gradient(" + stops.join(", ") + "); font-size: 26px";
   }
   return "";
+}
+// Plus c'est cher, plus c'est rare
+function rarityOf(item) {
+  if (item.price === 0) { return ["base", "de base"]; }
+  if (item.price < 1000) { return ["commun", "commun"]; }
+  if (item.price < 2500) { return ["rare", "rare"]; }
+  if (item.price < 5000) { return ["epique", "épique"]; }
+  return ["legendaire", "légendaire"];
+}
+function shopProgressText() {
+  let total = 0, mine = 0;
+  EQUIP_RAYONS.forEach(function (r) {
+    SHOP[r].forEach(function (item) { total++; if (isOwned(r, item)) { mine++; } });
+  });
+  return ownerMode ? "Créateur : les " + total + " objets sont à toi." : mine + " objets sur " + total + " sont à toi.";
 }
 function renderShop() {
   document.querySelector("#wallet").textContent = walletText();
   document.querySelectorAll("#shopTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === shopTab); });
+  document.querySelector("#shopProgress").textContent = shopProgressText();
+  document.querySelector("#packsTab").hidden = !(activePacks().length || ownerMode);
   const box = document.querySelector("#shopItems");
   box.innerHTML = "";
+  if (shopTab === "packs") { renderPacks(box); updateShopAction(); return; }
   SHOP[shopTab].forEach(function (item) {
     const b = document.createElement("button");
     const owned = shopTab !== "bonus" && isOwned(shopTab, item);
     const equipped = shopTab !== "bonus" && bank.equipped[shopTab] === item.id || (shopTab !== "bonus" && !bank.equipped[shopTab] && item === SHOP[shopTab][0]);
-    b.className = "item" + (item.id === shopSelected ? " selected" : "") + (equipped ? " equipped" : "");
+    const rarity = rarityOf(item);
+    b.className = "item " + rarity[0] + (item.id === shopSelected ? " selected" : "") + (equipped ? " equipped" : "");
     const sw = document.createElement("span");
-    sw.className = "swatch" + (shopTab === "mascottes" || shopTab === "bonus" ? " plain" : "");
+    sw.className = "swatch" + (shopTab === "mascottes" || shopTab === "bonus" || shopTab === "sons" ? " plain" : shopTab === "titres" ? " title" : "");
     sw.setAttribute("style", swatchStyle(shopTab, item));
-    sw.textContent = item.emoji || item.icon || "";
+    sw.textContent = item.emoji || item.icon || (item.emojis ? item.emojis[0] : "");
+    const tag = document.createElement("span");
+    tag.className = "rarity r-" + rarity[0];
+    tag.textContent = rarity[1];
     const name = document.createElement("span");
     name.className = "name";
     name.textContent = item.name;
     const price = document.createElement("span");
     price.className = "price";
     price.textContent = equipped ? "équipé" : owned ? "à toi" : fmt(item.price) + " ✨";
-    b.append(sw, name, price);
+    b.append(sw, name, tag, price);
     b.addEventListener("click", function () { selectItem(item.id); });
     box.appendChild(b);
   });
   updateShopAction();
 }
-function currentItem() { return SHOP[shopTab].find(function (it) { return it.id === shopSelected; }) || SHOP[shopTab][0]; }
+function shopList() { return shopTab === "packs" ? activePacks() : SHOP[shopTab]; }
+function currentItem() { const list = shopList(); return list.find(function (it) { return it.id === shopSelected; }) || list[0]; }
 function selectItem(id) {
   shopSelected = id;
   sfx.ui();
   const item = currentItem();
-  if (shopTab !== "bonus") {
+  if (shopTab !== "bonus" && shopTab !== "packs") {
     // on l'essaie tout de suite sur la table
     const choice = Object.assign({}, bank.equipped);
     choice[shopTab] = id;
@@ -3079,7 +3884,9 @@ function selectItem(id) {
         later(Math.abs(t.slot.x) * 0.06 + (t.slot.z - layout.slots[0].z) * 0.08, function () { if (!t.py.held) { t.py.v += 3.2; } });
       });
     }
-    if (shopTab === "tapis") { ringAt(0, layout.mcz); }
+    if (shopTab === "tapis" || shopTab === "tables") { ringAt(0, layout.mcz); }
+    if (shopTab === "effets") { launchConfetti(); }
+    if (shopTab === "sons") { audioReady(); sfx.flip(); later(0.25, function () { sfx.match(3); }); }
   }
   renderShop();
 }
@@ -3087,11 +3894,12 @@ function updateShopAction() {
   const item = currentItem();
   const button = document.querySelector("#shopAction");
   const hint = document.querySelector("#shopHint");
+  if (shopTab === "packs") { updatePackAction(item, button, hint); return; }
   const missing = item.price - bank.aura;
   button.disabled = false;
   if (shopTab === "bonus") {
-    const have = item.peeks ? bank.peeks : bank.boosts;
-    hint.textContent = item.about + " Tu en as " + have + ".";
+    const kind = CONSUMABLES.find(function (k) { return item[k]; });
+    hint.textContent = item.about + " Tu en as " + (bank[kind] || 0) + ".";
     if (ownerMode) {
       button.textContent = "Prendre (gratuit pour toi)";
       return;
@@ -3116,18 +3924,19 @@ function updateShopAction() {
 }
 function shopAction() {
   const item = currentItem();
+  if (shopTab === "packs") { buyPack(item); return; }
   if (shopTab === "bonus") {
     if (!ownerMode) {
       if (bank.aura < item.price) { return; }
       bank.aura -= item.price;
     }
-    if (item.peeks) { bank.peeks += item.peeks; }
-    if (item.boosts) { bank.boosts += item.boosts; }
+    CONSUMABLES.forEach(function (k) { if (item[k]) { bank[k] = (bank[k] || 0) + item[k]; } });
     celebrateBuy();
   } else if (isOwned(shopTab, item)) {
     bank.equipped[shopTab] = item.id;
     sfx.ui();
     mascotHop(4);
+    if (shopTab === "mascottes" || shopTab === "titres") { syncRankEntry(); }
   } else {
     if (bank.aura < item.price) { return; }
     bank.aura -= item.price;
@@ -3153,11 +3962,27 @@ function celebrateBuy() {
 function updatePeekButton() {
   document.querySelector("#peekBtn").hidden = bank.peeks <= 0;
   document.querySelector("#peekCount").textContent = bank.peeks;
+  document.querySelector("#hintBtn").hidden = !(bank.hints > 0);
+  document.querySelector("#hintCount").textContent = bank.hints || 0;
 }
+// Un indice : montre où se cache la jumelle de la carte retournée
+document.querySelector("#hintBtn").addEventListener("click", function () {
+  if (!playing || peeking || !(bank.hints > 0)) { return; }
+  if (opened.length !== 1) { sayBig("Retourne une carte", "puis touche l'indice", "oops"); return; }
+  const first = opened[0];
+  const twin = tiles.find(function (t) { return t !== first && t.symbol === first.symbol && !t.found; });
+  if (!twin) { return; }
+  bank.hints = bank.hints - 1;
+  saveBank();
+  updatePeekButton();
+  twin.hint = 1.8;
+  sfx.ui();
+  mascotReact("🤓", 1.2);
+});
 document.querySelectorAll("#shopTabs button").forEach(function (b) {
   b.addEventListener("click", function () {
     shopTab = b.dataset.tab;
-    shopSelected = shopTab === "bonus" ? SHOP.bonus[0].id : (bank.equipped[shopTab] || SHOP[shopTab][0].id);
+    shopSelected = shopTab === "bonus" || shopTab === "packs" ? (shopList()[0] || {}).id : (bank.equipped[shopTab] || SHOP[shopTab][0].id);
     applyLook(bank.equipped);
     sfx.ui();
     renderShop();
@@ -3258,6 +4083,8 @@ function onUser(user) {
   currentUser = user;
   ownerMode = false;
   deleteArmed = false;
+  rankEntry = undefined;
+  if (walletUnsub) { walletUnsub(); walletUnsub = null; }
   loadBank();
   refreshBank();
   renderAccount();
@@ -3279,6 +4106,8 @@ function onUser(user) {
     saveBank();
     refreshBank();
     renderAccount();
+    syncRankEntry();
+    listenWallet(user);
   }).catch(function () {
     setAuthMsg("Connecté, mais la sauvegarde en ligne ne répond pas.", true);
   });
@@ -3325,9 +4154,13 @@ function renderAccount() {
     document.querySelector("#profileEmail").textContent = user.email || "";
     document.querySelector("#ownerBadge").hidden = !ownerMode;
     document.querySelector("#syncText").textContent = ownerMode
-      ? "Mode créateur : toute la boutique est à toi, gratuitement."
+      ? "Mode créateur : toute la boutique est à toi, gratuitement, et tu as 1 milliard d'aura au classement."
       : "Ta progression est sauvegardée en ligne : tu la retrouves sur tous tes appareils.";
+    document.querySelector("#verifyBox").hidden = isRealPlayer(user);
+    const input = document.querySelector("#nameInput");
+    if (document.activeElement !== input) { input.value = rankName(user); }
   }
+  updateRankButtons();
 }
 function openAccount(from) {
   accountReturn = from;
@@ -3365,13 +4198,15 @@ function submitAuth(e) {
   setAuthMsg("Un instant…");
   const job = authMode === "signup"
     ? A.createUserWithEmailAndPassword(fb.auth, email, password).then(function (cred) {
+        // un mail de vérification : seuls les vrais comptes entrent dans le classement
+        A.sendEmailVerification(cred.user).catch(function () {});
         if (!name) { return null; }
-        return A.updateProfile(cred.user, { displayName: name }).then(function () { renderAccount(); pushCloud(); });
+        return A.updateProfile(cred.user, { displayName: name }).then(function () { renderAccount(); pushCloud(); syncRankEntry(); });
       })
     : A.signInWithEmailAndPassword(fb.auth, email, password);
   job.then(function () {
     document.querySelector("#authPassword").value = "";
-    setAuthMsg(authMode === "signup" ? "Compte créé, bienvenue !" : "Te revoilà !");
+    setAuthMsg(authMode === "signup" ? "Compte créé, bienvenue ! Regarde tes mails pour le vérifier." : "Te revoilà !");
     sfx.coin();
     mascotReact("🥳", 1.6);
   }).catch(showAuthError).finally(function () { setAuthBusy(false); });
@@ -3424,6 +4259,7 @@ document.querySelector("#deleteBtn").addEventListener("click", function () {
   const user = currentUser;
   setAuthBusy(true);
   fb.S.deleteDoc(fb.S.doc(fb.db, "players", user.uid)).catch(function () {})
+    .then(function () { return fb.S.deleteDoc(fb.S.doc(fb.db, "leaderboard", user.uid)).catch(function () {}); })
     .then(function () { return fb.A.deleteUser(user); })
     .then(function () {
       try { localStorage.removeItem(SAVE_KEY + "-" + user.uid); } catch (e) { /* tant pis */ }
@@ -3433,6 +4269,950 @@ document.querySelector("#deleteBtn").addEventListener("click", function () {
     .finally(function () { deleteArmed = false; setAuthBusy(false); renderAccount(); });
 });
 document.querySelector("#accountBtn").addEventListener("click", function () { audioReady(); openAccount(null); });
+
+// ----- les packs d'étoiles (vrai argent, via Stripe) -----
+let parentAnswer = 0;
+let parentPack = null;
+let walletUnsub = null;
+function activePacks() { return PAYMENTS.packs.filter(function (p) { return !!p.link; }); }
+function renderPacks(box) {
+  const list = activePacks();
+  if (!list.length) {
+    const note = document.createElement("p");
+    note.className = "shop-hint";
+    note.style.gridColumn = "1 / -1";
+    note.textContent = "Les packs d'étoiles ne sont pas encore branchés. Créateur : suis le guide PAIEMENTS.md, puis colle tes liens Stripe dans PAYMENTS.";
+    box.append(note);
+    return;
+  }
+  list.forEach(function (pack) {
+    const b = document.createElement("button");
+    b.className = "item" + (pack.id === shopSelected ? " selected" : "");
+    const sw = document.createElement("span");
+    sw.className = "swatch pack";
+    sw.textContent = "✨";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = fmt(pack.aura) + " ✨";
+    const sub = document.createElement("span");
+    sub.className = "rarity " + (pack.best ? "r-pack" : "r-commun");
+    sub.textContent = pack.best || pack.name;
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = pack.price;
+    b.append(sw, name, sub, price);
+    b.addEventListener("click", function () { selectItem(pack.id); });
+    box.append(b);
+  });
+}
+function updatePackAction(pack, button, hint) {
+  button.disabled = false;
+  if (!pack) { button.textContent = "Bientôt"; button.disabled = true; hint.textContent = ""; return; }
+  if (ownerMode) { button.textContent = "Tu as déjà tout (∞)"; button.disabled = true; hint.textContent = "Mode créateur : tes étoiles sont infinies."; return; }
+  if (!currentUser) {
+    button.textContent = "Crée un compte pour acheter";
+    hint.textContent = "Il faut un compte pour savoir à qui donner les étoiles.";
+    return;
+  }
+  button.textContent = "Acheter " + pack.name.toLowerCase() + " · " + pack.price;
+  hint.textContent = "Paiement sécurisé par Stripe : carte, Apple Pay, Google Pay ou PayPal. Demande toujours à un adulte.";
+}
+function buyPack(pack) {
+  if (!pack || ownerMode) { return; }
+  if (!currentUser) { authMode = "signup"; openAccount("shop"); return; }
+  parentPack = pack;
+  const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+  parentAnswer = a * b;
+  document.querySelector("#parentPack").textContent = fmt(pack.aura) + " ✨ pour " + pack.price;
+  document.querySelector("#parentQuestion").textContent = "Combien font " + a + " × " + b + " ?";
+  document.querySelector("#parentAnswer").value = "";
+  document.querySelector("#parentMsg").textContent = "";
+  sfx.ui();
+  showScreen("parent");
+}
+document.querySelector("#parentForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const msg = document.querySelector("#parentMsg");
+  if (Number(document.querySelector("#parentAnswer").value.trim()) !== parentAnswer) {
+    msg.textContent = "Ce n'est pas la bonne réponse.";
+    msg.classList.add("error");
+    return;
+  }
+  const pack = parentPack, user = currentUser;
+  if (!pack || !user) { return; }
+  // Stripe saura à quel compte donner les étoiles grâce à client_reference_id
+  const url = pack.link + (pack.link.indexOf("?") >= 0 ? "&" : "?") + "client_reference_id=" + encodeURIComponent(user.uid) +
+    (user.email ? "&prefilled_email=" + encodeURIComponent(user.email) : "") + "&locale=fr";
+  msg.classList.remove("error");
+  msg.textContent = "La page de paiement s'ouvre…";
+  const win = window.open(url, "_blank");
+  if (!win) { location.href = url; return; }   // fenêtre bloquée : on y va dans cet onglet
+  try { win.opener = null; } catch (err) { /* tant pis */ }
+  showScreen("shop");
+});
+document.querySelector("#parentCancel").addEventListener("click", function () { sfx.ui(); showScreen("shop"); });
+// Les étoiles achetées arrivent dans wallets/{uid} (écrit seulement par le serveur, après le paiement)
+function listenWallet(user) {
+  if (walletUnsub) { walletUnsub(); walletUnsub = null; }
+  if (!fb || !user) { return; }
+  walletUnsub = fb.S.onSnapshot(fb.S.doc(fb.db, "wallets", user.uid), function (snap) {
+    if (currentUser !== user || !snap.exists()) { return; }
+    const bought = Math.max(0, Number(snap.data().bought) || 0);
+    const delta = bought - (bank.claimed || 0);
+    if (delta <= 0) { return; }
+    bank.claimed = bought;
+    bank.aura = bank.aura + delta;
+    saveBank();
+    refreshBank();
+    launchConfetti();
+    sfx.coin();
+    mascotReact("🤑", 2);
+    sayBig("Merci ! +" + fmt(delta) + " ✨", "tes étoiles sont arrivées", "combo");
+  }, function () {});
+}
+// Retour de la page de paiement
+if (new URLSearchParams(location.search).get("merci")) {
+  try { history.replaceState(null, "", location.pathname); } catch (e) { /* tant pis */ }
+  setTimeout(function () { sayBig("Merci !", "tes étoiles arrivent dans un instant", "combo"); }, 2500);
+}
+
+// ----- le classement (seulement des vrais comptes, vérifiés) -----
+// Chaque joueur a une ligne dans Firestore : leaderboard/{son identifiant}.
+// Les règles de sécurité (firestore.rules) refusent les comptes non vérifiés,
+// et plus de RANK_MAX_GAME d'aura par partie : impossible de tricher depuis la console.
+const CREATOR_SCORE = 1000000000;   // le créateur est à 1 milliard
+const RANK_MAX_GAME = 40000;        // le plus qu'une partie parfaite peut rapporter (18 paires, bonus de niveau, boost x2)
+const RANK_TOP = 50;
+let rankEntry;           // undefined = pas encore lu, null = pas encore dans le classement
+let rankPending = 0;     // de l'aura gagnée qui n'a pas encore pu être envoyée
+let rankTimer = null;
+let rankReturn = null;
+let rankMine = null;     // { place, total } pour le joueur connecté
+
+// Un vrai joueur : adresse mail vérifiée (Google, Apple… le sont déjà) ou le créateur
+function isRealPlayer(user) { return !!user && (user.emailVerified || ownerMode); }
+function rankName(user) {
+  const raw = (user && (user.displayName || (user.email || "").split("@")[0])) || "Joueur";
+  // pour un compte Google, on ne montre que le prénom
+  let name = raw.trim().split(/\s+/)[0].slice(0, 16);
+  if (name.length < 2) { name = (name + "★").slice(0, 2); }
+  return name;
+}
+function rankEmoji() { return itemOf("mascottes", bank.equipped.mascottes).emoji; }
+function rankTitle() { return itemOf("titres", bank.equipped.titres).title || ""; }
+
+// Met (ou remet) le joueur connecté dans le classement, avec son pseudo et sa mascotte
+function syncRankEntry() {
+  if (!fb || !currentUser || !isRealPlayer(currentUser)) { return Promise.resolve(); }
+  const user = currentUser, S = fb.S, ref = S.doc(fb.db, "leaderboard", user.uid);
+  const read = rankEntry === undefined
+    ? S.getDoc(ref).then(function (d) { rankEntry = d.exists() ? d.data() : null; })
+    : Promise.resolve();
+  return read.then(function () {
+    if (currentUser !== user) { return null; }
+    const base = { name: rankName(user), emoji: rankEmoji(), title: rankTitle(), creator: ownerMode, updated: S.serverTimestamp() };
+    const same = !!rankEntry && rankEntry.name === base.name && rankEntry.emoji === base.emoji && (rankEntry.title || "") === base.title;
+    if (ownerMode) {
+      if (same && rankEntry.score === CREATOR_SCORE && rankEntry.creator) { return null; }
+      base.score = CREATOR_SCORE;
+      return S.setDoc(ref, base).then(function () { rankEntry = base; });
+    }
+    if (!rankEntry) {
+      base.score = Math.min(rankPending, RANK_MAX_GAME);
+      return S.setDoc(ref, base).then(function () { rankPending -= base.score; rankEntry = base; });
+    }
+    const send = Math.min(rankPending, RANK_MAX_GAME);
+    if (send <= 0 && same) { return null; }
+    if (send > 0) { base.score = S.increment(send); }
+    return S.updateDoc(ref, base).then(function () {
+      rankPending -= send;
+      rankEntry = Object.assign({}, rankEntry, { name: base.name, emoji: base.emoji, title: base.title, score: (rankEntry.score || 0) + send });
+    });
+  }).then(function () {
+    if (rankPending > 0) { scheduleRankRetry(); }
+  }).catch(function () { scheduleRankRetry(); });
+}
+function scheduleRankRetry() {
+  clearTimeout(rankTimer);
+  rankTimer = setTimeout(syncRankEntry, 12000);
+}
+// À la fin d'une partie : l'aura gagnée monte au classement
+function addToLeaderboard(earned) {
+  if (!currentUser || ownerMode) { return; }
+  rankPending += Math.max(0, Math.round(earned));
+  syncRankEntry();
+}
+
+function updateRankButtons() {
+  const on = accountsEnabled();
+  ["#rankBtn", "#introRank", "#endRank", "#battleBtn"].forEach(function (id) { document.querySelector(id).hidden = !on; });
+  let text = "";
+  if (rankMine && currentUser) { text = rankMine.place + (rankMine.place === 1 ? "er" : "e"); }
+  document.querySelector("#introRankText").textContent = text;
+  document.querySelector("#endRankText").textContent = text;
+}
+function openRanking(from) {
+  rankReturn = from;
+  if (from === null) {
+    if (!playing) { return; }
+    playing = false;
+    clearInterval(clock);
+    clock = null;
+  }
+  sfx.ui();
+  showScreen("ranking");
+  loadRanking();
+}
+function closeRanking() {
+  sfx.ui();
+  if (rankReturn === null) {
+    playing = true;
+    if (moves > 0 || opened.length > 0) { startClock(); }
+    showScreen(null);
+  } else {
+    showScreen(rankReturn);
+  }
+}
+function rankRow(place, entry, isMe) {
+  const li = document.createElement("li");
+  li.className = (isMe ? "me " : "") + (entry.creator ? "creator" : place <= 3 ? "top" + place : "");
+  const pos = document.createElement("span");
+  pos.className = "pos" + (place <= 3 ? " medal" : "");
+  pos.textContent = place <= 3 ? ["🥇", "🥈", "🥉"][place - 1] : place;
+  const face = document.createElement("span");
+  face.className = "face";
+  face.textContent = entry.emoji || "🙂";
+  const who = document.createElement("span");
+  who.className = "who";
+  who.textContent = entry.name || "Joueur";
+  if (entry.creator) {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "👑 créateur";
+    who.append(tag);
+  } else if (isMe) {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "toi";
+    who.append(tag);
+  }
+  if (entry.title) {
+    const ttl = document.createElement("span");
+    ttl.className = "ttl";
+    ttl.textContent = entry.title;
+    who.append(ttl);
+  }
+  const pts = document.createElement("span");
+  pts.className = "pts";
+  pts.textContent = fmt(entry.score || 0) + " ✨";
+  li.append(pos, face, who, pts);
+  return li;
+}
+function renderRankMe() {
+  const box = document.querySelector("#rankMe");
+  box.hidden = false;
+  box.innerHTML = "";
+  const user = currentUser;
+  const text = document.createElement("span");
+  if (!user) {
+    text.textContent = "Crée un compte pour entrer dans le classement.";
+    const go = document.createElement("button");
+    go.className = "btn lime";
+    go.textContent = "Créer un compte";
+    go.addEventListener("click", function () { authMode = "signup"; openAccount("ranking"); });
+    box.append(text, go);
+    return;
+  }
+  if (!isRealPlayer(user)) {
+    text.textContent = "Vérifie ton adresse mail pour apparaître ici.";
+    const go = document.createElement("button");
+    go.className = "btn lime";
+    go.textContent = "Vérifier";
+    go.addEventListener("click", function () { openAccount("ranking"); });
+    box.append(text, go);
+    return;
+  }
+  if (rankMine) {
+    const big = document.createElement("span");
+    big.className = "big";
+    big.textContent = rankMine.place + (rankMine.place === 1 ? "er" : "e");
+    text.textContent = "sur " + fmt(rankMine.total) + (rankMine.total > 1 ? " joueurs" : " joueur");
+    box.append(big, text);
+  } else {
+    box.hidden = true;
+  }
+}
+function loadRanking() {
+  const list = document.querySelector("#rankList");
+  const hint = document.querySelector("#rankHint");
+  renderRankMe();
+  if (!fb) {
+    list.innerHTML = '<li class="empty">Le classement arrive…</li>';
+    hint.textContent = "";
+    setTimeout(function () { if (currentScreen === "ranking" && fb) { loadRanking(); } }, 1500);
+    return;
+  }
+  if (!list.children.length || list.querySelector(".empty")) { list.innerHTML = '<li class="empty">Chargement…</li>'; }
+  hint.textContent = "";
+  const S = fb.S, col = S.collection(fb.db, "leaderboard");
+  const user = currentUser;
+  const wait = user && isRealPlayer(user) ? syncRankEntry() : Promise.resolve();
+  wait.then(function () {
+    return S.getDocs(S.query(col, S.orderBy("score", "desc"), S.limit(RANK_TOP)));
+  }).then(function (snap) {
+    const rows = [];
+    snap.forEach(function (d) { rows.push({ id: d.id, data: d.data() }); });
+    list.innerHTML = "";
+    if (!rows.length) { list.innerHTML = '<li class="empty">Personne pour l’instant. Sois le premier !</li>'; }
+    let mineInTop = false;
+    rows.forEach(function (r, i) {
+      const isMe = !!user && r.id === user.uid;
+      if (isMe) { mineInTop = true; }
+      list.append(rankRow(i + 1, r.data, isMe));
+    });
+    // la place du joueur, même s'il n'est pas dans le top
+    if (user && rankEntry) {
+      const myScore = rankEntry.score || 0;
+      return Promise.all([
+        S.getCountFromServer(S.query(col, S.where("score", ">", myScore))),
+        S.getCountFromServer(col),
+      ]).then(function (counts) {
+        rankMine = { place: counts[0].data().count + 1, total: counts[1].data().count };
+        renderRankMe();
+        updateRankButtons();
+        if (!mineInTop) {
+          const gap = document.createElement("li");
+          gap.className = "empty";
+          gap.style.minHeight = "24px";
+          gap.textContent = "…";
+          list.append(gap, rankRow(rankMine.place, rankEntry, true));
+        }
+      });
+    }
+    return null;
+  }).catch(function () {
+    list.innerHTML = '<li class="empty">Le classement ne répond pas. Vérifie ta connexion.</li>';
+  });
+}
+document.querySelector("#rankBtn").addEventListener("click", function () { audioReady(); openRanking(null); });
+document.querySelector("#introRank").addEventListener("click", function () { audioReady(); openRanking("intro"); });
+document.querySelector("#endRank").addEventListener("click", function () { audioReady(); openRanking("end"); });
+document.querySelector("#rankClose").addEventListener("click", closeRanking);
+
+// ----- la battle en ligne : 1 contre 1, chacun son tour sur le même tapis -----
+// Une partie = un document Firestore battles/{code}. Les deux joueurs l'écoutent en direct :
+// chaque carte retournée y est écrite, et l'autre la voit se retourner chez lui.
+let battle = null;        // null = partie solo
+let battleReturn = "intro";
+let quitArmed = false;
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const BATTLE_ERRORS = {
+  "battle/none": "Aucune partie avec ce code. Vérifie les lettres.",
+  "battle/full": "Cette partie a déjà commencé avec quelqu'un d'autre.",
+  "battle/turn": "",
+  "permission-denied": "La battle a refusé : il faut un compte vérifié.",
+  "unavailable": "Pas de connexion internet.",
+};
+function makeCode() {
+  let c = "";
+  for (let i = 0; i < 5; i++) { c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; }
+  return c;
+}
+function tsMillis(v) { return v && v.toMillis ? v.toMillis() : Number(v) || 0; }
+function battleRef(code) { return fb.S.doc(fb.db, "battles", code); }
+function otherOf(d) { return d.host === currentUser.uid ? d.guest : d.host; }
+function rivalName() { return battle && battle.data ? (battle.data.names || {})[otherOf(battle.data)] || "l'autre" : "l'autre"; }
+function myTurn() { return !!battle && !!battle.data && battle.data.status === "playing" && battle.data.turn === currentUser.uid; }
+function tileAt(i) { return tiles.find(function (t) { return t.index === i; }); }
+function setBattleMsg(text, isError) {
+  const el = document.querySelector("#bMsg");
+  el.textContent = text || "";
+  el.classList.toggle("error", !!isError);
+}
+function battleError(e) {
+  const code = e && e.code;
+  const text = code in BATTLE_ERRORS ? BATTLE_ERRORS[code] : "La battle ne répond pas (" + (code || "erreur") + ").";
+  if (text) { setBattleMsg(text, true); }
+}
+function showBattlePanel(name) {
+  document.querySelector("#bMenu").hidden = name !== "menu";
+  document.querySelector("#bWait").hidden = name !== "wait";
+  document.querySelector("#bEnd").hidden = name !== "end";
+}
+function battleOk() { return !!fb && !!currentUser && isRealPlayer(currentUser); }
+
+// L'écran de la battle
+function openBattle(from) {
+  battleReturn = from;
+  sfx.ui();
+  setBattleMsg("");
+  if (battle && battle.data && battle.data.status === "waiting") { showBattlePanel("wait"); }
+  else if (battle && battle.ended) { showBattlePanel("end"); }
+  else { showBattlePanel("menu"); }
+  document.querySelector("#bWinText").textContent = fmt(BATTLE.win);
+  showScreen("battle");
+}
+function renderBattleGate() {
+  const gate = document.querySelector("#bGate"), actions = document.querySelector("#bActions");
+  gate.innerHTML = "";
+  if (battleOk()) { gate.hidden = true; actions.hidden = false; return; }
+  actions.hidden = true;
+  gate.hidden = false;
+  const text = document.createElement("span");
+  const go = document.createElement("button");
+  go.className = "btn lime";
+  if (!currentUser) {
+    text.textContent = "Crée un compte pour affronter de vrais joueurs.";
+    go.textContent = "Créer un compte";
+  } else {
+    text.textContent = "Vérifie ton adresse mail pour jouer en ligne.";
+    go.textContent = "Vérifier";
+  }
+  go.addEventListener("click", function () { if (!currentUser) { authMode = "signup"; } openAccount("battle"); });
+  gate.append(text, go);
+}
+function showWaiting(d) {
+  showBattlePanel("wait");
+  const me = currentUser.uid;
+  document.querySelector("#bCodeBox").hidden = d.lobby;
+  document.querySelector("#bCodeShow").textContent = battle.code;
+  document.querySelector("#bWaitText").textContent = d.lobby
+    ? "On cherche un adversaire…"
+    : d.rematchOf ? "En attente de " + (d.rematchWith || "ton adversaire") + "…" : "En attente de ton ami…";
+  if (currentScreen !== "battle") { openBattle(battleReturn); }
+  return me;
+}
+
+// Créer une partie (lobby = partie rapide, visible par tous ; sinon, privée avec un code)
+function createRoom(lobby, extra) {
+  const S = fb.S, me = currentUser.uid;
+  const symbols = pickSymbols(BATTLE.pairs);
+  const deck = shuffle(symbols.map(function (x, i) { return i; }).concat(symbols.map(function (x, i) { return i; })));
+  const names = {}, emojis = {}, scores = {};
+  names[me] = rankName(currentUser);
+  emojis[me] = rankEmoji();
+  scores[me] = 0;
+  const tryCode = function (left) {
+    const code = makeCode(), ref = battleRef(code);
+    return S.runTransaction(fb.db, function (tx) {
+      return tx.get(ref).then(function (d) {
+        if (d.exists()) { throw { code: "battle/taken" }; }
+        tx.set(ref, Object.assign({
+          host: me, guest: null, names: names, emojis: emojis, scores: scores,
+          status: "waiting", lobby: !!lobby, pairs: symbols.length, symbols: symbols, deck: deck,
+          up: [], owner: deck.map(function () { return ""; }), turn: "", seq: 0, ev: null,
+          winner: "", reason: "", next: "", rematchOf: "", rematchWith: "",
+          createdAt: S.serverTimestamp(), updated: S.serverTimestamp(),
+        }, extra || {}));
+      });
+    }).then(function () { return code; }, function (e) {
+      if (e && e.code === "battle/taken" && left > 0) { return tryCode(left - 1); }
+      throw e;
+    });
+  };
+  return tryCode(4).then(function (code) { watchRoom(code, true); return code; });
+}
+// Rejoindre une partie qui attend
+function joinRoom(code) {
+  const S = fb.S, me = currentUser.uid, ref = battleRef(code);
+  return S.runTransaction(fb.db, function (tx) {
+    return tx.get(ref).then(function (d) {
+      if (!d.exists()) { throw { code: "battle/none" }; }
+      const x = d.data();
+      if (x.host === me) { return "mine"; }
+      if (x.status !== "waiting" || x.guest) { throw { code: "battle/full" }; }
+      const names = Object.assign({}, x.names), emojis = Object.assign({}, x.emojis), scores = Object.assign({}, x.scores);
+      names[me] = rankName(currentUser);
+      emojis[me] = rankEmoji();
+      scores[me] = 0;
+      tx.update(ref, {
+        guest: me, names: names, emojis: emojis, scores: scores, status: "playing", lobby: false,
+        turn: Math.random() < 0.5 ? x.host : me, seq: 1, ev: { k: "start", by: me }, updated: S.serverTimestamp(),
+      });
+      return "joined";
+    });
+  }).then(function () {
+    const old = battle;
+    if (old && old.code !== code) { dropRoom(old); }
+    watchRoom(code, false);
+  });
+}
+// Partie rapide : on rejoint la plus ancienne partie qui attend, sinon on en crée une
+function findLobby(olderThan) {
+  const S = fb.S, me = currentUser.uid;
+  return S.getDocs(S.query(S.collection(fb.db, "battles"), S.where("lobby", "==", true), S.limit(10))).then(function (snap) {
+    const now = Date.now(), rooms = [];
+    snap.forEach(function (doc) {
+      const x = doc.data(), at = tsMillis(x.createdAt);
+      if (x.host !== me && x.status === "waiting" && !x.guest && at && now - at < 180000 && (!olderThan || at < olderThan)) { rooms.push({ id: doc.id, at: at }); }
+    });
+    rooms.sort(function (a, b) { return a.at - b.at; });
+    let chain = Promise.resolve(false);
+    rooms.forEach(function (r) {
+      chain = chain.then(function (done) { return done ? true : joinRoom(r.id).then(function () { return true; }, function () { return false; }); });
+    });
+    return chain;
+  });
+}
+function quickMatch() {
+  if (!battleOk()) { renderBattleGate(); return; }
+  setBattleMsg("");
+  showBattlePanel("wait");
+  document.querySelector("#bCodeBox").hidden = true;
+  document.querySelector("#bWaitText").textContent = "On cherche un adversaire…";
+  findLobby(0).then(function (joined) {
+    if (joined) { return null; }
+    return createRoom(true).then(pollLobby);
+  }).catch(function (e) { showBattlePanel("menu"); battleError(e); });
+}
+// Pendant qu'on attend dans sa partie rapide, on regarde si quelqu'un attend depuis plus longtemps
+function pollLobby() {
+  const b = battle;
+  if (!b || battle !== b) { return; }
+  setTimeout(function () {
+    if (battle !== b || !b.data || b.data.status !== "waiting") { return; }
+    const mine = tsMillis(b.data.createdAt);
+    (mine ? findLobby(mine) : Promise.resolve(false)).then(function (joined) { if (!joined) { pollLobby(); } }, pollLobby);
+  }, 4000);
+}
+function createPrivate() {
+  if (!battleOk()) { renderBattleGate(); return; }
+  setBattleMsg("");
+  createRoom(false).catch(battleError);
+}
+// Écouter la partie en direct
+function watchRoom(code, isHost) {
+  if (battle && battle.unsub) { battle.unsub(); }
+  const b = { code: code, ref: battleRef(code), isHost: isHost, data: null, seq: -1, started: false, ended: false, busy: false, queue: Promise.resolve(), unsub: null };
+  battle = b;
+  b.unsub = fb.S.onSnapshot(b.ref, function (snap) { if (battle === b) { onRoom(snap); } }, function () {
+    if (battle === b) { setBattleMsg("La battle ne répond plus.", true); }
+  });
+}
+function dropRoom(b) {
+  if (b.unsub) { b.unsub(); }
+  if (b.data && b.data.status === "waiting" && b.data.host === currentUser.uid) { fb.S.deleteDoc(b.ref).catch(function () {}); }
+}
+function onRoom(snap) {
+  const b = battle;
+  if (!snap.exists()) {
+    if (!b.started) { battle = null; showBattlePanel("menu"); }
+    return;
+  }
+  const d = snap.data();
+  b.data = d;
+  if (d.status === "waiting") { showWaiting(d); return; }
+  if (!b.started) {
+    b.seq = d.seq;
+    startBattleBoard(d);
+    if (d.status === "done") { b.ended = true; later(0.5, function () { finishBattle(d); }); }
+    return;
+  }
+  let delay = 0.2;
+  if (d.seq > b.seq) {
+    const ev = d.ev;
+    b.seq = d.seq;
+    if (ev && ev.by !== currentUser.uid) { playRivalEvent(ev); }
+    if (ev && ev.k === "pair") { delay = 1.7; }
+  }
+  updateBattleBar();
+  if (!b.busy) { syncBoard(); }
+  if (d.status === "done" && !b.ended) {
+    b.ended = true;
+    later(delay, function () { if (battle === b) { finishBattle(d); } });
+  } else if (b.ended && d.next && d.next !== b.code && b.offered !== d.next) {
+    b.offered = d.next;
+    offerRematch(d);
+  }
+}
+function startBattleBoard(d) {
+  const b = battle, me = currentUser.uid;
+  b.started = true;
+  round = round + 1;
+  clearInterval(clock);
+  clock = null;
+  opened = [];
+  moves = 0;
+  pairs = 0;
+  seconds = 0;
+  combo = 0;
+  bestCombo = 0;
+  aura = 0;
+  level = 0;
+  pairCount = d.pairs;
+  resetPowers();
+  dealTiles(d.pairs, { symbols: d.symbols, deck: d.deck });
+  document.body.classList.add("in-battle");
+  document.querySelector("#battleBar").hidden = false;
+  playing = true;
+  showScreen(null);
+  updateHud();
+  updateBattleBar();
+  sfx.cannon();
+  const first = d.turn === me ? "À toi de commencer" : (d.names[otherOf(d)] || "L'autre") + " commence";
+  later(1.4, function () { if (battle === b) { sayBig(first, "battle 1 contre 1", "combo"); } });
+}
+// Un coup du joueur : la carte se retourne tout de suite, et le coup part en ligne
+function battleFlip(tile, dir) {
+  const b = battle, me = currentUser.uid;
+  if (!b || b.ended || currentScreen !== null) { return; }
+  if (!myTurn()) {
+    if (!b.nudged || time - b.nudged > 1.2) { b.nudged = time; sayBig("Pas ton tour", "c'est à " + rivalName(), "oops"); wobbleTile(tile, 1); }
+    return;
+  }
+  if (b.busy || tile.open || tile.found || tile.leaving || opened.length === 2) { return; }
+  tile.open = true;
+  turnTile(tile, dir || 1);
+  buzz(8);
+  opened.push(tile);
+  if (opened.length === 1) {
+    const i = tile.index;
+    sendMove(function () { return { up: [i], ev: { k: "flip", by: me, a: i } }; });
+    return;
+  }
+  const first = opened[0], second = opened[1];
+  const ia = first.index, ib = second.index;
+  const match = b.data.deck[ia] === b.data.deck[ib];
+  b.busy = true;
+  sendMove(function (d) {
+    const out = { up: [], ev: { k: "pair", by: me, a: ia, b: ib, m: match } };
+    if (match) {
+      const owner = d.owner.slice(), scores = Object.assign({}, d.scores);
+      owner[ia] = me;
+      owner[ib] = me;
+      scores[me] = (scores[me] || 0) + 1;
+      out.owner = owner;
+      out.scores = scores;
+      if (owner.every(Boolean)) {
+        const o = otherOf(d), mine = scores[me], theirs = scores[o] || 0;
+        out.status = "done";
+        out.winner = mine > theirs ? me : mine < theirs ? o : "draw";
+        out.reason = "fin";
+      }
+    } else {
+      out.turn = otherOf(d);
+    }
+    return out;
+  });
+  const thisRound = round;
+  later(0.45, function () { if (thisRound === round && battle === b) { battleResolve(first, second, match, true); } });
+}
+function sendMove(build) {
+  const b = battle, S = fb.S, me = currentUser.uid;
+  b.queue = b.queue.then(function () {
+    return S.runTransaction(fb.db, function (tx) {
+      return tx.get(b.ref).then(function (snap) {
+        const d = snap.data();
+        if (!d || d.status !== "playing" || d.turn !== me) { throw { code: "battle/turn" }; }
+        const out = build(d);
+        out.seq = (d.seq || 0) + 1;
+        out.updated = S.serverTimestamp();
+        tx.update(b.ref, out);
+      });
+    });
+  }).catch(function (e) {
+    // refusé (ce n'était plus ton tour, ou pas de réseau) : on se recale sur la vraie partie
+    if (battle !== b) { return; }
+    battleError(e);
+    later(1.2, function () { if (battle === b) { opened = []; b.busy = false; syncBoard(); } });
+  });
+}
+// Ce que fait l'autre joueur, on le voit en direct
+function playRivalEvent(ev) {
+  const b = battle;
+  if (ev.k === "flip") {
+    const t = tileAt(ev.a);
+    if (t && !t.open && !t.found) { t.open = true; turnTile(t, 1); }
+    return;
+  }
+  if (ev.k === "pair") {
+    b.busy = true;
+    const ta = tileAt(ev.a), tb = tileAt(ev.b);
+    [ta, tb].forEach(function (t, k) {
+      if (t && !t.open) { later(k * 0.18, function () { t.open = true; turnTile(t, 1); }); }
+    });
+    later(0.8, function () { if (battle === b) { battleResolve(ta, tb, ev.m, false); } });
+  }
+}
+function battleResolve(first, second, match, mine) {
+  const b = battle;
+  if (!first || !second) { b.busy = false; return; }
+  const name = rivalName();
+  if (match) {
+    [first, second].forEach(function (t) { t.found = true; t.rival = !mine; t.open = true; });
+    celebrateTile(first, 0);
+    celebrateTile(second, 1);
+    if (mine) {
+      opened = [];
+      sfx.match(2);
+      buzz([20, 40, 20]);
+      sayScore(second, "+1 paire");
+      sayBig(pick(SETTINGS.hypeWords), "rejoue !", "hype");
+      mascotReact("😎", 1);
+    } else {
+      sfx.match(1);
+      sayScore(second, name + " +1");
+      mascotReact("😬", 1.2);
+    }
+    b.busy = false;
+    updateBattleBar();
+    return;
+  }
+  wobbleTile(first, -1);
+  wobbleTile(second, 1);
+  sfx.miss();
+  if (mine) { sayBig(pick(SETTINGS.oopsWords), "à " + name + " de jouer", "oops"); buzz([40, 30, 40]); }
+  else { sayBig("Raté pour " + name, "à toi de jouer !", "combo"); }
+  later(SETTINGS.flipDelay / 1000, function () {
+    [first, second].forEach(function (t) { if (!t.found) { t.open = false; turnTile(t, t.dir); } });
+    if (mine) { opened = []; }
+    b.busy = false;
+    if (battle === b) { syncBoard(); updateBattleBar(); }
+  });
+}
+// Remet chaque carte comme dans la vraie partie (si un message s'est perdu en route)
+function syncBoard() {
+  const b = battle;
+  if (!b || !b.data || !b.started || b.busy) { return; }
+  const d = b.data, me = currentUser.uid;
+  tiles.forEach(function (t) {
+    const o = d.owner[t.index];
+    if (o) {
+      if (!t.found) { t.found = true; t.rival = o !== me; if (!t.open) { t.open = true; turnTile(t, 1); } }
+    } else if (d.up.indexOf(t.index) >= 0) {
+      if (!t.open) { t.open = true; turnTile(t, 1); }
+    } else if (t.open && !t.found && opened.indexOf(t) < 0) {
+      t.open = false;
+      turnTile(t, t.dir);
+    }
+  });
+}
+function fillChip(el, face, name, score, turn) {
+  el.querySelector(".face").textContent = face || "🙂";
+  el.querySelector(".nm").textContent = name;
+  el.querySelector("b").textContent = score;
+  el.classList.toggle("turn", turn);
+}
+function updateBattleBar() {
+  const b = battle;
+  if (!b || !b.data || !b.started) { return; }
+  const d = b.data, me = currentUser.uid, o = otherOf(d);
+  const playingNow = d.status === "playing";
+  fillChip(document.querySelector("#bpMe"), d.emojis[me], "Toi", d.scores[me] || 0, playingNow && d.turn === me);
+  fillChip(document.querySelector("#bpThem"), d.emojis[o], d.names[o] || "?", d.scores[o] || 0, playingNow && d.turn === o);
+  battleTick();
+}
+// Toutes les secondes : le tour en cours, et le forfait si l'autre ne joue plus
+function battleTick() {
+  const b = battle;
+  if (!b || !b.data || !b.started) { return; }
+  const d = b.data;
+  const turnEl = document.querySelector("#bTurn"), forfeit = document.querySelector("#bForfeit");
+  if (d.status !== "playing") { turnEl.textContent = "Terminé"; forfeit.hidden = true; return; }
+  const idle = Math.max(0, Math.floor((Date.now() - tsMillis(d.updated)) / 1000));
+  const left = BATTLE.idle - idle;
+  if (myTurn()) {
+    turnEl.textContent = left <= 20 ? "À toi ! " + Math.max(0, left) + " s" : "À toi !";
+    forfeit.hidden = true;
+  } else {
+    turnEl.textContent = left <= 0 ? rivalName() + " ne joue plus" : "Tour de " + rivalName();
+    forfeit.hidden = !(left <= 0 && tsMillis(d.updated) > 0);
+  }
+}
+setInterval(battleTick, 1000);
+function claimForfeit() {
+  const b = battle;
+  if (!b || !b.data || b.data.status !== "playing") { return; }
+  fb.S.updateDoc(b.ref, { status: "done", winner: currentUser.uid, reason: "forfait", updated: fb.S.serverTimestamp() }).catch(battleError);
+}
+// La fin de la battle : le résultat et la récompense
+function finishBattle(d) {
+  const b = battle, me = currentUser.uid, o = otherOf(d);
+  playing = false;
+  opened = [];
+  const mine = d.scores[me] || 0, theirs = d.scores[o] || 0, name = d.names[o] || "l'autre";
+  let title, sub, reward;
+  if (d.winner === "draw") { title = "Égalité 🤝"; sub = "Personne ne lâche rien."; reward = BATTLE.draw; }
+  else if (d.winner === me) {
+    title = "Victoire 🏆";
+    sub = d.reason === "abandon" ? name + " a quitté la partie." : d.reason === "forfait" ? "Victoire par forfait." : "Tu as plus de paires que " + name + ".";
+    reward = BATTLE.win;
+  } else { title = "Défaite 💀"; sub = d.reason === "forfait" ? "Tu as mis trop de temps à jouer." : name + " a trouvé plus de paires. Revanche ?"; reward = d.reason === "fin" ? BATTLE.lose : 0; }
+  if (reward > 0) {
+    bank.aura = bank.aura + reward;
+    saveBank();
+    addToLeaderboard(reward);
+  }
+  if (d.winner === me) { launchConfetti(); sfx.win(); mascotReact("🥳", 2.5); } else if (d.winner !== "draw") { sfx.miss(); mascotReact("😭", 2); }
+  document.querySelector("#bResult").textContent = title;
+  document.querySelector("#bResultSub").textContent = sub;
+  const score = document.querySelector("#bScore");
+  score.innerHTML = "";
+  [[me, "Toi", mine], [o, name, theirs]].forEach(function (p) {
+    const row = document.createElement("div");
+    if (d.winner === p[0]) { row.className = "win"; }
+    const face = document.createElement("span");
+    face.className = "face";
+    face.textContent = (d.emojis || {})[p[0]] || "🙂";
+    const nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = p[1];
+    const sc = document.createElement("b");
+    sc.textContent = p[2];
+    row.append(face, nm, sc);
+    score.append(row);
+  });
+  document.querySelector("#bReward").textContent = reward > 0 ? "+" + fmt(reward) + " ✨ dans ta banque" : "";
+  document.querySelector("#bRematch").textContent = "Revanche";
+  document.querySelector("#bRematch").hidden = d.reason !== "fin";
+  updateBattleBar();
+  setBattleMsg("");
+  showBattlePanel("end");
+  battleReturn = "intro";
+  showScreen("battle");
+  if (d.next && d.next !== b.code) { b.offered = d.next; offerRematch(d); }
+}
+function offerRematch(d) {
+  document.querySelector("#bRematch").hidden = false;
+  document.querySelector("#bRematch").textContent = "Accepter la revanche";
+  setBattleMsg((d.names[otherOf(d)] || "L'autre") + " veut une revanche !");
+  sfx.ui();
+  mascotHop(6);
+}
+function rematch() {
+  const b = battle;
+  if (!b || !b.data) { return; }
+  const d = b.data;
+  if (d.next && d.next !== b.code) { joinRoom(d.next).catch(function (e) { battleError(e); }); return; }
+  const old = b;
+  createRoom(false, { rematchOf: old.code, rematchWith: (d.names || {})[otherOf(d)] || "" }).then(function (code) {
+    return fb.S.updateDoc(old.ref, { next: code, updated: fb.S.serverTimestamp() });
+  }).catch(battleError);
+}
+// Quitter : une partie en attente est supprimée, une partie en cours est perdue par abandon
+function leaveBattle() {
+  const b = battle;
+  if (!b) { return; }
+  battle = null;
+  quitArmed = false;
+  if (b.unsub) { b.unsub(); }
+  const d = b.data;
+  if (d && fb && currentUser) {
+    if (d.status === "waiting" && d.host === currentUser.uid) { fb.S.deleteDoc(b.ref).catch(function () {}); }
+    else if (d.status === "playing") {
+      fb.S.updateDoc(b.ref, { status: "done", winner: otherOf(d), reason: "abandon", updated: fb.S.serverTimestamp() }).catch(function () {});
+    }
+  }
+  document.body.classList.remove("in-battle");
+  document.querySelector("#battleBar").hidden = true;
+  tiles.forEach(function (t) { t.rival = false; });
+  pairs = pairCount;   // ce tapis de battle ne se reprend pas en solo
+}
+function leaveToIntro() {
+  leaveBattle();
+  playing = false;
+  opened = [];
+  showScreen("intro");
+}
+document.querySelector("#battleBtn").addEventListener("click", function () { audioReady(); openBattle("intro"); });
+document.querySelector("#bQuick").addEventListener("click", function () { audioReady(); sfx.ui(); quickMatch(); });
+document.querySelector("#bCreate").addEventListener("click", function () { audioReady(); sfx.ui(); createPrivate(); });
+document.querySelector("#bJoinForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  audioReady();
+  if (!battleOk()) { renderBattleGate(); return; }
+  const input = document.querySelector("#bCode");
+  const code = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5);
+  input.value = code;
+  if (code.length !== 5) { setBattleMsg("Le code a 5 lettres ou chiffres.", true); return; }
+  input.blur();
+  setBattleMsg("Un instant…");
+  joinRoom(code).then(function () { setBattleMsg(""); }).catch(battleError);
+});
+document.querySelector("#bShare").addEventListener("click", function () {
+  if (!battle) { return; }
+  const url = location.origin + location.pathname + "?battle=" + battle.code;
+  const text = "Viens me défier au Memory 3D ! Mon code : " + battle.code;
+  if (navigator.share) {
+    navigator.share({ title: "Memory 3D", text: text, url: url }).catch(function () {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text + " " + url).then(function () { setBattleMsg("Lien copié : colle-le à ton ami."); }, function () { setBattleMsg("Donne ce code à ton ami : " + battle.code); });
+  }
+});
+document.querySelector("#bCancel").addEventListener("click", function () { sfx.ui(); leaveBattle(); showBattlePanel("menu"); setBattleMsg(""); });
+document.querySelector("#battleClose").addEventListener("click", function () {
+  sfx.ui();
+  if (battle && battle.ended) { leaveToIntro(); return; }
+  if (battle && battle.data && battle.data.status === "waiting") { leaveBattle(); }
+  showScreen(battleReturn);
+});
+document.querySelector("#bRematch").addEventListener("click", function () { audioReady(); sfx.ui(); rematch(); });
+document.querySelector("#bLeave").addEventListener("click", function () { sfx.ui(); leaveToIntro(); });
+document.querySelector("#bForfeit").addEventListener("click", function () { sfx.ui(); claimForfeit(); });
+document.querySelector("#bQuit").addEventListener("click", function () {
+  if (!battle) { return; }
+  if (!quitArmed) {
+    quitArmed = true;
+    sayBig("Touche encore pour quitter", "tu perds la battle", "oops");
+    later(2.5, function () { quitArmed = false; });
+    return;
+  }
+  sfx.ui();
+  leaveToIntro();
+});
+// Un lien d'invitation (…/memory-3d/?battle=ABCDE) ouvre la battle avec le code déjà rempli
+const inviteCode = (new URLSearchParams(location.search).get("battle") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5);
+if (inviteCode) {
+  try { history.replaceState(null, "", location.pathname); } catch (e) { /* tant pis */ }
+}
+function openInvite() {
+  if (!inviteCode || !accountsEnabled()) { return; }
+  document.querySelector("#bCode").value = inviteCode;
+  openBattle("intro");
+  setBattleMsg("Ton ami t'attend : touche « Rejoindre ».");
+}
+
+// Vérification du mail et pseudo, dans « Ton compte »
+document.querySelector("#verifyResend").addEventListener("click", function () {
+  if (!fb || !currentUser) { return; }
+  fb.A.sendEmailVerification(currentUser)
+    .then(function () { setAuthMsg("Mail envoyé à " + currentUser.email + ". Regarde aussi dans les spams."); })
+    .catch(showAuthError);
+});
+document.querySelector("#verifyDone").addEventListener("click", function () {
+  if (!fb || !currentUser) { return; }
+  const user = currentUser;
+  user.reload()
+    .then(function () { return user.getIdToken(true); })
+    .then(function () {
+      if (user.emailVerified) {
+        setAuthMsg("Adresse vérifiée, bienvenue dans le classement !");
+        sfx.coin();
+        mascotReact("🥳", 1.6);
+        renderAccount();
+        syncRankEntry();
+      } else {
+        setAuthMsg("Pas encore vérifiée : ouvre le lien du mail, puis touche « C'est fait ».", true);
+      }
+    })
+    .catch(showAuthError);
+});
+document.querySelector("#nameForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!fb || !currentUser) { return; }
+  const input = document.querySelector("#nameInput");
+  const name = input.value.trim().replace(/\s+/g, " ").slice(0, 16);
+  if (name.length < 2) { setAuthMsg("Ton pseudo doit avoir au moins 2 lettres.", true); return; }
+  input.value = name;
+  input.blur();
+  fb.A.updateProfile(currentUser, { displayName: name }).then(function () {
+    setAuthMsg("Pseudo enregistré : " + name);
+    sfx.ui();
+    renderAccount();
+    pushCloud();
+    syncRankEntry();
+  }).catch(showAuthError);
+});
 document.querySelector("#introAccount").addEventListener("click", function () { audioReady(); openAccount("intro"); });
 document.querySelector("#accountClose").addEventListener("click", closeAccount);
 
@@ -3552,7 +5332,8 @@ function drawTiles(u, forShadow) {
     if (!forShadow) {
       gl.uniformMatrix3fv(u.uNormalMat, false, t.normalMat);
       gl.uniform2f(u.uCell, t.cell[0], t.cell[1]);
-      gl.uniform4f(u.uState, t.foundGlow, t.miss, t.hoverGlow, 0);
+      gl.uniform4f(u.uState, t.foundGlow, t.miss, t.hoverGlow, t.hintGlow || 0);
+      gl.uniform3fv(u.uAccent, t.rival ? COL.rival : COL.accent);
     }
     gl.drawElements(gl.TRIANGLES, tileMesh.count, gl.UNSIGNED_SHORT, 0);
   });
@@ -3623,7 +5404,7 @@ function render() {
   gl.uniform1f(u.uFinish, look.finish);
   gl.uniform1f(u.uTime, time);
   gl.uniform1f(u.uShadowTexel, 1 / SHADOW_SIZE * (SHADOW_SIZE / 2048));
-  gl.uniform2f(u.uBackCell, 3, 3);
+  gl.uniform2f(u.uBackCell, 4, 4);
   gl.uniform3fv(u.uPop, COL.pop);
   gl.uniform3fv(u.uPearl, COL.pearl);
   gl.uniform3fv(u.uAccent, COL.accent);
@@ -3827,7 +5608,7 @@ function start() {
   document.querySelector("#hud").classList.remove("on");
   document.querySelector("#tools").classList.remove("on");
   updateInstall();
-  later(1.3, function () { if (!playing) { showScreen("intro"); } });
+  later(1.3, function () { if (!playing) { showScreen("intro"); openInvite(); } });
   requestAnimationFrame(loop);
 }
 start();
