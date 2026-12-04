@@ -13,7 +13,7 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 - Dépense ton aura à la boutique : plus de 120 objets, du commun au légendaire. Dos de cartes (holo, chrome, or, galaxie, néon, marbre, carbone, arc-en-ciel), tapis à motifs, tables, mascottes, effets de victoire, sons, titres et bonus (coup d'œil, indice, bouclier, aura x2).
 - **Chill** : 6 paires, tranquille.
 - **Tryhard** : 10 niveaux qui se débloquent un par un, de 8 à 18 paires, avec des niveaux contre la montre et des niveaux où les cartes cachées changent de place.
-- **Battle 1 contre 1** : en ligne contre de vrais joueurs, chacun son tour sur le même tapis. Partie rapide, ou défi entre amis avec un code.
+- **Battle 1 contre 1** : une course en ligne contre de vrais joueurs. Chacun a son plateau, départ en même temps (3, 2, 1, GO), et le premier qui trouve toutes ses paires gagne. On voit l'avancement de l'autre en direct. Partie rapide, ou défi entre amis avec un code.
 - **Classement** : toute l'aura gagnée en jouant, seulement pour les comptes vérifiés.
 
 La 3D (cartes en volume, lumière, ombres, confettis) est dessinée par un petit moteur WebGL 2 écrit dans `index.html`, sans aucune bibliothèque à télécharger.
@@ -40,8 +40,8 @@ Les règles de `firestore.rules` limitent aussi l'aura qu'on peut ajouter au cla
 
 ## Les achats
 
-On peut vendre des packs d'étoiles ✨ avec du vrai argent (carte, Apple Pay, Google Pay, PayPal) par Stripe,
-avec un contrôle parental avant chaque achat. C'est prêt dans le code mais pas encore branché :
+On peut vendre des packs d'étoiles ✨ et trois Pass mensuels (Bronze 1,99 €, Argent 3,99 €, Or 6,99 €)
+avec du vrai argent (carte, Apple Pay, Google Pay, PayPal) par Stripe, avec un contrôle parental avant chaque achat. C'est prêt dans le code mais pas encore branché :
 tout est expliqué dans [PAIEMENTS.md](PAIEMENTS.md).
 
 ## Le modifier
@@ -52,7 +52,7 @@ Tout est dans `index.html`, en haut du code :
 - `LEVELS` : les niveaux tryhard (paires, chrono, mélange).
 - `BATTLE` : la taille d'une battle et ce qu'elle rapporte.
 - `SHOP` : les articles de la boutique et leurs prix. Tu peux ajouter les tiens.
-- `PAYMENTS` : les packs d'étoiles vendus avec de l'argent.
+- `PAYMENTS` : les packs d'étoiles et les Pass vendus avec de l'argent.
 - Le défi d'une ligne : cherche `DÉFI` et déclenche un super-pouvoir (`confetti()`, `snowStorm()`, `shake()`, `rainbowSky()`, `giant()`, `disco()`, `peek()`).
 
 Le site se met à jour tout seul à chaque modification envoyée sur la branche `main`.

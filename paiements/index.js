@@ -1,13 +1,14 @@
-// Memory 3D : la fonction qui reçoit les paiements de Stripe et donne les étoiles ✨.
+// Memory 3D : la fonction qui reçoit les paiements de Stripe.
 // Elle tourne sur Google Cloud (Cloud Run functions), dans le même projet que Firebase.
-// Stripe l'appelle après chaque paiement réussi ; elle vérifie la signature de Stripe,
-// puis ajoute l'aura dans wallets/{uid}. Le jeu voit ce document changer et ajoute les étoiles.
+// Stripe l'appelle après chaque paiement ; elle vérifie la signature de Stripe, puis écrit dans wallets/{uid} :
+//   - bought : l'aura achetée en packs (le jeu l'ajoute à la banque du joueur) ;
+//   - sub : le Pass (abonnement) du joueur et sa date de fin, mise à jour à chaque mois payé ou arrêté.
 // Personne d'autre ne peut écrire dans wallets : les règles Firestore l'interdisent aux joueurs.
 
 const functions = require("@google-cloud/functions-framework");
 const crypto = require("crypto");
 const { initializeApp } = require("firebase-admin/app");
-const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
 
 initializeApp();
 const db = getFirestore();
@@ -20,6 +21,14 @@ const PACKS = {
   499: 16000,   // 4,99 €  Coffre d'étoiles
   999: 35000,   // 9,99 €  Trésor d'étoiles
 };
+
+// Le prix mensuel du Pass (en centimes, avant taxes) → le Pass. Les mêmes que PAYMENTS.passes dans index.html.
+const PASSES = {
+  199: "bronze",   // 1,99 € / mois
+  399: "argent",   // 3,99 € / mois
+  699: "or",       // 6,99 € / mois
+};
+const DAY = 24 * 3600 * 1000;
 
 // Vérifie que le message vient bien de Stripe (en-tête Stripe-Signature : t=...,v1=...)
 function fromStripe(raw, header, secret) {
@@ -45,13 +54,22 @@ functions.http("stripeWebhook", async function (req, res) {
     return;
   }
   const event = JSON.parse(raw);
-  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
-    res.json({ ignore: event.type });
+  const type = event.type;
+  if (type.indexOf("customer.subscription.") === 0) {
+    res.json(await subscriptionChanged(event.data.object, type));
+    return;
+  }
+  if (type !== "checkout.session.completed" && type !== "checkout.session.async_payment_succeeded") {
+    res.json({ ignore: type });
     return;
   }
   const session = event.data.object;
-  if (session.payment_status !== "paid") { res.json({ attente: true }); return; }
+  if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") { res.json({ attente: true }); return; }
   const uid = session.client_reference_id;
+  if (session.mode === "subscription") {
+    res.json(await subscriptionStarted(session, uid));
+    return;
+  }
   const aura = PACKS[session.amount_subtotal];
   if (!uid || !aura) {
     console.error("Paiement sans joueur ou pack inconnu", session.id, session.amount_subtotal);
@@ -73,3 +91,43 @@ functions.http("stripeWebhook", async function (req, res) {
   });
   res.json({ ok: true });
 });
+
+// Un abonnement vient d'être payé pour la première fois : on note à qui il appartient
+async function subscriptionStarted(session, uid) {
+  const tier = PASSES[session.amount_subtotal];
+  if (!uid || !tier || !session.subscription) {
+    console.error("Abonnement sans joueur ou Pass inconnu", session.id, session.amount_subtotal);
+    return { inconnu: true };
+  }
+  await db.collection("subs").doc(session.subscription).set({
+    uid: uid, tier: tier, email: (session.customer_details && session.customer_details.email) || "", created: FieldValue.serverTimestamp(),
+  }, { merge: true });
+  // en attendant la date exacte (envoyée par Stripe juste après), le Pass vaut un mois
+  await db.collection("wallets").doc(uid).set({
+    sub: { tier: tier, status: "active", id: session.subscription, until: Timestamp.fromMillis(Date.now() + 33 * DAY) },
+    updated: FieldValue.serverTimestamp(),
+  }, { merge: true });
+  return { pass: tier };
+}
+
+// Chaque mois payé, chaque changement de Pass ou chaque arrêt : on met à jour la date de fin
+async function subscriptionChanged(sub, type) {
+  const link = await db.collection("subs").doc(sub.id).get();
+  if (!link.exists) { return { attente: "le paiement va arriver" }; }
+  const uid = link.data().uid;
+  const item = sub.items && sub.items.data && sub.items.data[0];
+  const tier = PASSES[item && item.price && item.price.unit_amount] || link.data().tier;
+  const end = (sub.current_period_end || (item && item.current_period_end) || 0) * 1000;
+  const alive = type !== "customer.subscription.deleted" && ["active", "trialing", "past_due"].indexOf(sub.status) >= 0;
+  const wallet = db.collection("wallets").doc(uid);
+  const now = await wallet.get();
+  const current = now.exists && now.data().sub;
+  // l'arrêt d'un ancien abonnement ne coupe pas un Pass plus récent
+  if (!alive && current && current.id && current.id !== sub.id) { return { ancien: true }; }
+  await wallet.set({
+    sub: { tier: tier, status: sub.status, id: sub.id, until: Timestamp.fromMillis(alive ? (end ? end + DAY : Date.now() + 33 * DAY) : Date.now()) },
+    updated: FieldValue.serverTimestamp(),
+  }, { merge: true });
+  await link.ref.set({ tier: tier, status: sub.status }, { merge: true });
+  return { pass: alive ? tier : "fini" };
+}

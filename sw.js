@@ -1,7 +1,7 @@
 // Le « service worker » garde une copie du jeu dans le téléphone,
 // pour qu'il marche même sans internet.
 // Si tu modifies les icônes, change le numéro de version ci-dessous.
-const CACHE = "memory-v4";
+const CACHE = "memory-v5";
 const FILES = [
   "./",
   "./index.html",

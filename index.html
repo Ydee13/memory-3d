@@ -373,32 +373,40 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .in-battle #bQuit { display: grid; }
 .in-battle #tools .icon-btn:not(#soundBtn):not(#bQuit) { display: none; }
 .in-battle #hud .stats { visibility: hidden; }
-#battleBar { position: fixed; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; margin: 0 auto; width: max-content; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 26px; background: rgba(255, 252, 247, 0.92); box-shadow: 0 10px 30px -12px rgba(30, 20, 64, 0.5); font-weight: 900; color: var(--ink); flex-wrap: wrap; justify-content: center; max-width: calc(100% - 24px); }
+#battleBar { position: fixed; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; margin: 0 auto; width: min(560px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding: 7px; border-radius: 24px; background: rgba(255, 252, 247, 0.94); box-shadow: 0 10px 30px -12px rgba(30, 20, 64, 0.5); font-weight: 900; color: var(--ink); transition: opacity 0.25s; }
 #battleBar[hidden] { display: none; }
 .sheet-open #battleBar { opacity: 0; pointer-events: none; }
-#battleBar { transition: opacity 0.25s; }
-.bp { display: flex; align-items: center; gap: 7px; padding: 5px 12px 5px 5px; border-radius: 999px; border: 2.5px solid transparent; transition: background 0.2s, border-color 0.2s, transform 0.25s; }
-.bp .face { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 19px; box-shadow: 0 2px 6px -2px rgba(30, 20, 64, 0.35); }
-.bp .nm { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
-.bp b { font-size: 22px; font-variant-numeric: tabular-nums; }
-.bp.turn { background: var(--accent); border-color: var(--ink); transform: scale(1.06); }
-.bp.rival.turn { background: #9ED8FF; }
-.bturn { font-size: 13px; opacity: 0.75; min-width: 70px; text-align: center; }
+.bp { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 18px; background: rgba(30, 20, 64, 0.05); border: 2.5px solid transparent; transition: border-color 0.2s, background 0.2s; }
+.bp.lead { border-color: var(--ink); }
+#bpMe.lead { background: rgba(200, 255, 61, 0.55); }
+#bpThem.lead { background: rgba(120, 200, 255, 0.45); }
+.bp .face { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 19px; box-shadow: 0 2px 6px -2px rgba(30, 20, 64, 0.35); }
+.bp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bp .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.1; }
+.bp .prog { display: block; height: 7px; border-radius: 99px; background: rgba(30, 20, 64, 0.12); overflow: hidden; }
+.bp .prog i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #9BE01A, var(--accent)); transition: width 0.45s cubic-bezier(0.2, 1.3, 0.4, 1); }
+.bp.rival .prog i { background: linear-gradient(90deg, #1E8BFF, #6CC6FF); }
+.bp .sc { flex: none; font-size: 18px; font-variant-numeric: tabular-nums; }
+.bp.pop { animation: chipPop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes chipPop { 0% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(63, 167, 255, 0.35); } }
+.mini { grid-column: 2; grid-row: 2; justify-self: end; align-self: center; display: grid; gap: 2px; width: min(100%, 92px); margin-right: 4px; }
+.mini i { display: block; aspect-ratio: 1; border-radius: 2px; background: rgba(30, 20, 64, 0.16); transition: background 0.3s; }
+.mini i.f { background: #2F8CFF; }
+.mini i.hit { animation: miniHit 0.7s; }
+.mini i.miss { animation: miniMiss 0.7s; }
+@keyframes miniHit { 0%, 60% { background: #C8FF3D; transform: scale(1.4); } }
+@keyframes miniMiss { 0%, 60% { background: #FF4D6D; } }
+.bturn { grid-column: 1; grid-row: 2; align-self: center; font-size: 13px; text-align: left; padding-left: 8px; opacity: 0.8; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 500px) {
-  /* téléphone : les deux joueurs côte à côte, le tour en dessous */
-  #battleBar { display: grid; grid-template-columns: 1fr 1fr; width: calc(100% - 20px); max-width: 420px; gap: 4px 6px; padding: 6px; border-radius: 24px; }
-  #bpMe { grid-column: 1; grid-row: 1; }
-  #bpThem { grid-column: 2; grid-row: 1; }
-  .bp { min-width: 0; gap: 6px; padding: 4px 10px 4px 4px; }
-  .bp.turn { transform: none; }
-  .bp .face { width: 30px; height: 30px; flex: none; font-size: 18px; }
-  .bp .nm { flex: 1; min-width: 0; max-width: none; font-size: 14px; }
-  .bp b { font-size: 20px; }
-  .bturn { grid-column: 1 / -1; grid-row: 2; min-width: 0; font-size: 13px; padding: 1px 0 2px; opacity: 0.8; }
-  .forfeit { grid-column: 1 / -1; grid-row: 3; justify-self: center; }
+  #battleBar { width: calc(100% - 20px); gap: 5px 6px; padding: 6px; }
+  .bp { gap: 6px; padding: 4px 8px 4px 4px; }
+  .bp .face { width: 28px; height: 28px; font-size: 17px; }
+  .bp .nm { font-size: 13px; }
+  .bp .sc { font-size: 16px; }
+  .mini { width: min(100%, 78px); gap: 1.5px; }
+  .bturn { font-size: 12px; padding-left: 4px; }
+  .b-score { flex-direction: column; gap: 6px; }
 }
-.forfeit { width: auto; margin: 0; min-height: 36px; padding: 0 14px; font-size: 13px; background: #FFE1E8; }
-.forfeit[hidden] { display: none; }
 .b-wait { display: flex; align-items: center; gap: 10px; font-size: 17px !important; font-weight: 800; }
 .b-dots { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 3.5px solid rgba(30, 20, 64, 0.15); border-top-color: var(--ink); animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -408,13 +416,33 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .b-code b { display: block; margin: 4px 0 2px; font-size: 44px; font-weight: 900; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
 .b-result { margin: 0 0 4px !important; font-size: 34px !important; font-weight: 900; letter-spacing: -0.02em; line-height: 1.05 !important; }
 .b-score { display: flex; gap: 8px; margin: 4px 0 10px; }
-.b-score div { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; background: rgba(30, 20, 64, 0.06); font-weight: 900; }
+.b-score div { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 12px; border-radius: 16px; background: rgba(30, 20, 64, 0.06); font-weight: 900; }
+.b-score small { flex-basis: 100%; font-size: 12px; font-weight: 800; opacity: 0.7; }
 .b-score div.win { background: var(--accent); }
 .b-score .face { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 21px; }
 .b-score .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .b-score b { font-size: 26px; }
 .b-reward { font-weight: 800; }
-.item .rarity.r-pack { color: #fff; background: #E0115F; }
+.item .rarity.r-pack, .pass-card .rarity.r-pack { color: #fff; background: #E0115F; }
+.r-vip { color: #fff; background: linear-gradient(90deg, #7A2FE8, #E0115F); }
+.item.vip .swatch { box-shadow: 0 0 0 2px #B44CFF, 0 4px 14px -2px rgba(180, 76, 255, 0.7); }
+.pass-card { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 2.5px solid transparent; border-radius: 18px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.pass-card.selected { border-color: var(--ink); }
+.pass-bronze { background: linear-gradient(135deg, #FFE2C7, #F2B98A); }
+.pass-argent { background: linear-gradient(135deg, #F2F5FA, #C7D0DE); }
+.pass-or { background: linear-gradient(135deg, #FFF1B3, #FFC21A); }
+.pass-card.mine { box-shadow: 0 0 0 3px var(--accent), 0 6px 18px -6px rgba(30, 20, 64, 0.5); }
+.pass-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pass-head b { font-size: 18px; font-weight: 900; }
+.pass-price { font-size: 14px; font-weight: 800; opacity: 0.75; }
+.pass-head .rarity { margin-left: auto; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+.pass-card ul { margin: 0; padding-left: 18px; font-size: 13px; font-weight: 700; line-height: 1.45; }
+.pass-info { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, #FFF1B3, #FFD45A); font-weight: 800; font-size: 14px; }
+.pass-info[hidden] { display: none; }
+.pass-info .ghost { width: auto; margin: 0 0 0 auto; padding: 8px 14px; background: rgba(255, 255, 255, 0.7); }
+.pass-info .ghost[hidden] { display: none; }
+.ranks .tag.vip-argent { background: #DDE3EE; }
+.ranks .tag.vip-or { background: #FFD45A; }
 .swatch.pack { background: radial-gradient(circle at 35% 30%, #FFF6C9, #FFC21A 55%, #E08A00); font-size: 22px; }
 .swatch.title { width: auto !important; min-width: 44px; padding: 0 8px; border-radius: 999px !important; background: var(--ink); color: #fff; font-size: 20px; }
 #packsTab[hidden] { display: none; }
@@ -528,10 +556,18 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   </div>
 </div>
 <div id="battleBar" hidden>
-  <div class="bp" id="bpMe"><span class="face"></span><span class="nm"></span><b>0</b></div>
-  <div class="bturn" id="bTurn"></div>
-  <div class="bp rival" id="bpThem"><span class="face"></span><span class="nm"></span><b>0</b></div>
-  <button class="ghost forfeit" id="bForfeit" hidden>Gagner par forfait</button>
+  <div class="bp" id="bpMe">
+    <span class="face"></span>
+    <span class="bp-info"><span class="nm"></span><span class="prog"><i></i></span></span>
+    <b class="sc">0/8</b>
+  </div>
+  <div class="bp rival" id="bpThem">
+    <span class="face"></span>
+    <span class="bp-info"><span class="nm"></span><span class="prog"><i></i></span></span>
+    <b class="sc">0/8</b>
+  </div>
+  <div class="bturn" id="bTurn" role="status"></div>
+  <span class="mini" id="bMini" aria-hidden="true" title="Le plateau de l'autre"></span>
 </div>
 <div id="tools">
   <button class="icon-btn" id="bQuit" aria-label="Quitter la battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg></button>
@@ -557,7 +593,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button class="btn" id="chillBtn">Chill<small>6 paires</small></button>
     <button class="btn lime" id="tryhardBtn">Tryhard<small>8 paires</small></button>
   </div>
-  <button class="btn wide battle-btn" id="battleBtn" hidden>Battle 1 contre 1<small>contre de vrais joueurs, en ligne</small></button>
+  <button class="btn wide battle-btn" id="battleBtn" hidden>Battle 1 contre 1<small>le premier qui finit son plateau gagne</small></button>
   <button class="ghost" id="installBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></svg>Installer sur le téléphone</button>
   <p class="ios-tip" id="iosTip" hidden>Sur iPhone et iPad : touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>Sur l'écran d'accueil</b>.</p>
   <button class="ghost" id="introAccount" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span id="introAccountText">Se connecter ou créer un compte</span></button>
@@ -618,6 +654,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
       <span class="owner-badge" id="ownerBadge" hidden>Créateur</span>
     </div>
     <p class="soft" id="syncText"></p>
+    <div class="pass-info" id="passInfo" hidden><span id="passInfoText"></span><button type="button" class="ghost" id="passManage">Gérer</button></div>
     <div class="verify" id="verifyBox" hidden>
       <p><b>Vérifie ton adresse mail</b> pour entrer dans le classement. On t'a envoyé un mail avec un lien : ouvre-le, puis reviens ici.</p>
       <div class="pair">
@@ -637,7 +674,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 <section class="sheet away" id="parent" aria-label="Demande à un adulte">
   <h2>Demande à un adulte</h2>
-  <p>Ce pack coûte du vrai argent : <b id="parentPack"></b>. Un adulte doit répondre pour continuer.</p>
+  <p>Cet achat coûte du vrai argent : <b id="parentPack"></b>. Un adulte doit répondre pour continuer.</p>
   <form id="parentForm">
     <label class="field"><span id="parentQuestion"></span><input id="parentAnswer" inputmode="numeric" autocomplete="off"></label>
     <div class="pair stack">
@@ -655,7 +692,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button class="icon-btn" id="battleClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div id="bMenu">
-    <p class="shop-progress">Chacun son tour sur le même tapis : trouve plus de paires que l'autre. Une victoire rapporte <span id="bWinText">1 500</span>&nbsp;✨.</p>
+    <p class="shop-progress">Une course : chacun son plateau, en même temps. Le premier qui trouve toutes ses paires gagne <span id="bWinText">1 500</span>&nbsp;✨.</p>
     <div class="me-card" id="bGate" hidden></div>
     <div id="bActions">
       <button class="btn wide" id="bQuick">Partie rapide<small>contre un vrai joueur au hasard</small></button>
@@ -724,6 +761,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button data-tab="sons">Sons</button>
     <button data-tab="titres">Titres</button>
     <button data-tab="bonus">Bonus</button>
+    <button data-tab="pass" id="passTab" hidden>Pass VIP</button>
     <button data-tab="packs" id="packsTab" hidden>Étoiles</button>
   </div>
   <div class="items" id="shopItems"></div>
@@ -778,8 +816,7 @@ const BATTLE = {
   pairs: 8,       // le nombre de paires d'une battle
   win: 1500,      // l'aura gagnée en cas de victoire
   draw: 600,      // en cas d'égalité
-  lose: 200,      // pour avoir joué jusqu'au bout
-  idle: 60,       // secondes sans jouer avant que l'autre puisse gagner par forfait
+  lose: 200,      // pour avoir couru jusqu'au bout
 };
 
 // ===== LA BOUTIQUE · tu peux ajouter tes propres articles ! =====
@@ -810,6 +847,10 @@ const SHOP = {
     { id: "arcenciel", name: "Arc-en-ciel", price: 5500, color: "#FF5FD2", finish: "rainbow" },
     { id: "or", name: "Or 24 carats", price: 6700, color: "#F2B53A", finish: "metal" },
     { id: "neonor", name: "Néon doré", price: 7500, color: "#FFC21A", finish: "neon" },
+    // les objets VIP : à toi tant que tu as le Pass indiqué (ou un Pass plus fort)
+    { id: "diamant", name: "Diamant", price: 0, vip: "bronze", color: "#BFF3FF", finish: "metal" },
+    { id: "aurore", name: "Aurore", price: 0, vip: "argent", color: "#7BFFB0", finish: "rainbow" },
+    { id: "vipor", name: "Néon VIP", price: 0, vip: "or", color: "#FFD700", finish: "neon" },
   ],
   tapis: [
     { id: "ultraviolet", name: "Ultraviolet", price: 0, color: SETTINGS.mat },
@@ -828,6 +869,7 @@ const SHOP = {
     { id: "etoile", name: "Ciel étoilé", price: 2600, color: "#19173D", pattern: "etoiles" },
     { id: "arcade", name: "Arcade", price: 3000, color: "#140F33", pattern: "grille" },
     { id: "royal", name: "Or royal", price: 4000, color: "#8C6414", pattern: "damier" },
+    { id: "velours", name: "Velours VIP", price: 0, vip: "argent", color: "#5A0E2E", pattern: "etoiles" },
   ],
   tables: [
     { id: "lavande", name: "Lavande", price: 0, color: SETTINGS.sky },
@@ -879,6 +921,9 @@ const SHOP = {
     { id: "dragon", name: "Dragon", price: 3800, emoji: "🐲" },
     { id: "couronne", name: "Majesté", price: 5000, emoji: "👑" },
     { id: "goat", name: "Le GOAT", price: 6700, emoji: "🐐" },
+    { id: "paon", name: "Paon", price: 0, vip: "bronze", emoji: "🦚" },
+    { id: "genie", name: "Génie", price: 0, vip: "argent", emoji: "🧞" },
+    { id: "dragondor", name: "Dragon d'or", price: 0, vip: "or", emoji: "🐉" },
   ],
   effets: [
     { id: "classique", name: "Confettis", price: 0, palette: [SETTINGS.pop, SETTINGS.accent, "#7B5CFF", "#FFB020", "#3FD0FF", "#F2F2F2"], emojis: SETTINGS.confettiEmojis },
@@ -891,6 +936,7 @@ const SHOP = {
     { id: "fete", name: "Méga fête", price: 3500, palette: ["#FF3B30", "#FF9500", "#FFCC00", "#34C759", "#29E6FF", "#7B5CFF", "#FF5FD2"], emojis: ["🎉", "🥳", "🎊"] },
     { id: "cosmos", name: "Cosmos", price: 4500, palette: ["#3A0F4F", "#7B5CFF", "#2EC5FF", "#FFFFFF"], emojis: ["🪐", "⭐", "🚀"] },
     { id: "gg", name: "GG", price: 5000, palette: ["#C8FF3D", "#FF3FD8", "#29E6FF"], emojis: ["🎮", "🏆", "👾"] },
+    { id: "diamants", name: "Pluie de diamants", price: 0, vip: "or", palette: ["#BFF3FF", "#7FD8FF", "#FFFFFF", "#C9B6FF"], emojis: ["💎", "✨"] },
   ],
   sons: [
     { id: "classique", name: "Classique", price: 0, icon: "🎵" },
@@ -918,6 +964,8 @@ const SHOP = {
     { id: "legende", name: "Légende vivante", price: 5000, icon: "🌟", title: "Légende vivante 🌟" },
     { id: "roi", name: "Roi du Memory", price: 6000, icon: "👑", title: "Roi du Memory 👑" },
     { id: "goat", name: "Le GOAT", price: 6700, icon: "🐐", title: "Le GOAT 🐐" },
+    { id: "vip", name: "VIP", price: 0, vip: "bronze", icon: "💎", title: "VIP 💎" },
+    { id: "legendeor", name: "Légende Or", price: 0, vip: "or", icon: "🥇", title: "Légende Or 🥇" },
   ],
   bonus: [
     { id: "coupdoeil", name: "Coup d'œil x3", price: 900, icon: "👀", peeks: 3,
@@ -950,6 +998,18 @@ const PAYMENTS = {
     { id: "coffre", name: "Coffre d'étoiles", aura: 16000, price: "4,99 €", link: "", best: "le plus pris" },
     { id: "tresor", name: "Trésor d'étoiles", aura: 35000, price: "9,99 €", link: "", best: "meilleur prix" },
   ],
+  // Les abonnements (les Pass) : payés chaque mois, on peut les arrêter quand on veut.
+  // mult = l'aura gagnée est multipliée ; gifts = les bonus offerts chaque jour ; badge = dans le classement.
+  passes: [
+    { id: "bronze", name: "Pass Bronze", price: "1,99 € / mois", mult: 1.5, gifts: { peeks: 1 }, badge: "", link: "",
+      perks: ["Aura x1,5 à chaque partie", "1 coup d'œil offert chaque jour", "Les objets VIP Bronze"] },
+    { id: "argent", name: "Pass Argent", price: "3,99 € / mois", mult: 2, gifts: { peeks: 1, hints: 1, shields: 1 }, badge: "🥈 Argent", link: "", best: "le plus pris",
+      perks: ["Aura x2 à chaque partie", "1 coup d'œil, 1 indice et 1 bouclier offerts chaque jour", "Les objets VIP Bronze et Argent", "Badge 🥈 dans le classement"] },
+    { id: "or", name: "Pass Or", price: "6,99 € / mois", mult: 3, gifts: { peeks: 2, hints: 2, shields: 2 }, badge: "🥇 Or", link: "",
+      perks: ["Aura x3 à chaque partie", "2 coups d'œil, 2 indices et 2 boucliers offerts chaque jour", "Tous les objets VIP", "Badge 🥇 dans le classement"] },
+  ],
+  // Le lien « portail client » de Stripe : pour gérer ou arrêter son abonnement
+  portal: "",
 };
 
 // ===== LES COMPTES · la configuration de ton projet Firebase =====
@@ -1109,7 +1169,7 @@ function slideTile(t, slot, side) {
 
 // Retourne une carte ; à la deuxième, on compare
 function flip(tile, dir) {
-  if (battle && battle.started) { battleFlip(tile, dir); return; }
+  if (battle && (!battle.go || battle.ended)) { return; }   // battle : on attend le GO
   if (!playing || peeking || opened.length === 2 || tile.open || tile.found || tile.sliding) { return; }
   if (clock === null) { startClock(); }
   tile.open = true;
@@ -1136,6 +1196,7 @@ function compare(first, second) {
     pairs = pairs + 1;
     showNumber("pairs", pairs);
     cheer(first, second);
+    if (battle) { battleProgress(first, second, true); }
 
     // ===== TON DÉFI D'UNE LIGNE =====
     // Choisis un super-pouvoir et le nombre de paires qui le déclenche :
@@ -1145,6 +1206,7 @@ function compare(first, second) {
     if (pairs === pairCount) { endGame(); }
   } else {
     oops(first, second);
+    if (battle) { battleProgress(first, second, false); }
     const thisRound = round;
     later(SETTINGS.flipDelay / 1000, function () {
       if (thisRound !== round) { return; }
@@ -1182,7 +1244,7 @@ function cheer(first, second) {
 // Quand tu te trompes : les cartes disent non, le combo retombe
 function oops(first, second) {
   // Un bouclier de la boutique protège le combo (il s'utilise tout seul)
-  if (combo >= 2 && bank.shields > 0) {
+  if (combo >= 2 && bank.shields > 0 && !battle) {
     bank.shields = bank.shields - 1;
     saveBank();
     wobbleTile(first, -1);
@@ -1204,6 +1266,7 @@ function oops(first, second) {
 }
 
 function endGame() {
+  if (battle) { battleFinish(); return; }   // battle : le premier qui finit gagne
   playing = false;
   clearInterval(clock);
   const key = SETTINGS.title + pairCount + (level > 0 ? "-niv" + level : "");
@@ -1232,11 +1295,13 @@ function endGame() {
   }
   // L'aura gagnée part dans ta banque, pour la boutique
   const boosted = bank.boosts > 0;
-  const earned = (Math.max(0, aura) + levelBonus) * (boosted ? 2 : 1);
+  const base = (Math.max(0, aura) + levelBonus) * (boosted ? 2 : 1);
+  const pass = activePass();
+  const earned = Math.round(base * (pass ? pass.mult : 1));
   if (boosted) { bank.boosts = bank.boosts - 1; }
   bank.aura = bank.aura + earned;
   saveBank();
-  addToLeaderboard(earned);
+  addToLeaderboard(base);   // le classement ne compte pas le bonus du Pass : on n'achète pas sa place
   winParty();
   const thisRound = round;
   later(1.9, function () {
@@ -2852,7 +2917,7 @@ function updateShowcase(dt) {
   if (showcase.size.target === 0 && showcase.size.x < 0.02) { showcase = null; }
 }
 function canFlip(t) {
-  if (battle && battle.started) { return !battle.ended && !battle.busy && myTurn() && currentScreen === null && opened.length < 2 && !t.open && !t.found && !t.leaving; }
+  if (battle && (!battle.go || battle.ended)) { return false; }
   return playing && !peeking && opened.length < 2 && !t.open && !t.found && !t.leaving;
 }
 
@@ -3604,6 +3669,8 @@ function showEnd(stars, rank, recordLine, isRecord, earned, boosted, lost, level
   const extras = [];
   if (levelBonus) { extras.push("bonus niveau +" + fmt(levelBonus)); }
   if (boosted) { extras.push("boost x2"); }
+  const pass = activePass();
+  if (pass && earned > 0) { extras.push(pass.name + " x" + String(pass.mult).replace(".", ",")); }
   document.querySelector("#earned").textContent = "+" + fmt(earned) + " ✨ dans ta banque" + (extras.length ? " (" + extras.join(", ") + ")" : "");
   document.querySelector("#endWallet").textContent = walletText() + " ✨";
   document.querySelector("#rank").textContent = rank;
@@ -3729,6 +3796,7 @@ function resetBank() {
   bank.level = 1;
   bank.levelStars = {};
   bank.claimed = 0;
+  bank.giftDay = "";
   bank.owned = [];
   bank.equipped = emptyEquipped();
   CONSUMABLES.forEach(function (k) { bank[k] = 0; });
@@ -3747,9 +3815,11 @@ function mergeBank(data, replace) {
   Object.keys(theirs).forEach(function (k) { stars[k] = Math.min(3, Math.max(stars[k] || 0, num(theirs[k]))); });
   bank.levelStars = stars;
   bank.claimed = replace ? num(data.claimed) : Math.max(bank.claimed || 0, num(data.claimed));
+  const day = typeof data.giftDay === "string" ? data.giftDay : "";
+  bank.giftDay = replace ? day : (day > (bank.giftDay || "") ? day : bank.giftDay || "");
 }
 function bankData() {
-  const d = { aura: bank.aura, owned: bank.owned, equipped: bank.equipped, level: bank.level, levelStars: bank.levelStars, claimed: bank.claimed || 0 };
+  const d = { aura: bank.aura, owned: bank.owned, equipped: bank.equipped, level: bank.level, levelStars: bank.levelStars, claimed: bank.claimed || 0, giftDay: bank.giftDay || "" };
   CONSUMABLES.forEach(function (k) { d[k] = bank[k] || 0; });
   return d;
 }
@@ -3767,7 +3837,10 @@ function fmt(n) { return Math.round(n).toLocaleString("fr-FR"); }
 function itemOf(rayon, id) {
   return SHOP[rayon].find(function (it) { return it.id === id; }) || SHOP[rayon][0];
 }
-function isOwned(rayon, item) { return ownerMode || item.price === 0 || bank.owned.indexOf(rayon + ":" + item.id) >= 0; }
+function isOwned(rayon, item) {
+  if (item.vip) { return ownerMode || hasPass(item.vip); }
+  return ownerMode || item.price === 0 || bank.owned.indexOf(rayon + ":" + item.id) >= 0;
+}
 // Pose sur la table les cartes, le tapis et la mascotte choisis
 function applyLook(choice) {
   const card = itemOf("cartes", choice.cartes), mat = itemOf("tapis", choice.tapis), pet = itemOf("mascottes", choice.mascottes);
@@ -3868,6 +3941,7 @@ function swatchStyle(rayon, item) {
 }
 // Plus c'est cher, plus c'est rare
 function rarityOf(item) {
+  if (item.vip) { return ["vip", "VIP " + passOf(item.vip).name.replace("Pass ", "")]; }
   if (item.price === 0) { return ["base", "de base"]; }
   if (item.price < 1000) { return ["commun", "commun"]; }
   if (item.price < 2500) { return ["rare", "rare"]; }
@@ -3886,9 +3960,11 @@ function renderShop() {
   document.querySelectorAll("#shopTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === shopTab); });
   document.querySelector("#shopProgress").textContent = shopProgressText();
   document.querySelector("#packsTab").hidden = !(activePacks().length || ownerMode);
+  document.querySelector("#passTab").hidden = !passTabVisible();
   const box = document.querySelector("#shopItems");
   box.innerHTML = "";
   if (shopTab === "packs") { renderPacks(box); updateShopAction(); return; }
+  if (shopTab === "pass") { renderPasses(box); updateShopAction(); return; }
   SHOP[shopTab].forEach(function (item) {
     const b = document.createElement("button");
     const owned = shopTab !== "bonus" && isOwned(shopTab, item);
@@ -3907,20 +3983,20 @@ function renderShop() {
     name.textContent = item.name;
     const price = document.createElement("span");
     price.className = "price";
-    price.textContent = equipped ? "équipé" : owned ? "à toi" : fmt(item.price) + " ✨";
+    price.textContent = equipped ? "équipé" : owned ? "à toi" : item.vip ? passOf(item.vip).name : fmt(item.price) + " ✨";
     b.append(sw, name, tag, price);
     b.addEventListener("click", function () { selectItem(item.id); });
     box.appendChild(b);
   });
   updateShopAction();
 }
-function shopList() { return shopTab === "packs" ? activePacks() : SHOP[shopTab]; }
+function shopList() { return shopTab === "packs" ? activePacks() : shopTab === "pass" ? PAYMENTS.passes : SHOP[shopTab]; }
 function currentItem() { const list = shopList(); return list.find(function (it) { return it.id === shopSelected; }) || list[0]; }
 function selectItem(id) {
   shopSelected = id;
   sfx.ui();
   const item = currentItem();
-  if (shopTab !== "bonus" && shopTab !== "packs") {
+  if (shopTab !== "bonus" && shopTab !== "packs" && shopTab !== "pass") {
     // on l'essaie tout de suite sur la table
     const choice = Object.assign({}, bank.equipped);
     choice[shopTab] = id;
@@ -3943,6 +4019,14 @@ function updateShopAction() {
   const button = document.querySelector("#shopAction");
   const hint = document.querySelector("#shopHint");
   if (shopTab === "packs") { updatePackAction(item, button, hint); return; }
+  if (shopTab === "pass") { updatePassAction(item, button, hint); return; }
+  if (item.vip && !isOwned(shopTab, item)) {
+    const pass = passOf(item.vip);
+    button.textContent = "Avec le " + pass.name;
+    button.disabled = !passTabVisible();
+    hint.textContent = passTabVisible() ? "Un objet VIP : il est à toi tant que tu as le " + pass.name + " (ou un Pass plus fort)." : "Un objet VIP : bientôt avec les Pass.";
+    return;
+  }
   const missing = item.price - bank.aura;
   button.disabled = false;
   if (shopTab === "bonus") {
@@ -3973,6 +4057,8 @@ function updateShopAction() {
 function shopAction() {
   const item = currentItem();
   if (shopTab === "packs") { buyPack(item); return; }
+  if (shopTab === "pass") { buyPass(item); return; }
+  if (item.vip && !isOwned(shopTab, item)) { goShopTab("pass"); return; }
   if (shopTab === "bonus") {
     if (!ownerMode) {
       if (bank.aura < item.price) { return; }
@@ -4030,7 +4116,7 @@ document.querySelector("#hintBtn").addEventListener("click", function () {
 document.querySelectorAll("#shopTabs button").forEach(function (b) {
   b.addEventListener("click", function () {
     shopTab = b.dataset.tab;
-    shopSelected = shopTab === "bonus" || shopTab === "packs" ? (shopList()[0] || {}).id : (bank.equipped[shopTab] || SHOP[shopTab][0].id);
+    shopSelected = shopTab === "bonus" || shopTab === "packs" || shopTab === "pass" ? (shopList()[0] || {}).id : (bank.equipped[shopTab] || SHOP[shopTab][0].id);
     applyLook(bank.equipped);
     sfx.ui();
     renderShop();
@@ -4132,6 +4218,7 @@ function onUser(user) {
   ownerMode = false;
   deleteArmed = false;
   rankEntry = undefined;
+  passState = { tier: "", until: 0 };
   if (walletUnsub) { walletUnsub(); walletUnsub = null; }
   loadBank();
   refreshBank();
@@ -4205,6 +4292,12 @@ function renderAccount() {
       ? "Mode créateur : toute la boutique est à toi, gratuitement, et tu as 1 milliard d'aura au classement."
       : "Ta progression est sauvegardée en ligne : tu la retrouves sur tous tes appareils.";
     document.querySelector("#verifyBox").hidden = isRealPlayer(user);
+    const pass = activePass();
+    document.querySelector("#passInfo").hidden = !pass;
+    if (pass) {
+      document.querySelector("#passInfoText").textContent = pass.name + " · renouvelé le " + dateFr(passState.until);
+      document.querySelector("#passManage").hidden = !PAYMENTS.portal;
+    }
     const input = document.querySelector("#nameInput");
     if (document.activeElement !== input) { input.value = rankName(user); }
   }
@@ -4368,10 +4461,13 @@ function updatePackAction(pack, button, hint) {
 function buyPack(pack) {
   if (!pack || ownerMode) { return; }
   if (!currentUser) { authMode = "signup"; openAccount("shop"); return; }
-  parentPack = pack;
+  openParentGate({ link: pack.link, label: fmt(pack.aura) + " ✨ pour " + pack.price });
+}
+function openParentGate(order) {
+  parentPack = order;
   const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
   parentAnswer = a * b;
-  document.querySelector("#parentPack").textContent = fmt(pack.aura) + " ✨ pour " + pack.price;
+  document.querySelector("#parentPack").textContent = order.label;
   document.querySelector("#parentQuestion").textContent = "Combien font " + a + " × " + b + " ?";
   document.querySelector("#parentAnswer").value = "";
   document.querySelector("#parentMsg").textContent = "";
@@ -4399,12 +4495,15 @@ document.querySelector("#parentForm").addEventListener("submit", function (e) {
   showScreen("shop");
 });
 document.querySelector("#parentCancel").addEventListener("click", function () { sfx.ui(); showScreen("shop"); });
+document.querySelector("#passManage").addEventListener("click", function () { if (PAYMENTS.portal) { window.open(PAYMENTS.portal, "_blank"); } });
 // Les étoiles achetées arrivent dans wallets/{uid} (écrit seulement par le serveur, après le paiement)
 function listenWallet(user) {
   if (walletUnsub) { walletUnsub(); walletUnsub = null; }
   if (!fb || !user) { return; }
   walletUnsub = fb.S.onSnapshot(fb.S.doc(fb.db, "wallets", user.uid), function (snap) {
-    if (currentUser !== user || !snap.exists()) { return; }
+    if (currentUser !== user) { return; }
+    if (!snap.exists()) { applyPass(null); return; }
+    applyPass(snap.data().sub || null);
     const bought = Math.max(0, Number(snap.data().bought) || 0);
     const delta = bought - (bank.claimed || 0);
     if (delta <= 0) { return; }
@@ -4422,6 +4521,110 @@ function listenWallet(user) {
 if (new URLSearchParams(location.search).get("merci")) {
   try { history.replaceState(null, "", location.pathname); } catch (e) { /* tant pis */ }
   setTimeout(function () { sayBig("Merci !", "tes étoiles arrivent dans un instant", "combo"); }, 2500);
+}
+
+// ----- les Pass (abonnements) -----
+// Le serveur écrit le Pass dans wallets/{uid}.sub = { tier, until } après chaque paiement mensuel.
+let passState = { tier: "", until: 0 };
+const PASS_ORDER = ["", "bronze", "argent", "or"];
+function passOf(id) { return PAYMENTS.passes.find(function (p) { return p.id === id; }) || PAYMENTS.passes[0]; }
+function activePassId() { return passState.tier && passState.until > Date.now() ? passState.tier : ""; }
+function activePass() { const id = activePassId(); return id ? passOf(id) : null; }
+function hasPass(tier) { return PASS_ORDER.indexOf(activePassId()) >= PASS_ORDER.indexOf(tier); }
+function passTabVisible() { return ownerMode || !!activePassId() || PAYMENTS.passes.some(function (p) { return !!p.link; }); }
+function dateFr(ms) { return new Date(ms).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); }
+function goShopTab(tab) {
+  const b = document.querySelector('#shopTabs button[data-tab="' + tab + '"]');
+  if (b && !b.hidden) { b.click(); b.scrollIntoView({ block: "nearest", inline: "center" }); }
+}
+function renderPasses(box) {
+  const mine = activePassId();
+  PAYMENTS.passes.forEach(function (pass) {
+    const b = document.createElement("button");
+    b.className = "pass-card pass-" + pass.id + (pass.id === shopSelected ? " selected" : "") + (pass.id === mine ? " mine" : "");
+    const head = document.createElement("span");
+    head.className = "pass-head";
+    const name = document.createElement("b");
+    name.textContent = pass.name;
+    const price = document.createElement("span");
+    price.className = "pass-price";
+    price.textContent = pass.id === mine ? "ton Pass · jusqu'au " + dateFr(passState.until) : pass.price;
+    head.append(name, price);
+    if (pass.best && pass.id !== mine) {
+      const tag = document.createElement("span");
+      tag.className = "rarity r-pack";
+      tag.textContent = pass.best;
+      head.append(tag);
+    }
+    const list = document.createElement("ul");
+    pass.perks.forEach(function (perk) {
+      const li = document.createElement("li");
+      li.textContent = perk;
+      list.append(li);
+    });
+    b.append(head, list);
+    b.addEventListener("click", function () { selectItem(pass.id); });
+    box.append(b);
+  });
+  if (!PAYMENTS.passes.some(function (p) { return !!p.link; })) {
+    const note = document.createElement("p");
+    note.className = "shop-hint";
+    note.style.gridColumn = "1 / -1";
+    note.textContent = "Les Pass ne sont pas encore branchés. Créateur : suis le guide PAIEMENTS.md, puis colle tes liens Stripe dans PAYMENTS.";
+    box.append(note);
+  }
+}
+function updatePassAction(pass, button, hint) {
+  button.disabled = false;
+  const mine = activePassId();
+  if (ownerMode) { button.textContent = "Tu as déjà tout (créateur)"; button.disabled = true; hint.textContent = "Mode créateur : tous les objets VIP sont à toi."; return; }
+  if (mine) {
+    button.textContent = "Gérer mon abonnement";
+    button.disabled = !PAYMENTS.portal;
+    hint.textContent = "Ton " + passOf(mine).name + " se renouvelle le " + dateFr(passState.until) + ". Tu peux le changer ou l'arrêter quand tu veux.";
+    return;
+  }
+  if (!pass.link) { button.textContent = "Bientôt"; button.disabled = true; hint.textContent = ""; return; }
+  if (!currentUser) { button.textContent = "Crée un compte pour t'abonner"; hint.textContent = "Il faut un compte pour savoir à qui donner le Pass."; return; }
+  button.textContent = "S'abonner · " + pass.price;
+  hint.textContent = "Renouvelé chaque mois, arrêtable à tout moment. Paiement sécurisé par Stripe. Demande toujours à un adulte.";
+}
+function buyPass(pass) {
+  if (!pass || ownerMode) { return; }
+  if (activePassId()) { if (PAYMENTS.portal) { window.open(PAYMENTS.portal, "_blank"); } return; }
+  if (!pass.link) { return; }
+  if (!currentUser) { authMode = "signup"; openAccount("shop"); return; }
+  openParentGate({ link: pass.link, label: pass.name + " : " + pass.price + ", renouvelé chaque mois jusqu'à ce qu'on l'arrête" });
+}
+// Le Pass arrive (ou change) : on garde ce qu'il donne, on retire ce qu'il ne donne plus
+function applyPass(sub) {
+  passState = { tier: sub && sub.tier || "", until: sub ? tsMillis(sub.until) : 0 };
+  // un objet VIP équipé alors que le Pass est fini : on revient à l'objet de base
+  EQUIP_RAYONS.forEach(function (r) {
+    const item = itemOf(r, bank.equipped[r]);
+    if (item.vip && !isOwned(r, item)) { bank.equipped[r] = ""; }
+  });
+  claimPassGifts();
+  saveBank();
+  refreshBank();
+  renderAccount();
+  syncRankEntry();
+}
+// Les cadeaux du jour (une fois par jour)
+function claimPassGifts() {
+  const pass = activePass();
+  if (!pass) { return; }
+  const today = new Date().toISOString().slice(0, 10);
+  if (bank.giftDay === today) { return; }
+  bank.giftDay = today;
+  const names = { peeks: ["coup d'œil", "coups d'œil"], hints: ["indice", "indices"], shields: ["bouclier", "boucliers"] };
+  const parts = [];
+  Object.keys(pass.gifts).forEach(function (k) {
+    bank[k] = (bank[k] || 0) + pass.gifts[k];
+    parts.push("+" + pass.gifts[k] + " " + names[k][pass.gifts[k] > 1 ? 1 : 0]);
+  });
+  updatePeekButton();
+  setTimeout(function () { sayBig("Cadeau du " + pass.name + " 🎁", parts.join(", "), "combo"); sfx.coin(); }, 2200);
 }
 
 // ----- le classement (seulement des vrais comptes, vérifiés) -----
@@ -4458,8 +4661,9 @@ function syncRankEntry() {
     : Promise.resolve();
   return read.then(function () {
     if (currentUser !== user) { return null; }
-    const base = { name: rankName(user), emoji: rankEmoji(), title: rankTitle(), creator: ownerMode, updated: S.serverTimestamp() };
-    const same = !!rankEntry && rankEntry.name === base.name && rankEntry.emoji === base.emoji && (rankEntry.title || "") === base.title;
+    const badge = activePass() && activePass().badge ? activePassId() : "";
+    const base = { name: rankName(user), emoji: rankEmoji(), title: rankTitle(), vip: ownerMode ? "" : badge, creator: ownerMode, updated: S.serverTimestamp() };
+    const same = !!rankEntry && rankEntry.name === base.name && rankEntry.emoji === base.emoji && (rankEntry.title || "") === base.title && (rankEntry.vip || "") === base.vip;
     if (ownerMode) {
       if (same && rankEntry.score === CREATOR_SCORE && rankEntry.creator) { return null; }
       base.score = CREATOR_SCORE;
@@ -4474,7 +4678,7 @@ function syncRankEntry() {
     if (send > 0) { base.score = S.increment(send); }
     return S.updateDoc(ref, base).then(function () {
       rankPending -= send;
-      rankEntry = Object.assign({}, rankEntry, { name: base.name, emoji: base.emoji, title: base.title, score: (rankEntry.score || 0) + send });
+      rankEntry = Object.assign({}, rankEntry, { name: base.name, emoji: base.emoji, title: base.title, vip: base.vip, score: (rankEntry.score || 0) + send });
     });
   }).then(function () {
     if (rankPending > 0) { scheduleRankRetry(); }
@@ -4543,6 +4747,12 @@ function rankRow(place, entry, isMe) {
     tag.className = "tag";
     tag.textContent = "toi";
     who.append(tag);
+  }
+  if (!entry.creator && entry.vip && PAYMENTS.passes.some(function (p) { return p.id === entry.vip && p.badge; })) {
+    const vip = document.createElement("span");
+    vip.className = "tag vip-" + entry.vip;
+    vip.textContent = passOf(entry.vip).badge;
+    who.append(vip);
   }
   if (entry.title) {
     const ttl = document.createElement("span");
@@ -4647,9 +4857,10 @@ document.querySelector("#introRank").addEventListener("click", function () { aud
 document.querySelector("#endRank").addEventListener("click", function () { audioReady(); openRanking("end"); });
 document.querySelector("#rankClose").addEventListener("click", closeRanking);
 
-// ----- la battle en ligne : 1 contre 1, chacun son tour sur le même tapis -----
-// Une partie = un document Firestore battles/{code}. Les deux joueurs l'écoutent en direct :
-// chaque carte retournée y est écrite, et l'autre la voit se retourner chez lui.
+// ----- la battle en ligne : une course, chacun son plateau, le premier qui finit gagne -----
+// Une partie = un document Firestore battles/{code}, que les deux joueurs écoutent en direct.
+// Chaque joueur écrit son avancement dans battles/{code}/progress/{son identifiant} :
+// l'autre voit ses paires s'allumer sur un mini-plateau. Le premier qui finit écrit la victoire.
 let battle = null;        // null = partie solo
 let battleReturn = "intro";
 let quitArmed = false;
@@ -4657,7 +4868,6 @@ const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const BATTLE_ERRORS = {
   "battle/none": "Aucune partie avec ce code. Vérifie les lettres.",
   "battle/full": "Cette partie a déjà commencé avec quelqu'un d'autre.",
-  "battle/turn": "",
   "permission-denied": "La battle a refusé : il faut un compte vérifié.",
   "unavailable": "Pas de connexion internet.",
 };
@@ -4670,7 +4880,7 @@ function tsMillis(v) { return v && v.toMillis ? v.toMillis() : Number(v) || 0; }
 function battleRef(code) { return fb.S.doc(fb.db, "battles", code); }
 function otherOf(d) { return d.host === currentUser.uid ? d.guest : d.host; }
 function rivalName() { return battle && battle.data ? (battle.data.names || {})[otherOf(battle.data)] || "l'autre" : "l'autre"; }
-function myTurn() { return !!battle && !!battle.data && battle.data.status === "playing" && battle.data.turn === currentUser.uid; }
+function progressRef(code, uid) { return fb.S.doc(fb.db, "battles", code, "progress", uid); }
 function tileAt(i) { return tiles.find(function (t) { return t.index === i; }); }
 function setBattleMsg(text, isError) {
   const el = document.querySelector("#bMsg");
@@ -4735,21 +4945,18 @@ function showWaiting(d) {
 function createRoom(lobby, extra) {
   const S = fb.S, me = currentUser.uid;
   const symbols = pickSymbols(BATTLE.pairs);
-  const deck = shuffle(symbols.map(function (x, i) { return i; }).concat(symbols.map(function (x, i) { return i; })));
-  const names = {}, emojis = {}, scores = {};
+  const names = {}, emojis = {};
   names[me] = rankName(currentUser);
   emojis[me] = rankEmoji();
-  scores[me] = 0;
   const tryCode = function (left) {
     const code = makeCode(), ref = battleRef(code);
     return S.runTransaction(fb.db, function (tx) {
       return tx.get(ref).then(function (d) {
         if (d.exists()) { throw { code: "battle/taken" }; }
         tx.set(ref, Object.assign({
-          host: me, guest: null, names: names, emojis: emojis, scores: scores,
-          status: "waiting", lobby: !!lobby, pairs: symbols.length, symbols: symbols, deck: deck,
-          up: [], owner: deck.map(function () { return ""; }), turn: "", seq: 0, ev: null,
-          winner: "", reason: "", next: "", rematchOf: "", rematchWith: "",
+          host: me, guest: null, names: names, emojis: emojis,
+          status: "waiting", lobby: !!lobby, pairs: symbols.length, symbols: symbols, startAt: null,
+          winner: "", reason: "", finish: {}, next: "", rematchOf: "", rematchWith: "",
           createdAt: S.serverTimestamp(), updated: S.serverTimestamp(),
         }, extra || {}));
       });
@@ -4769,13 +4976,12 @@ function joinRoom(code) {
       const x = d.data();
       if (x.host === me) { return "mine"; }
       if (x.status !== "waiting" || x.guest) { throw { code: "battle/full" }; }
-      const names = Object.assign({}, x.names), emojis = Object.assign({}, x.emojis), scores = Object.assign({}, x.scores);
+      const names = Object.assign({}, x.names), emojis = Object.assign({}, x.emojis);
       names[me] = rankName(currentUser);
       emojis[me] = rankEmoji();
-      scores[me] = 0;
       tx.update(ref, {
-        guest: me, names: names, emojis: emojis, scores: scores, status: "playing", lobby: false,
-        turn: Math.random() < 0.5 ? x.host : me, seq: 1, ev: { k: "start", by: me }, updated: S.serverTimestamp(),
+        guest: me, names: names, emojis: emojis, status: "playing", lobby: false,
+        startAt: S.serverTimestamp(), updated: S.serverTimestamp(),
       });
       return "joined";
     });
@@ -4830,15 +5036,21 @@ function createPrivate() {
 }
 // Écouter la partie en direct
 function watchRoom(code, isHost) {
-  if (battle && battle.unsub) { battle.unsub(); }
-  const b = { code: code, ref: battleRef(code), isHost: isHost, data: null, seq: -1, started: false, ended: false, busy: false, queue: Promise.resolve(), unsub: null };
+  if (battle) { stopListening(battle); }
+  const b = { code: code, ref: battleRef(code), isHost: isHost, data: null, started: false, go: false, ended: false, timers: [], unsub: null, unsubRival: null, rival: null };
   battle = b;
   b.unsub = fb.S.onSnapshot(b.ref, function (snap) { if (battle === b) { onRoom(snap); } }, function () {
     if (battle === b) { setBattleMsg("La battle ne répond plus.", true); }
   });
 }
+function stopListening(b) {
+  if (b.unsub) { b.unsub(); b.unsub = null; }
+  if (b.unsubRival) { b.unsubRival(); b.unsubRival = null; }
+  b.timers.forEach(clearTimeout);
+  b.timers = [];
+}
 function dropRoom(b) {
-  if (b.unsub) { b.unsub(); }
+  stopListening(b);
   if (b.data && b.data.status === "waiting" && b.data.host === currentUser.uid) { fb.S.deleteDoc(b.ref).catch(function () {}); }
 }
 function onRoom(snap) {
@@ -4850,32 +5062,27 @@ function onRoom(snap) {
   const d = snap.data();
   b.data = d;
   if (d.status === "waiting") { showWaiting(d); return; }
-  if (!b.started) {
-    b.seq = d.seq;
-    startBattleBoard(d);
-    if (d.status === "done") { b.ended = true; later(0.5, function () { finishBattle(d); }); }
-    return;
-  }
-  let delay = 0.2;
-  if (d.seq > b.seq) {
-    const ev = d.ev;
-    b.seq = d.seq;
-    if (ev && ev.by !== currentUser.uid) { playRivalEvent(ev); }
-    if (ev && ev.k === "pair") { delay = 1.7; }
-  }
+  if (!b.started) { startRace(d); }
   updateBattleBar();
-  if (!b.busy) { syncBoard(); }
   if (d.status === "done" && !b.ended) {
     b.ended = true;
-    later(delay, function () { if (battle === b) { finishBattle(d); } });
+    playing = false;
+    clearInterval(clock);
+    clock = null;
+    setTimeout(function () { if (battle === b) { finishBattle(d); } }, d.winner === currentUser.uid ? 900 : 300);
   } else if (b.ended && d.next && d.next !== b.code && b.offered !== d.next) {
     b.offered = d.next;
     offerRematch(d);
   }
 }
-function startBattleBoard(d) {
+
+// Le départ : chacun reçoit son propre plateau (mélangé chez lui), puis 3, 2, 1, GO en même temps
+function startRace(d) {
   const b = battle, me = currentUser.uid;
   b.started = true;
+  b.go = false;
+  b.total = d.pairs;
+  b.rival = { pairs: 0, found: [], moves: 0 };
   round = round + 1;
   clearInterval(clock);
   clock = null;
@@ -4889,214 +5096,194 @@ function startBattleBoard(d) {
   level = 0;
   pairCount = d.pairs;
   resetPowers();
-  dealTiles(d.pairs, { symbols: d.symbols, deck: d.deck });
+  const deck = shuffle(d.symbols.map(function (x, i) { return i; }).concat(d.symbols.map(function (x, i) { return i; })));
+  dealTiles(d.pairs, { symbols: d.symbols, deck: deck });
   document.body.classList.add("in-battle");
   document.querySelector("#battleBar").hidden = false;
   playing = true;
   showScreen(null);
   updateHud();
+  renderMini();
   updateBattleBar();
-  sfx.cannon();
-  const first = d.turn === me ? "À toi de commencer" : (d.names[otherOf(d)] || "L'autre") + " commence";
-  later(1.4, function () { if (battle === b) { sayBig(first, "battle 1 contre 1", "combo"); } });
-}
-// Un coup du joueur : la carte se retourne tout de suite, et le coup part en ligne
-function battleFlip(tile, dir) {
-  const b = battle, me = currentUser.uid;
-  if (!b || b.ended || currentScreen !== null) { return; }
-  if (!myTurn()) {
-    if (!b.nudged || time - b.nudged > 1.2) { b.nudged = time; sayBig("Pas ton tour", "c'est à " + rivalName(), "oops"); wobbleTile(tile, 1); }
-    return;
-  }
-  if (b.busy || tile.open || tile.found || tile.leaving || opened.length === 2) { return; }
-  tile.open = true;
-  turnTile(tile, dir || 1);
-  buzz(8);
-  opened.push(tile);
-  if (opened.length === 1) {
-    const i = tile.index;
-    sendMove(function () { return { up: [i], ev: { k: "flip", by: me, a: i } }; });
-    return;
-  }
-  const first = opened[0], second = opened[1];
-  const ia = first.index, ib = second.index;
-  const match = b.data.deck[ia] === b.data.deck[ib];
-  b.busy = true;
-  sendMove(function (d) {
-    const out = { up: [], ev: { k: "pair", by: me, a: ia, b: ib, m: match } };
-    if (match) {
-      const owner = d.owner.slice(), scores = Object.assign({}, d.scores);
-      owner[ia] = me;
-      owner[ib] = me;
-      scores[me] = (scores[me] || 0) + 1;
-      out.owner = owner;
-      out.scores = scores;
-      if (owner.every(Boolean)) {
-        const o = otherOf(d), mine = scores[me], theirs = scores[o] || 0;
-        out.status = "done";
-        out.winner = mine > theirs ? me : mine < theirs ? o : "draw";
-        out.reason = "fin";
-      }
-    } else {
-      out.turn = otherOf(d);
-    }
-    return out;
-  });
-  const thisRound = round;
-  later(0.45, function () { if (thisRound === round && battle === b) { battleResolve(first, second, match, true); } });
-}
-function sendMove(build) {
-  const b = battle, S = fb.S, me = currentUser.uid;
-  b.queue = b.queue.then(function () {
-    return S.runTransaction(fb.db, function (tx) {
-      return tx.get(b.ref).then(function (snap) {
-        const d = snap.data();
-        if (!d || d.status !== "playing" || d.turn !== me) { throw { code: "battle/turn" }; }
-        const out = build(d);
-        out.seq = (d.seq || 0) + 1;
-        out.updated = S.serverTimestamp();
-        tx.update(b.ref, out);
-      });
+  const other = otherOf(d);
+  b.unsubRival = fb.S.onSnapshot(progressRef(b.code, other), function (snap) {
+    if (battle === b && snap.exists()) { onRivalProgress(snap.data()); }
+  }, function () {});
+  // l'horloge du serveur sert de chef d'orchestre : les deux joueurs partent au même moment
+  const t0 = Date.now();
+  const ref = progressRef(b.code, me);
+  fb.S.setDoc(ref, { found: [], pairs: 0, moves: 0, last: [], hit: false, done: false, ready: fb.S.serverTimestamp(), updated: fb.S.serverTimestamp() })
+    .then(function () { const t1 = Date.now(); return fb.S.getDoc(ref).then(function (x) { const srv = tsMillis(x.data().ready); return srv ? srv - (t0 + t1) / 2 : 0; }); })
+    .catch(function () { return 0; })
+    .then(function (offset) {
+      if (battle !== b) { return; }
+      const startAt = tsMillis(b.data.startAt);
+      let goAt = startAt ? startAt + 4200 - offset : Date.now() + 3600;
+      goAt = Math.min(Math.max(goAt, Date.now() + 1200), Date.now() + 6000);
+      countdown(b, goAt);
     });
-  }).catch(function (e) {
-    // refusé (ce n'était plus ton tour, ou pas de réseau) : on se recale sur la vraie partie
-    if (battle !== b) { return; }
-    battleError(e);
-    later(1.2, function () { if (battle === b) { opened = []; b.busy = false; syncBoard(); } });
+}
+function countdown(b, goAt) {
+  const left = goAt - Date.now();
+  [3, 2, 1].forEach(function (n) {
+    const when = left - n * 1000;
+    if (when < -400) { return; }
+    b.timers.push(setTimeout(function () {
+      if (battle !== b) { return; }
+      sayBig(String(n), n === 3 ? "prêt ?" : "", "combo");
+      tone(n === 1 ? 660 : 440, 0, 0.16, "triangle", 0.25);
+      buzz(15);
+    }, Math.max(0, when)));
   });
-}
-// Ce que fait l'autre joueur, on le voit en direct
-function playRivalEvent(ev) {
-  const b = battle;
-  if (ev.k === "flip") {
-    const t = tileAt(ev.a);
-    if (t && !t.open && !t.found) { t.open = true; turnTile(t, 1); }
-    return;
-  }
-  if (ev.k === "pair") {
-    b.busy = true;
-    const ta = tileAt(ev.a), tb = tileAt(ev.b);
-    [ta, tb].forEach(function (t, k) {
-      if (t && !t.open) { later(k * 0.18, function () { t.open = true; turnTile(t, 1); }); }
-    });
-    later(0.8, function () { if (battle === b) { battleResolve(ta, tb, ev.m, false); } });
-  }
-}
-function battleResolve(first, second, match, mine) {
-  const b = battle;
-  if (!first || !second) { b.busy = false; return; }
-  const name = rivalName();
-  if (match) {
-    [first, second].forEach(function (t) { t.found = true; t.rival = !mine; t.open = true; });
-    celebrateTile(first, 0);
-    celebrateTile(second, 1);
-    if (mine) {
-      opened = [];
-      sfx.match(2);
-      buzz([20, 40, 20]);
-      sayScore(second, "+1 paire");
-      sayBig(pick(SETTINGS.hypeWords), "rejoue !", "hype");
-      mascotReact("😎", 1);
-    } else {
-      sfx.match(1);
-      sayScore(second, name + " +1");
-      mascotReact("😬", 1.2);
-    }
-    b.busy = false;
+  b.timers.push(setTimeout(function () {
+    if (battle !== b || b.ended) { return; }
+    b.go = true;
+    startClock();
+    sayBig("GO !", "le premier qui finit son plateau gagne", "hype");
+    sfx.cannon();
+    tone(880, 0, 0.25, "triangle", 0.3);
+    buzz([30, 40, 30]);
     updateBattleBar();
-    return;
-  }
-  wobbleTile(first, -1);
-  wobbleTile(second, 1);
-  sfx.miss();
-  if (mine) { sayBig(pick(SETTINGS.oopsWords), "à " + name + " de jouer", "oops"); buzz([40, 30, 40]); }
-  else { sayBig("Raté pour " + name, "à toi de jouer !", "combo"); }
-  later(SETTINGS.flipDelay / 1000, function () {
-    [first, second].forEach(function (t) { if (!t.found) { t.open = false; turnTile(t, t.dir); } });
-    if (mine) { opened = []; }
-    b.busy = false;
-    if (battle === b) { syncBoard(); updateBattleBar(); }
-  });
+  }, Math.max(0, left)));
 }
-// Remet chaque carte comme dans la vraie partie (si un message s'est perdu en route)
-function syncBoard() {
+
+// Après chaque essai (deux cartes), on envoie son avancement à l'autre
+function battleProgress(first, second, hit) {
   const b = battle;
-  if (!b || !b.data || !b.started || b.busy) { return; }
-  const d = b.data, me = currentUser.uid;
-  tiles.forEach(function (t) {
-    const o = d.owner[t.index];
-    if (o) {
-      if (!t.found) { t.found = true; t.rival = o !== me; if (!t.open) { t.open = true; turnTile(t, 1); } }
-    } else if (d.up.indexOf(t.index) >= 0) {
-      if (!t.open) { t.open = true; turnTile(t, 1); }
-    } else if (t.open && !t.found && opened.indexOf(t) < 0) {
-      t.open = false;
-      turnTile(t, t.dir);
-    }
+  if (!b || !b.started || b.ended) { return; }
+  const found = tiles.filter(function (t) { return t.found; }).map(function (t) { return t.index; });
+  fb.S.setDoc(progressRef(b.code, currentUser.uid), {
+    found: found, pairs: pairs, moves: moves, last: [first.index, second.index], hit: hit,
+    done: pairs >= pairCount, time: seconds, updated: fb.S.serverTimestamp(),
+  }, { merge: true }).catch(function () {});
+  updateBattleBar();
+}
+// J'ai trouvé toutes mes paires : si l'autre n'a pas encore fini, c'est gagné
+function battleFinish() {
+  const b = battle, me = currentUser.uid, S = fb.S;
+  playing = false;
+  clearInterval(clock);
+  clock = null;
+  if (!b || b.ended) { return; }
+  sayBig("Plateau fini !", "…", "combo");
+  const finish = {};
+  finish[me] = { time: seconds, moves: moves };
+  S.runTransaction(fb.db, function (tx) {
+    return tx.get(b.ref).then(function (snap) {
+      const d = snap.data();
+      if (!d || d.status !== "playing") { return "trop tard"; }
+      tx.update(b.ref, { status: "done", winner: me, reason: "fin", finish: Object.assign({}, d.finish || {}, finish), updated: S.serverTimestamp() });
+      return "gagné";
+    });
+  }).catch(battleError);
+}
+// L'avancement de l'autre arrive en direct
+function onRivalProgress(p) {
+  const b = battle;
+  const prev = b.rival || { pairs: 0, moves: 0 };
+  b.rival = p;
+  renderMini();
+  if ((p.moves || 0) > (prev.moves || 0) && Array.isArray(p.last) && p.last.length === 2) {
+    flashMini(p.last, p.hit ? "hit" : "miss");
+  }
+  if ((p.pairs || 0) > (prev.pairs || 0)) {
+    const chip = document.querySelector("#bpThem");
+    chip.classList.remove("pop");
+    void chip.offsetWidth;
+    chip.classList.add("pop");
+    tone(980, 0, 0.08, "sine", 0.12);
+  }
+  if (!b.warned && b.total > 1 && (p.pairs || 0) === b.total - 1 && !b.ended) {
+    b.warned = true;
+    sayBig(rivalName() + " n'a plus qu'une paire", "dépêche-toi !", "oops");
+    buzz([40, 30, 40]);
+  }
+  updateBattleBar();
+}
+// Le mini-plateau de l'autre : une case par carte, qui s'allume quand il trouve une paire
+function renderMini() {
+  const b = battle, box = document.querySelector("#bMini");
+  if (!b || !b.total) { return; }
+  const n = b.total * 2;
+  if (box.children.length !== n) {
+    box.innerHTML = "";
+    box.style.gridTemplateColumns = "repeat(" + Math.ceil(n / 2) + ", 1fr)";
+    for (let i = 0; i < n; i++) { box.append(document.createElement("i")); }
+  }
+  const found = (b.rival && b.rival.found) || [];
+  Array.from(box.children).forEach(function (cell, i) { cell.classList.toggle("f", found.indexOf(i) >= 0); });
+}
+function flashMini(cells, kind) {
+  const box = document.querySelector("#bMini");
+  cells.forEach(function (i) {
+    const cell = box.children[i];
+    if (!cell) { return; }
+    cell.classList.remove("hit", "miss");
+    void cell.offsetWidth;
+    cell.classList.add(kind);
   });
 }
-function fillChip(el, face, name, score, turn) {
+function fillChip(el, face, name, done, total) {
   el.querySelector(".face").textContent = face || "🙂";
   el.querySelector(".nm").textContent = name;
-  el.querySelector("b").textContent = score;
-  el.classList.toggle("turn", turn);
+  el.querySelector(".sc").textContent = done + "/" + total;
+  el.querySelector(".prog i").style.width = Math.round(done / Math.max(1, total) * 100) + "%";
+  el.classList.toggle("lead", false);
 }
 function updateBattleBar() {
   const b = battle;
   if (!b || !b.data || !b.started) { return; }
   const d = b.data, me = currentUser.uid, o = otherOf(d);
-  const playingNow = d.status === "playing";
-  fillChip(document.querySelector("#bpMe"), d.emojis[me], "Toi", d.scores[me] || 0, playingNow && d.turn === me);
-  fillChip(document.querySelector("#bpThem"), d.emojis[o], d.names[o] || "?", d.scores[o] || 0, playingNow && d.turn === o);
+  const theirs = (b.rival && b.rival.pairs) || 0;
+  fillChip(document.querySelector("#bpMe"), d.emojis[me], "Toi", pairs, b.total);
+  fillChip(document.querySelector("#bpThem"), d.emojis[o], d.names[o] || "?", theirs, b.total);
+  if (pairs !== theirs && !b.ended) { document.querySelector(pairs > theirs ? "#bpMe" : "#bpThem").classList.add("lead"); }
   battleTick();
 }
-// Toutes les secondes : le tour en cours, et le forfait si l'autre ne joue plus
+// Toutes les secondes : le chrono de la course
 function battleTick() {
   const b = battle;
   if (!b || !b.data || !b.started) { return; }
-  const d = b.data;
-  const turnEl = document.querySelector("#bTurn"), forfeit = document.querySelector("#bForfeit");
-  if (d.status !== "playing") { turnEl.textContent = "Terminé"; forfeit.hidden = true; return; }
-  const idle = Math.max(0, Math.floor((Date.now() - tsMillis(d.updated)) / 1000));
-  const left = BATTLE.idle - idle;
-  if (myTurn()) {
-    turnEl.textContent = left <= 20 ? "À toi ! " + Math.max(0, left) + " s" : "À toi !";
-    forfeit.hidden = true;
-  } else {
-    turnEl.textContent = left <= 0 ? rivalName() + " ne joue plus" : "Tour de " + rivalName();
-    forfeit.hidden = !(left <= 0 && tsMillis(d.updated) > 0);
-  }
+  const el = document.querySelector("#bTurn");
+  if (b.ended || b.data.status === "done") { el.textContent = "Terminé"; return; }
+  if (!b.go) { el.textContent = "Prêt ? Départ dans un instant…"; return; }
+  el.textContent = "⏱ " + formatTime(seconds) + (innerWidth > 500 ? " · le premier à finir gagne" : "");
 }
 setInterval(battleTick, 1000);
-function claimForfeit() {
-  const b = battle;
-  if (!b || !b.data || b.data.status !== "playing") { return; }
-  fb.S.updateDoc(b.ref, { status: "done", winner: currentUser.uid, reason: "forfait", updated: fb.S.serverTimestamp() }).catch(battleError);
-}
-// La fin de la battle : le résultat et la récompense
+// La fin : le résultat et la récompense
 function finishBattle(d) {
   const b = battle, me = currentUser.uid, o = otherOf(d);
   playing = false;
   opened = [];
-  const mine = d.scores[me] || 0, theirs = d.scores[o] || 0, name = d.names[o] || "l'autre";
+  const name = d.names[o] || "l'autre";
+  const theirs = (b.rival && b.rival.pairs) || 0;
+  const fin = d.finish || {};
   let title, sub, reward;
-  if (d.winner === "draw") { title = "Égalité 🤝"; sub = "Personne ne lâche rien."; reward = BATTLE.draw; }
-  else if (d.winner === me) {
+  if (d.winner === me) {
     title = "Victoire 🏆";
-    sub = d.reason === "abandon" ? name + " a quitté la partie." : d.reason === "forfait" ? "Victoire par forfait." : "Tu as plus de paires que " + name + ".";
+    sub = d.reason === "abandon" ? name + " a quitté la course." : "Tu as fini ton plateau en " + formatTime((fin[me] || {}).time || seconds) + ", avant " + name + ".";
     reward = BATTLE.win;
-  } else { title = "Défaite 💀"; sub = d.reason === "forfait" ? "Tu as mis trop de temps à jouer." : name + " a trouvé plus de paires. Revanche ?"; reward = d.reason === "fin" ? BATTLE.lose : 0; }
+  } else {
+    title = "Défaite 💀";
+    const left = pairCount - pairs;
+    sub = name + " a fini son plateau en premier" + (fin[o] ? " (" + formatTime(fin[o].time) + ")" : "") + ". Il te restait " + left + " paire" + (left > 1 ? "s" : "") + ".";
+    reward = d.reason === "fin" ? BATTLE.lose : 0;
+    // on montre où étaient les paires qu'il restait
+    tiles.forEach(function (t, i) { if (!t.found && !t.open) { later(0.2 + i * 0.03, function () { turnTile(t, 1); }); } });
+  }
   if (reward > 0) {
-    bank.aura = bank.aura + reward;
+    const pass = activePass();
+    bank.aura = bank.aura + Math.round(reward * (pass ? pass.mult : 1));
     saveBank();
     addToLeaderboard(reward);
+    if (pass) { reward = Math.round(reward * pass.mult); }
   }
-  if (d.winner === me) { launchConfetti(); sfx.win(); mascotReact("🥳", 2.5); } else if (d.winner !== "draw") { sfx.miss(); mascotReact("😭", 2); }
+  if (d.winner === me) { launchConfetti(); sfx.win(); mascotReact("🥳", 2.5); } else { sfx.miss(); mascotReact("😭", 2); }
   document.querySelector("#bResult").textContent = title;
   document.querySelector("#bResultSub").textContent = sub;
   const score = document.querySelector("#bScore");
   score.innerHTML = "";
-  [[me, "Toi", mine], [o, name, theirs]].forEach(function (p) {
+  [[me, "Toi", pairs, fin[me]], [o, name, d.winner === o && d.reason === "fin" ? pairCount : theirs, fin[o]]].forEach(function (p) {
     const row = document.createElement("div");
     if (d.winner === p[0]) { row.className = "win"; }
     const face = document.createElement("span");
@@ -5106,11 +5293,16 @@ function finishBattle(d) {
     nm.className = "nm";
     nm.textContent = p[1];
     const sc = document.createElement("b");
-    sc.textContent = p[2];
+    sc.textContent = p[2] + "/" + pairCount;
     row.append(face, nm, sc);
+    if (p[3]) {
+      const tm = document.createElement("small");
+      tm.textContent = "⏱ " + formatTime(p[3].time) + " · " + p[3].moves + " coups";
+      row.append(tm);
+    }
     score.append(row);
   });
-  document.querySelector("#bReward").textContent = reward > 0 ? "+" + fmt(reward) + " ✨ dans ta banque" : "";
+  document.querySelector("#bReward").textContent = reward > 0 ? "+" + fmt(reward) + " ✨ dans ta banque" : "";
   document.querySelector("#bRematch").textContent = "Revanche";
   document.querySelector("#bRematch").hidden = d.reason !== "fin";
   updateBattleBar();
@@ -5143,7 +5335,7 @@ function leaveBattle() {
   if (!b) { return; }
   battle = null;
   quitArmed = false;
-  if (b.unsub) { b.unsub(); }
+  stopListening(b);
   const d = b.data;
   if (d && fb && currentUser) {
     if (d.status === "waiting" && d.host === currentUser.uid) { fb.S.deleteDoc(b.ref).catch(function () {}); }
@@ -5153,7 +5345,6 @@ function leaveBattle() {
   }
   document.body.classList.remove("in-battle");
   document.querySelector("#battleBar").hidden = true;
-  tiles.forEach(function (t) { t.rival = false; });
   pairs = pairCount;   // ce tapis de battle ne se reprend pas en solo
 }
 function leaveToIntro() {
@@ -5196,7 +5387,6 @@ document.querySelector("#battleClose").addEventListener("click", function () {
 });
 document.querySelector("#bRematch").addEventListener("click", function () { audioReady(); sfx.ui(); rematch(); });
 document.querySelector("#bLeave").addEventListener("click", function () { sfx.ui(); leaveToIntro(); });
-document.querySelector("#bForfeit").addEventListener("click", function () { sfx.ui(); claimForfeit(); });
 document.querySelector("#bQuit").addEventListener("click", function () {
   if (!battle) { return; }
   if (!quitArmed) {
@@ -5381,7 +5571,6 @@ function drawTiles(u, forShadow) {
       gl.uniformMatrix3fv(u.uNormalMat, false, t.normalMat);
       gl.uniform2f(u.uCell, t.cell[0], t.cell[1]);
       gl.uniform4f(u.uState, t.foundGlow, t.miss, t.hoverGlow, t.hintGlow || 0);
-      gl.uniform3fv(u.uAccent, t.rival ? COL.rival : COL.accent);
     }
     gl.drawElements(gl.TRIANGLES, tileMesh.count, gl.UNSIGNED_SHORT, 0);
   });

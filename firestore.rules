@@ -30,9 +30,16 @@ service cloud.firestore {
     // Le classement : tout le monde peut le voir ; chacun ne touche qu'à sa ligne.
     // Un joueur ne peut ajouter que 40 000 d'aura par partie, et une partie toutes les 10 secondes.
     match /leaderboard/{uid} {
+      // le badge d'un Pass seulement si le serveur a bien enregistré ce Pass, encore valable
+      function vipOk(d) {
+        let wallet = /databases/$(database)/documents/wallets/$(request.auth.uid);
+        return !('vip' in d) || d.vip == ''
+          || (exists(wallet) && get(wallet).data.sub.tier == d.vip && get(wallet).data.sub.until > request.time);
+      }
       function entryOk() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['name', 'emoji', 'title', 'score', 'creator', 'updated'])
+        return d.keys().hasOnly(['name', 'emoji', 'title', 'vip', 'score', 'creator', 'updated'])
+          && vipOk(d)
           && d.name is string && d.name.size() >= 2 && d.name.size() <= 16
           && d.emoji is string && d.emoji.size() <= 12
           && (!('title' in d) || (d.title is string && d.title.size() <= 30))
@@ -53,43 +60,52 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
-    // Les battles 1 contre 1 : seuls les deux joueurs peuvent jouer dans leur partie.
+    // Les battles 1 contre 1 : une course, chacun son plateau ; seuls les deux joueurs y touchent.
     match /battles/{code} {
       function inGame() { return request.auth.uid == resource.data.host || request.auth.uid == resource.data.guest; }
       function sameGame() {
         return request.resource.data.host == resource.data.host
-          && request.resource.data.deck == resource.data.deck
-          && request.resource.data.symbols == resource.data.symbols;
+          && request.resource.data.symbols == resource.data.symbols
+          && request.resource.data.pairs == resource.data.pairs;
       }
       allow read: if signedIn();
       allow create: if realPerson()
         && request.resource.data.host == request.auth.uid
         && request.resource.data.guest == null
         && request.resource.data.status == 'waiting'
-        && request.resource.data.deck is list && request.resource.data.deck.size() <= 48;
+        && request.resource.data.pairs is int && request.resource.data.pairs <= 24;
       allow update: if realPerson() && sameGame() && (
-        // quelqu'un rejoint une partie qui attend
+        // quelqu'un rejoint une partie qui attend : la course commence
         (resource.data.status == 'waiting' && resource.data.guest == null
           && request.resource.data.guest == request.auth.uid && request.auth.uid != resource.data.host
           && request.resource.data.status == 'playing')
-        // un coup : seulement celui dont c'est le tour
+        // la fin : le premier qui finit, ou un abandon (une seule fois)
         || (inGame() && request.resource.data.guest == resource.data.guest
-          && resource.data.status == 'playing' && resource.data.turn == request.auth.uid
-          && request.resource.data.seq == resource.data.seq + 1)
-        // la fin (abandon, forfait) ou une revanche
-        || (inGame() && request.resource.data.guest == resource.data.guest
-          && request.resource.data.status == 'done'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'winner', 'reason', 'updated', 'next']))
+          && resource.data.status == 'playing' && request.resource.data.status == 'done'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'winner', 'reason', 'finish', 'updated']))
+        // une revanche
+        || (inGame() && resource.data.status == 'done'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['next', 'updated']))
       );
       allow delete: if signedIn() && request.auth.uid == resource.data.host && resource.data.status == 'waiting';
+
+      // l'avancement de chaque joueur : lui seul l'écrit, l'autre le lit en direct
+      match /progress/{uid} {
+        allow read: if signedIn();
+        allow write: if realPerson() && request.auth.uid == uid
+          && request.resource.data.found is list && request.resource.data.found.size() <= 48;
+      }
     }
 
-    // Les étoiles achetées avec de l'argent : écrites seulement par le serveur (la fonction de paiement).
+    // Les étoiles et les Pass achetés avec de l'argent : écrits seulement par le serveur (la fonction de paiement).
     match /wallets/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow write: if false;
     }
     match /payments/{id} {
+      allow read, write: if false;
+    }
+    match /subs/{id} {
       allow read, write: if false;
     }
   }
