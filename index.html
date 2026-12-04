@@ -233,8 +233,23 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* à la souris (ordinateur), on ne peut pas faire glisser : toutes les catégories restent visibles */
 @media (hover: hover) and (pointer: fine) {
   #shopTabs { flex-wrap: wrap; overflow: visible; }
+  #shopPromos { flex-wrap: wrap; overflow: visible; }
 }
-.shop-progress { margin: -6px 0 10px !important; font-size: 13px !important; font-weight: 700; opacity: 0.65; }
+.shop-progress { margin: -6px 0 8px !important; font-size: 13px !important; font-weight: 700; opacity: 0.65; }
+/* les promos du jour : une ligne qui défile sur le côté */
+.promos { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+.promos::-webkit-scrollbar { display: none; }
+.promo-head { flex: none; font-size: 12.5px; font-weight: 900; color: #C2185B; white-space: nowrap; }
+.promo-chip { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 4px; border: none; border-radius: 999px;
+  background: #FFE3EE; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.promo-chip .mini { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: 16px; overflow: hidden; }
+.promo-chip b { color: #fff; background: #E0115F; padding: 1px 6px; border-radius: 999px; font-size: 11.5px; }
+.promo-chip.mine { opacity: 0.6; }
+.promo-chip.mine b { background: var(--ink); }
+.item { position: relative; }
+.item .ribbon { position: absolute; top: 5px; right: 5px; padding: 1px 6px; border-radius: 999px; background: #E0115F; color: #fff; font-size: 10.5px; font-weight: 900; }
+.item .price .old { display: block; opacity: 0.6; font-size: 10.5px; font-weight: 700; text-align: center; }
+.item.promo { box-shadow: inset 0 0 0 2px rgba(224, 17, 95, 0.35); }
 .item .rarity { font-size: 10.5px; font-weight: 900; letter-spacing: 0.02em; padding: 1px 7px; border-radius: 999px; }
 .r-base { color: #6B6B80; background: rgba(30, 20, 64, 0.06); }
 .r-commun { color: #4E5566; background: rgba(78, 85, 102, 0.12); }
@@ -242,6 +257,15 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .r-epique { color: #7A2FE8; background: rgba(138, 63, 252, 0.14); }
 .r-legendaire { color: #9A5A00; background: linear-gradient(90deg, rgba(255, 194, 26, 0.35), rgba(255, 140, 0, 0.25)); }
 .item.legendaire .swatch { box-shadow: 0 0 0 2px #FFC21A, 0 4px 14px -2px rgba(255, 170, 0, 0.7); }
+.r-mythique { color: #fff; background: linear-gradient(90deg, #FF3FD8, #7B5CFF, #1FB8E0); }
+.item.mythique { background: linear-gradient(140deg, rgba(255, 63, 216, 0.12), rgba(123, 92, 255, 0.1), rgba(41, 230, 255, 0.12)); }
+.item.mythique .swatch { animation: mythique 2.6s linear infinite; }
+@keyframes mythique {
+  0%, 100% { box-shadow: 0 0 0 2px #FF3FD8, 0 0 16px 0 rgba(255, 63, 216, 0.75); }
+  33% { box-shadow: 0 0 0 2px #7B5CFF, 0 0 16px 0 rgba(123, 92, 255, 0.75); }
+  66% { box-shadow: 0 0 0 2px #29E6FF, 0 0 16px 0 rgba(41, 230, 255, 0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .item.mythique .swatch { animation: none; box-shadow: 0 0 0 2px #7B5CFF, 0 0 14px 0 rgba(123, 92, 255, 0.7); } }
 .dark-table #hud { color: #F3F0FF; }
 .tabs button {
   flex: 1;
@@ -290,6 +314,8 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 8px -3px rgba(30, 20, 64, 0.45);
 }
 .swatch.plain { box-shadow: none; background: none; }
+.swatch.theme { grid-template-columns: 1fr 1fr; padding: 4px; font-size: 18px; background: #fff; }
+.swatch.theme span { line-height: 1; }
 .item .name { font-size: 12.5px; font-weight: 800; line-height: 1.15; text-align: center; }
 .item .price { font-size: 12px; font-weight: 800; opacity: 0.7; font-variant-numeric: tabular-nums; }
 .item.equipped .price { opacity: 1; padding: 1px 8px; border-radius: 999px; background: var(--accent); }
@@ -756,8 +782,10 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button class="icon-btn" id="shopClose" aria-label="Fermer la boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="shop-progress" id="shopProgress"></p>
+  <div class="promos" id="shopPromos"></div>
   <div class="tabs" id="shopTabs">
     <button data-tab="cartes" class="on">Cartes</button>
+    <button data-tab="themes">Thèmes</button>
     <button data-tab="tapis">Tapis</button>
     <button data-tab="tables">Tables</button>
     <button data-tab="mascottes">Mascottes</button>
@@ -826,35 +854,140 @@ const BATTLE = {
 // ===== LA BOUTIQUE · tu peux ajouter tes propres articles ! =====
 // Chaque partie remplit ta banque avec l'aura gagnée. price = le prix en aura.
 // Le premier article de chaque rayon est gratuit : c'est celui du départ.
-// Plus c'est cher, plus c'est rare : commun, rare, épique, légendaire.
-// Pour les cartes, finish peut valoir "holo", "metal", "galaxy", "neon", "marble", "carbon" ou "rainbow".
-// Pour les tapis, pattern peut valoir "pois", "rayures", "damier", "etoiles", "vagues" ou "grille".
+// Plus c'est cher, plus c'est rare : commun, rare, épique, légendaire, et mythique (10 000 ✨ ou plus).
+// Pour les cartes, finish peut valoir "holo", "metal", "galaxy", "neon", "marble", "carbon", "rainbow",
+//   "glitter" (paillettes), "lava" (lave), "ice" (glace), "camo", "wood" (bois), "plasma", "pixel", "pearl" (nacre) ou "tiger".
+// Pour les tapis, pattern peut valoir "pois", "rayures", "damier", "etoiles", "vagues", "grille",
+//   "coeurs", "losanges", "ecossais", "hexagones", "nuages", "zebre", "confettis" ou "eclairs".
+// Pour les thèmes, symbols = les dessins des cartes (au moins 24 emojis, tous différents).
+// Pour les sons : wave, pitch (la hauteur), decay (la durée), volume, chord (une deuxième note),
+//   echo (la note revient), vibrato et depth (la note tremble).
+// vip = un objet offert tant qu'on a ce Pass (ou un Pass plus fort).
 const SHOP = {
   cartes: [
     { id: "holo", name: "Holo", price: 0, color: SETTINGS.pop, finish: "holo" },
     { id: "menthe", name: "Menthe glacée", price: 900, color: "#5FE3C0", finish: "holo" },
     { id: "citron", name: "Citron pop", price: 900, color: "#FFE14A", finish: "holo" },
+    { id: "peche", name: "Pêche", price: 1000, color: "#FFB38A", finish: "holo" },
+    { id: "fraise", name: "Fraise", price: 1100, color: "#FF4D6D", finish: "holo" },
+    { id: "pistache", name: "Pistache", price: 1100, color: "#9BE15D", finish: "holo" },
+    { id: "barbe", name: "Barbe à papa", price: 1200, color: "#FF9FE5", finish: "holo" },
+    { id: "myrtille", name: "Myrtille", price: 1300, color: "#6C5CE7", finish: "holo" },
     { id: "lave", name: "Lave", price: 1400, color: "#FF5A1F", finish: "holo" },
     { id: "lagon", name: "Lagon", price: 1400, color: "#2EC5FF", finish: "holo" },
+    { id: "chene", name: "Bois de chêne", price: 1500, color: "#A0703C", finish: "wood" },
     { id: "bronze", name: "Bronze", price: 1800, color: "#C8834A", finish: "metal" },
+    { id: "pixel", name: "Pixel", price: 1800, color: "#2EC5FF", finish: "pixel" },
+    { id: "cuivre", name: "Cuivre", price: 2000, color: "#B87333", finish: "metal" },
+    { id: "camo", name: "Camouflage", price: 2000, color: "#5B6B3A", finish: "camo" },
+    { id: "pixelvert", name: "Pixel rétro", price: 2000, color: "#5FE37A", finish: "pixel" },
+    { id: "pixelrose", name: "Pixel rose", price: 2000, color: "#FF5FD2", finish: "pixel" },
+    { id: "camodesert", name: "Camo désert", price: 2200, color: "#C2A26B", finish: "camo" },
+    { id: "cerisier", name: "Bois de cerisier", price: 2200, color: "#9E3B2B", finish: "wood" },
     { id: "marbre", name: "Marbre blanc", price: 2400, color: "#F1EEF2", finish: "marble" },
+    { id: "glacon", name: "Glaçon", price: 2400, color: "#8FD8FF", finish: "ice" },
+    { id: "camoneige", name: "Camo neige", price: 2400, color: "#D8DEE8", finish: "camo" },
     { id: "chrome", name: "Chrome", price: 2500, color: "#D9DEEA", finish: "metal" },
+    { id: "paillettesrose", name: "Paillettes roses", price: 2600, color: "#FF5FB8", finish: "glitter" },
+    { id: "camorose", name: "Camo rose", price: 2600, color: "#FF7EB6", finish: "camo" },
+    { id: "ebene", name: "Bois d'ébène", price: 2600, color: "#3A2418", finish: "wood" },
     { id: "carbone", name: "Carbone", price: 2800, color: "#2A2E3A", finish: "carbon" },
+    { id: "paillettesbleu", name: "Paillettes bleues", price: 2800, color: "#2E7BFF", finish: "glitter" },
+    { id: "banquise", name: "Banquise", price: 2900, color: "#DFF4FF", finish: "ice" },
+    { id: "glacerose", name: "Glace rose", price: 2900, color: "#FFB8E0", finish: "ice" },
     { id: "neonrose", name: "Néon rose", price: 3000, color: "#FF3FD8", finish: "neon" },
     { id: "neonbleu", name: "Néon bleu", price: 3000, color: "#29E6FF", finish: "neon" },
+    { id: "neonvert", name: "Néon vert", price: 3000, color: "#3DFF6E", finish: "neon" },
+    { id: "carbonerouge", name: "Carbone rouge", price: 3000, color: "#5A1020", finish: "carbon" },
+    { id: "carbonebleu", name: "Carbone bleu", price: 3000, color: "#102A5A", finish: "carbon" },
+    { id: "argent", name: "Argent", price: 3200, color: "#C0C7D6", finish: "metal" },
+    { id: "neonviolet", name: "Néon violet", price: 3200, color: "#B44CFF", finish: "neon" },
+    { id: "neonorange", name: "Néon orange", price: 3200, color: "#FF8A1F", finish: "neon" },
+    { id: "marbrerose", name: "Marbre rose", price: 3200, color: "#F7D6E0", finish: "marble" },
     { id: "marbrenoir", name: "Marbre noir", price: 3400, color: "#23202B", finish: "marble" },
+    { id: "neonrouge", name: "Néon rouge", price: 3400, color: "#FF2A4F", finish: "neon" },
+    { id: "paillettesargent", name: "Paillettes argent", price: 3400, color: "#C9D1E0", finish: "glitter" },
     { id: "galaxie", name: "Galaxie", price: 3500, color: "#1E1650", finish: "galaxy" },
+    { id: "titane", name: "Titane", price: 3600, color: "#8A94A6", finish: "metal" },
+    { id: "marbrevert", name: "Marbre vert", price: 3600, color: "#1F4D3A", finish: "marble" },
+    { id: "tigre", name: "Tigre", price: 3600, color: "#FF8A1F", finish: "tiger" },
+    { id: "perle", name: "Perle", price: 3800, color: "#F4EEF8", finish: "pearl" },
+    { id: "paillettesor", name: "Paillettes d'or", price: 3800, color: "#F2B53A", finish: "glitter" },
     { id: "rubis", name: "Rubis", price: 4200, color: "#E0115F", finish: "metal" },
     { id: "emeraude", name: "Émeraude", price: 4200, color: "#10B26C", finish: "metal" },
     { id: "saphir", name: "Saphir", price: 4200, color: "#2457FF", finish: "metal" },
+    { id: "amethyste", name: "Améthyste", price: 4200, color: "#9B5DE5", finish: "metal" },
+    { id: "perlerose", name: "Perle rose", price: 4200, color: "#FFD6E8", finish: "pearl" },
+    { id: "topaze", name: "Topaze", price: 4400, color: "#FFB627", finish: "metal" },
+    { id: "tigrerose", name: "Tigre rose", price: 4400, color: "#FF5FB8", finish: "tiger" },
+    { id: "pixelor", name: "Pixel d'or", price: 4500, color: "#F2B53A", finish: "pixel" },
+    { id: "disco", name: "Boule disco", price: 4600, color: "#B44CFF", finish: "glitter" },
     { id: "nebuleuse", name: "Nébuleuse", price: 4800, color: "#3A0F4F", finish: "galaxy" },
+    { id: "tigreblanc", name: "Tigre blanc", price: 4800, color: "#F1EEF2", finish: "tiger" },
+    { id: "orrose", name: "Or rose", price: 5200, color: "#E8A6A0", finish: "metal" },
+    { id: "voielactee", name: "Voie lactée", price: 5200, color: "#0E1A4F", finish: "galaxy" },
     { id: "arcenciel", name: "Arc-en-ciel", price: 5500, color: "#FF5FD2", finish: "rainbow" },
+    { id: "galaxierose", name: "Galaxie rose", price: 5600, color: "#4A0F3F", finish: "galaxy" },
+    { id: "lavefusion", name: "Lave en fusion", price: 6000, color: "#FF5A1F", finish: "lava" },
+    { id: "perlenoire", name: "Perle noire", price: 6200, color: "#2A2633", finish: "pearl" },
     { id: "or", name: "Or 24 carats", price: 6700, color: "#F2B53A", finish: "metal" },
+    { id: "lavebleue", name: "Lave bleue", price: 7000, color: "#2EC5FF", finish: "lava" },
+    { id: "laveverte", name: "Lave verte", price: 7000, color: "#3DFF6E", finish: "lava" },
     { id: "neonor", name: "Néon doré", price: 7500, color: "#FFC21A", finish: "neon" },
+    { id: "platine", name: "Platine", price: 8000, color: "#E5E4E2", finish: "metal" },
+    { id: "plasma", name: "Plasma", price: 9000, color: "#7B5CFF", finish: "plasma" },
+    // les objets mythiques : les plus chers de la boutique
+    { id: "galaxieinfinie", name: "Galaxie infinie", price: 12000, color: "#2A0E5C", finish: "galaxy" },
+    { id: "plasmacosmique", name: "Plasma cosmique", price: 15000, color: "#FF3FD8", finish: "plasma" },
+    { id: "lavedragon", name: "Lave du dragon", price: 18000, color: "#FFD24A", finish: "lava" },
+    { id: "paillettesdiamant", name: "Paillettes diamant", price: 20000, color: "#BFF3FF", finish: "glitter" },
     // les objets VIP : à toi tant que tu as le Pass indiqué (ou un Pass plus fort)
     { id: "diamant", name: "Diamant", price: 0, vip: "bronze", color: "#BFF3FF", finish: "metal" },
+    { id: "vipglace", name: "Glace royale", price: 0, vip: "bronze", color: "#A8E6FF", finish: "ice" },
     { id: "aurore", name: "Aurore", price: 0, vip: "argent", color: "#7BFFB0", finish: "rainbow" },
+    { id: "viplave", name: "Lave VIP", price: 0, vip: "argent", color: "#B44CFF", finish: "lava" },
     { id: "vipor", name: "Néon VIP", price: 0, vip: "or", color: "#FFD700", finish: "neon" },
+    { id: "vipplasma", name: "Plasma VIP", price: 0, vip: "or", color: "#FFD700", finish: "plasma" },
+  ],
+  // Les thèmes : les dessins sur les cartes
+  themes: [
+    { id: "classique", name: "Icônes 3D", price: 0, preview: ["⭐", "💖", "💎", "🍩"], symbols: null },
+    { id: "smileys", name: "Émotions", price: 1000, bg: "#FFF1A8",
+      symbols: ["😀", "😂", "😍", "😎", "🤓", "🥳", "😴", "🤯", "😱", "🥶", "🥵", "🤠", "😈", "😜", "🤪", "😇", "🙃", "😭", "😡", "🤢", "🤑", "🤫", "🧐", "😬", "🥺"] },
+    { id: "animaux", name: "Animaux", price: 1200, bg: "#DFF5C8",
+      symbols: ["🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦", "🦆", "🦉", "🐺", "🐗", "🐴", "🦄", "🐝", "🐛", "🦋", "🐌", "🐞"] },
+    { id: "fruits", name: "Fruits et légumes", price: 1200, bg: "#FFE0D0",
+      symbols: ["🍎", "🍐", "🍊", "🍋", "🍌", "🍉", "🍇", "🍓", "🍈", "🍒", "🍑", "🥭", "🍍", "🥥", "🥝", "🍅", "🍆", "🥑", "🥦", "🥬", "🥒", "🌶️", "🌽", "🥕", "🧄", "🧅", "🥔", "🍄", "🥜"] },
+    { id: "nature", name: "Nature", price: 1200, bg: "#D4F5E2",
+      symbols: ["🌸", "🌻", "🌹", "🌷", "🌼", "🌺", "🍀", "🌿", "🌵", "🌴", "🌲", "🍁", "🍂", "🍄", "🌈", "☀️", "🌧️", "⛈️", "❄️", "🌊", "🔥", "🌙", "🐞", "🦋"] },
+    { id: "miam", name: "Miam miam", price: 1500, bg: "#FFE7B8",
+      symbols: ["🍕", "🍔", "🍟", "🌭", "🌮", "🌯", "🥪", "🥐", "🥨", "🧀", "🍳", "🥞", "🧇", "🍗", "🍖", "🍝", "🍜", "🍣", "🍤", "🍙", "🥗", "🥘", "🍲", "🥟", "🍱", "🥓", "🥯", "🍛"] },
+    { id: "desserts", name: "Desserts", price: 1500, bg: "#FFD6EA",
+      symbols: ["🍦", "🍧", "🍨", "🍩", "🍪", "🎂", "🍰", "🧁", "🥧", "🍫", "🍬", "🍭", "🍮", "🍯", "🥛", "🧃", "🍡", "🥮", "🍿", "🥠", "🍓", "🍒", "🍑", "🍉"] },
+    { id: "sport", name: "Sport", price: 1500, bg: "#D6E8FF",
+      symbols: ["⚽", "🏀", "🏈", "⚾", "🥎", "🎾", "🏐", "🏉", "🥏", "🎱", "🏓", "🏸", "🏒", "🏑", "🥍", "🏏", "⛳", "🏹", "🎣", "🥊", "🥋", "🛹", "⛸️", "🎿", "🛷", "🥌", "🏆", "🥇", "🎯", "🏁"] },
+    { id: "ocean", name: "Océan", price: 1500, bg: "#CDEBFF",
+      symbols: ["🐳", "🐋", "🐬", "🐟", "🐠", "🐡", "🦈", "🐙", "🦑", "🦐", "🦞", "🦀", "🐚", "🐢", "🏝️", "🌊", "⚓", "🚢", "⛵", "🏄", "🤿", "🧜‍♀️", "🦩", "🦦", "🐊"] },
+    { id: "vroum", name: "Vroum vroum", price: 1500, bg: "#E4E7EE",
+      symbols: ["🚗", "🚕", "🚙", "🚌", "🏎️", "🚓", "🚑", "🚒", "🚚", "🚜", "🏍️", "🛵", "🚲", "🛴", "🚂", "🚇", "🚁", "✈️", "🚀", "🛶", "⛵", "🚤", "🛳️", "🚠", "🛸"] },
+    { id: "noel", name: "Noël", price: 1800, bg: "#FFD9D9",
+      symbols: ["🎄", "🎅", "🤶", "⛄", "❄️", "🎁", "🔔", "🕯️", "🦌", "🍪", "🥛", "🧦", "🧣", "🧤", "⭐", "🎀", "🎉", "🍫", "⛷️", "🛷", "🏂", "🍊", "🌲", "🏔️", "🎶"] },
+    { id: "halloween", name: "Halloween", price: 1800, bg: "#FFD3A8",
+      symbols: ["🎃", "👻", "💀", "🕷️", "🕸️", "🦇", "🧙", "🧛", "🧟", "🧞", "👹", "👺", "👽", "🤡", "🍬", "🍭", "🕯️", "⚰️", "🔮", "🌕", "🐺", "🧹", "🦉", "😱", "🗡️", "🧪"] },
+    { id: "musique", name: "Musique et fête", price: 1800, bg: "#E8DAFF",
+      symbols: ["🎸", "🎹", "🥁", "🎺", "🎷", "🎻", "🪕", "🎤", "🎧", "📻", "🎼", "🎵", "🔔", "📯", "💿", "🎚️", "🔊", "📢", "🕺", "💃", "🎙️", "🎫", "📼", "🎪"] },
+    { id: "espace", name: "Espace", price: 2000, bg: "#C9C2FF",
+      symbols: ["🚀", "🛸", "🪐", "🌍", "🌕", "🌙", "⭐", "☄️", "🌠", "🌌", "👽", "👾", "🛰️", "🔭", "🧑‍🚀", "🌞", "💫", "🌑", "📡", "🤖", "🌋", "🧲", "⚡", "🌀"] },
+    { id: "jeux", name: "Jeux et jouets", price: 2000, bg: "#FFE9A8",
+      symbols: ["🎮", "🕹️", "👾", "🎲", "🧩", "♟️", "🃏", "🀄", "🎯", "🎳", "🪀", "🪁", "🧸", "🎨", "🧶", "🎈", "🎏", "🏰", "🗝️", "💎", "🏆", "🎁", "🛹", "🎪"] },
+    { id: "monstres", name: "Monstres et dinos", price: 2200, bg: "#C8F0D0",
+      symbols: ["🦖", "🦕", "🐉", "🐲", "🦎", "🐊", "🐍", "🐢", "👹", "👺", "👾", "👽", "🤖", "👻", "💀", "🧟", "🧛", "🧞", "🦂", "🕷️", "🦑", "🐙", "🦈", "🐺"] },
+    { id: "voyage", name: "Tour du monde", price: 2500, bg: "#D0F0FF",
+      symbols: ["🗼", "🗽", "🗿", "🏰", "🏯", "🎡", "🎢", "⛲", "⛺", "🏖️", "🏜️", "🏝️", "🌋", "🗻", "🕌", "⛩️", "🌉", "🏟️", "🏛️", "🧳", "🗺️", "🧭", "🎠", "🚡"] },
+    // le méga mix : des dessins de tous les thèmes, tirés au hasard à chaque partie
+    { id: "megamix", name: "Méga mix", price: 12000, mix: true, bg: "linear-gradient(135deg, #FFD6EA, #CDEBFF, #DFF5C8)" },
+    { id: "luxe", name: "Luxe", price: 0, vip: "or", bg: "linear-gradient(135deg, #FFF1B3, #FFC21A)",
+      symbols: ["💎", "👑", "💍", "💰", "🏆", "🥇", "🎩", "👠", "👜", "⌚", "🕶️", "🛥️", "🏎️", "🚁", "🎁", "🦄", "🎻", "🦚", "🦢", "🌹", "🗝️", "🏰", "💸", "🎖️"] },
   ],
   tapis: [
     { id: "ultraviolet", name: "Ultraviolet", price: 0, color: SETTINGS.mat },
@@ -863,131 +996,347 @@ const SHOP = {
     { id: "ocean", name: "Océan", price: 900, color: "#1274C4" },
     { id: "corail", name: "Corail", price: 900, color: "#F05A4A" },
     { id: "jade", name: "Jade", price: 900, color: "#1F9E7A" },
+    { id: "lilas", name: "Lilas", price: 900, color: "#8E6CEF" },
+    { id: "cerise", name: "Cerise", price: 1000, color: "#C2185B" },
+    { id: "citrouille", name: "Citrouille", price: 1000, color: "#E8731C" },
+    { id: "foret", name: "Forêt", price: 1100, color: "#1E5E3A" },
+    { id: "chocolat", name: "Chocolat", price: 1100, color: "#5A3422" },
+    { id: "glacier", name: "Glacier", price: 1100, color: "#5FB4D9" },
     { id: "ardoise", name: "Ardoise", price: 1200, color: "#3C4454" },
+    { id: "passion", name: "Rouge passion", price: 1300, color: "#B3122E" },
     { id: "minuit", name: "Minuit", price: 1500, color: "#19173D" },
     { id: "sunset", name: "Coucher de soleil", price: 1500, color: "#EE5E2C" },
+    { id: "noirmat", name: "Noir mat", price: 1600, color: "#17161C" },
+    { id: "neige", name: "Blanc neige", price: 1600, color: "#C9D3E3" },
     { id: "pois", name: "Bonbon à pois", price: 1800, color: "#FF6FAE", pattern: "pois" },
     { id: "marine", name: "Marinière", price: 1800, color: "#1A4FA0", pattern: "rayures" },
+    { id: "poismenthe", name: "Pois menthe", price: 1800, color: "#2BB58F", pattern: "pois" },
+    { id: "rayuresrouges", name: "Rayures rouges", price: 1800, color: "#B3122E", pattern: "rayures" },
+    { id: "coeurs", name: "Cœurs", price: 2000, color: "#E0115F", pattern: "coeurs" },
+    { id: "coeurspastel", name: "Cœurs pastel", price: 2000, color: "#F28DB2", pattern: "coeurs" },
     { id: "damier", name: "Damier", price: 2200, color: "#2B2B44", pattern: "damier" },
+    { id: "nuages", name: "Nuages", price: 2200, color: "#5FA8E8", pattern: "nuages" },
+    { id: "cielrose", name: "Ciel rose", price: 2200, color: "#E879A6", pattern: "nuages" },
+    { id: "losanges", name: "Losanges", price: 2300, color: "#2E4A8C", pattern: "losanges" },
     { id: "vagues", name: "Vagues", price: 2400, color: "#1A8FB8", pattern: "vagues" },
+    { id: "golf", name: "Golf", price: 2400, color: "#1F6B45", pattern: "losanges" },
+    { id: "ecossais", name: "Écossais", price: 2400, color: "#9E1B1B", pattern: "ecossais" },
+    { id: "ecossaisvert", name: "Écossais vert", price: 2400, color: "#1E5E3A", pattern: "ecossais" },
     { id: "etoile", name: "Ciel étoilé", price: 2600, color: "#19173D", pattern: "etoiles" },
+    { id: "ruche", name: "Ruche", price: 2600, color: "#D9940F", pattern: "hexagones" },
+    { id: "zebre", name: "Zèbre", price: 2600, color: "#1C1B22", pattern: "zebre" },
+    { id: "hexaneon", name: "Hexa néon", price: 2800, color: "#140F33", pattern: "hexagones" },
+    { id: "zebrerose", name: "Zèbre rose", price: 2800, color: "#E0479E", pattern: "zebre" },
     { id: "arcade", name: "Arcade", price: 3000, color: "#140F33", pattern: "grille" },
+    { id: "confettis", name: "Confettis", price: 3000, color: "#3A1E6E", pattern: "confettis" },
+    { id: "anniversaire", name: "Anniversaire", price: 3000, color: "#E8731C", pattern: "confettis" },
+    { id: "orage", name: "Orage", price: 3200, color: "#2B2B44", pattern: "eclairs" },
+    { id: "eclairbleu", name: "Éclair bleu", price: 3200, color: "#1A4FA0", pattern: "eclairs" },
+    { id: "synthwave", name: "Synthwave", price: 3400, color: "#2A0E4F", pattern: "grille" },
+    { id: "nuitgalaxie", name: "Nuit galactique", price: 3400, color: "#0E0A2A", pattern: "etoiles" },
     { id: "royal", name: "Or royal", price: 4000, color: "#8C6414", pattern: "damier" },
+    { id: "empereur", name: "Empereur", price: 12000, color: "#4B0F6B", pattern: "losanges" },
+    { id: "cosmos", name: "Cosmos infini", price: 14000, color: "#050418", pattern: "etoiles" },
+    { id: "coeursvip", name: "Cœurs VIP", price: 0, vip: "bronze", color: "#B44CFF", pattern: "coeurs" },
     { id: "velours", name: "Velours VIP", price: 0, vip: "argent", color: "#5A0E2E", pattern: "etoiles" },
+    { id: "ruchevip", name: "Ruche d'or VIP", price: 0, vip: "or", color: "#8C6414", pattern: "hexagones" },
   ],
   tables: [
     { id: "lavande", name: "Lavande", price: 0, color: SETTINGS.sky },
     { id: "peche", name: "Pêche", price: 500, color: "#FFD3BF" },
     { id: "menthe", name: "Menthe", price: 500, color: "#C6F2E2" },
     { id: "ciel", name: "Ciel", price: 500, color: "#C2E2FF" },
+    { id: "rose", name: "Rose bonbon", price: 600, color: "#FFC2DA" },
+    { id: "lilas", name: "Lilas", price: 600, color: "#E2D4FF" },
+    { id: "vanille", name: "Vanille", price: 600, color: "#FFF4DC" },
     { id: "citron", name: "Citron", price: 700, color: "#FFF1A8" },
     { id: "barbe", name: "Barbe à papa", price: 700, color: "#FFD0EA" },
+    { id: "pistache", name: "Pistache", price: 700, color: "#DFF5C8" },
+    { id: "abricot", name: "Abricot", price: 700, color: "#FFD9A8" },
+    { id: "corail", name: "Corail", price: 700, color: "#FFC0B0" },
+    { id: "turquoise", name: "Turquoise", price: 800, color: "#B8F0EC" },
     { id: "sable", name: "Sable", price: 900, color: "#EADCC4" },
+    { id: "glace", name: "Glace", price: 900, color: "#E8F7FF" },
+    { id: "blanc", name: "Blanc pur", price: 1200, color: "#FAFAFF" },
+    { id: "orpale", name: "Or pâle", price: 1500, color: "#F7E7B0" },
+    { id: "brique", name: "Brique", price: 1800, color: "#8A3B2B" },
     { id: "graphite", name: "Graphite", price: 2000, color: "#3A3A4A" },
+    { id: "bleunuit", name: "Bleu nuit", price: 2200, color: "#1F2A4A" },
+    { id: "prune", name: "Prune", price: 2200, color: "#3A1E3F" },
+    { id: "foret", name: "Forêt", price: 2200, color: "#1E3A2C" },
+    { id: "oceanprofond", name: "Océan profond", price: 2400, color: "#0F2E4A" },
     { id: "nuit", name: "Nuit", price: 2500, color: "#1C1B2E" },
+    { id: "cinema", name: "Rouge cinéma", price: 2600, color: "#4A0F18" },
+    { id: "aurore", name: "Aurore boréale", price: 2800, color: "#2A1240" },
+    { id: "noir", name: "Noir total", price: 3000, color: "#0D0C12" },
+    { id: "veloursvip", name: "Velours royal", price: 0, vip: "argent", color: "#3A0F2E" },
   ],
   mascottes: [
     { id: "binoclard", name: "Binoclard", price: 0, emoji: SETTINGS.emoji },
     { id: "poussin", name: "Poussin", price: 400, emoji: "🐥" },
     { id: "grenouille", name: "Grenouille", price: 400, emoji: "🐸" },
+    { id: "souris", name: "Souris", price: 400, emoji: "🐭" },
+    { id: "hamster", name: "Hamster", price: 400, emoji: "🐹" },
+    { id: "poule", name: "Poule", price: 400, emoji: "🐔" },
+    { id: "chenille", name: "Chenille", price: 400, emoji: "🐛" },
+    { id: "escargot", name: "Escargot", price: 400, emoji: "🐌" },
     { id: "chat", name: "Chat", price: 500, emoji: "😺" },
     { id: "chien", name: "Chien", price: 500, emoji: "🐶" },
     { id: "cochon", name: "Cochon", price: 500, emoji: "🐷" },
+    { id: "lapin", name: "Lapin", price: 500, emoji: "🐰" },
+    { id: "vache", name: "Vache", price: 500, emoji: "🐮" },
+    { id: "canard", name: "Canard", price: 500, emoji: "🦆" },
     { id: "singe", name: "Singe", price: 600, emoji: "🐵" },
+    { id: "ours", name: "Ours", price: 600, emoji: "🐻" },
+    { id: "coccinelle", name: "Coccinelle", price: 600, emoji: "🐞" },
     { id: "caca", name: "Caca", price: 666, emoji: "💩" },
     { id: "renard", name: "Renard", price: 700, emoji: "🦊" },
     { id: "panda", name: "Panda", price: 700, emoji: "🐼" },
+    { id: "fromage", name: "Fromage", price: 700, emoji: "🧀" },
     { id: "koala", name: "Koala", price: 800, emoji: "🐨" },
     { id: "abeille", name: "Abeille", price: 800, emoji: "🐝" },
+    { id: "dinde", name: "Dinde", price: 800, emoji: "🦃" },
+    { id: "timide", name: "Singe timide", price: 800, emoji: "🙈" },
+    { id: "glace", name: "Glace", price: 800, emoji: "🍦" },
     { id: "tigre", name: "Tigre", price: 900, emoji: "🐯" },
     { id: "pingouin", name: "Pingouin", price: 900, emoji: "🐧" },
     { id: "tortue", name: "Tortue", price: 900, emoji: "🐢" },
+    { id: "sanglier", name: "Sanglier", price: 900, emoji: "🐗" },
+    { id: "cheval", name: "Cheval", price: 900, emoji: "🐴" },
+    { id: "coq", name: "Coq", price: 900, emoji: "🐓" },
+    { id: "pizza", name: "Pizza", price: 900, emoji: "🍕" },
+    { id: "donut", name: "Donut", price: 900, emoji: "🍩" },
+    { id: "taco", name: "Taco", price: 900, emoji: "🌮" },
+    { id: "cactus", name: "Cactus", price: 900, emoji: "🌵" },
+    { id: "mouffette", name: "Mouffette", price: 999, emoji: "🦨" },
     { id: "lion", name: "Lion", price: 1000, emoji: "🦁" },
     { id: "clown", name: "Clown", price: 1000, emoji: "🤡" },
+    { id: "avocat", name: "Avocat", price: 1000, emoji: "🥑" },
     { id: "hibou", name: "Hibou", price: 1100, emoji: "🦉" },
+    { id: "loup", name: "Loup", price: 1100, emoji: "🐺" },
+    { id: "lezard", name: "Lézard", price: 1100, emoji: "🦎" },
+    { id: "ecureuil", name: "Écureuil", price: 1100, emoji: "🐿️" },
     { id: "papillon", name: "Papillon", price: 1200, emoji: "🦋" },
     { id: "citrouille", name: "Citrouille", price: 1200, emoji: "🎃" },
+    { id: "araignee", name: "Araignée", price: 1200, emoji: "🕷️" },
+    { id: "zebre", name: "Zèbre", price: 1200, emoji: "🦓" },
+    { id: "chameau", name: "Chameau", price: 1200, emoji: "🐪" },
+    { id: "herisson", name: "Hérisson", price: 1200, emoji: "🦔" },
+    { id: "lune", name: "Lune", price: 1200, emoji: "🌚" },
+    { id: "soleil", name: "Soleil", price: 1200, emoji: "🌞" },
     { id: "pieuvre", name: "Pieuvre", price: 1300, emoji: "🐙" },
+    { id: "serpent", name: "Serpent", price: 1300, emoji: "🐍" },
+    { id: "girafe", name: "Girafe", price: 1300, emoji: "🦒" },
+    { id: "paresseux", name: "Paresseux", price: 1300, emoji: "🦥" },
+    { id: "champignon", name: "Champignon", price: 1300, emoji: "🍄" },
     { id: "baleine", name: "Baleine", price: 1400, emoji: "🐳" },
     { id: "dauphin", name: "Dauphin", price: 1400, emoji: "🐬" },
+    { id: "kangourou", name: "Kangourou", price: 1400, emoji: "🦘" },
+    { id: "loutre", name: "Loutre", price: 1400, emoji: "🦦" },
+    { id: "chauvesouris", name: "Chauve-souris", price: 1400, emoji: "🦇" },
     { id: "fantome", name: "Fantôme", price: 1500, emoji: "👻" },
     { id: "boss", name: "Le boss", price: 1500, emoji: "😎" },
+    { id: "elephant", name: "Éléphant", price: 1500, emoji: "🐘" },
+    { id: "hippo", name: "Hippopotame", price: 1500, emoji: "🦛" },
+    { id: "perroquet", name: "Perroquet", price: 1500, emoji: "🦜" },
     { id: "requin", name: "Requin", price: 1600, emoji: "🦈" },
+    { id: "scorpion", name: "Scorpion", price: 1600, emoji: "🦂" },
+    { id: "rhino", name: "Rhinocéros", price: 1600, emoji: "🦏" },
+    { id: "flamant", name: "Flamant rose", price: 1600, emoji: "🦩" },
+    { id: "crocodile", name: "Crocodile", price: 1700, emoji: "🐊" },
     { id: "alien", name: "Alien", price: 1800, emoji: "👽" },
     { id: "cowboy", name: "Cowboy", price: 1800, emoji: "🤠" },
+    { id: "bonhomme", name: "Bonhomme de neige", price: 1800, emoji: "⛄" },
     { id: "diable", name: "Petit diable", price: 2000, emoji: "😈" },
+    { id: "detective", name: "Détective", price: 2000, emoji: "🕵️" },
+    { id: "crane", name: "Tête de mort", price: 2000, emoji: "💀" },
+    { id: "eclair", name: "Éclair", price: 2000, emoji: "⚡" },
+    { id: "arcenciel", name: "Arc-en-ciel", price: 2000, emoji: "🌈" },
     { id: "robot", name: "Robot", price: 2200, emoji: "🤖" },
+    { id: "zombie", name: "Zombie", price: 2200, emoji: "🧟" },
+    { id: "invader", name: "Monstre 8-bit", price: 2200, emoji: "👾" },
     { id: "flamme", name: "Flamme", price: 2400, emoji: "🔥" },
+    { id: "sorcier", name: "Sorcier", price: 2400, emoji: "🧙" },
+    { id: "vampire", name: "Vampire", price: 2400, emoji: "🧛" },
+    { id: "fee", name: "Fée", price: 2400, emoji: "🧚" },
+    { id: "perenoel", name: "Père Noël", price: 2500, emoji: "🎅" },
+    { id: "oeil", name: "Grand œil", price: 2500, emoji: "👁️" },
     { id: "ninja", name: "Ninja", price: 2600, emoji: "🥷" },
+    { id: "sirene", name: "Sirène", price: 2600, emoji: "🧜‍♀️" },
+    { id: "heros", name: "Super-héros", price: 2800, emoji: "🦸" },
+    { id: "vilain", name: "Super-vilain", price: 2800, emoji: "🦹" },
     { id: "licorne", name: "Licorne", price: 3000, emoji: "🦄" },
+    { id: "prince", name: "Prince", price: 3000, emoji: "🤴" },
+    { id: "princesse", name: "Princesse", price: 3000, emoji: "👸" },
     { id: "dino", name: "T-rex", price: 3200, emoji: "🦖" },
+    { id: "diplodocus", name: "Diplodocus", price: 3200, emoji: "🦕" },
+    { id: "cerveau", name: "Gros cerveau", price: 3300, emoji: "🧠" },
     { id: "astronaute", name: "Astronaute", price: 3500, emoji: "🧑‍🚀" },
     { id: "dragon", name: "Dragon", price: 3800, emoji: "🐲" },
+    { id: "moai", name: "Moai", price: 4200, emoji: "🗿" },
     { id: "couronne", name: "Majesté", price: 5000, emoji: "👑" },
+    { id: "diamantbleu", name: "Diamant", price: 6000, emoji: "💎" },
     { id: "goat", name: "Le GOAT", price: 6700, emoji: "🐐" },
+    { id: "cristal", name: "Boule de cristal", price: 10000, emoji: "🔮" },
+    { id: "volcan", name: "Volcan", price: 11000, emoji: "🌋" },
+    { id: "champion", name: "Le champion", price: 12000, emoji: "🏆" },
+    { id: "voielactee", name: "Voie lactée", price: 15000, emoji: "🌌" },
     { id: "paon", name: "Paon", price: 0, vip: "bronze", emoji: "🦚" },
+    { id: "cygne", name: "Cygne royal", price: 0, vip: "bronze", emoji: "🦢" },
     { id: "genie", name: "Génie", price: 0, vip: "argent", emoji: "🧞" },
     { id: "dragondor", name: "Dragon d'or", price: 0, vip: "or", emoji: "🐉" },
   ],
   effets: [
     { id: "classique", name: "Confettis", price: 0, palette: [SETTINGS.pop, SETTINGS.accent, "#7B5CFF", "#FFB020", "#3FD0FF", "#F2F2F2"], emojis: SETTINGS.confettiEmojis },
+    { id: "pluie", name: "Pluie", price: 1400, palette: ["#7FD8FF", "#C2E2FF", "#2E7BFF", "#FFFFFF"], emojis: ["💧", "☔", "🌧️"] },
     { id: "or", name: "Pluie d'or", price: 1500, palette: ["#FFD24A", "#F2B53A", "#FFF1B0", "#C8902A"], emojis: ["✨", "⭐"] },
     { id: "coeurs", name: "Cœurs", price: 1500, palette: ["#FF2E5B", "#FF7EB6", "#FFC2DA", "#E0115F"], emojis: ["💖", "💗", "💕"] },
+    { id: "emojis", name: "Emojis", price: 1500, palette: ["#FFE14A", "#FFB020", "#FFF1A8", "#FF8A1F"], emojis: ["😂", "😎", "🥳"] },
+    { id: "fleurs", name: "Fleurs", price: 1600, palette: ["#FF9FC8", "#FFD0EA", "#8FE3B0", "#FFF1A8"], emojis: ["🌸", "🌷", "🌼"] },
+    { id: "fruits", name: "Salade de fruits", price: 1600, palette: ["#FF4D6D", "#9BE15D", "#FFE14A", "#FF8A1F"], emojis: ["🍓", "🍉", "🍍"] },
     { id: "bonbons", name: "Bonbons", price: 1800, palette: ["#FFB3D9", "#B3E5FF", "#C8FFB3", "#FFF0A8", "#D9B3FF"], emojis: ["🍬", "🍭", "🧁"] },
+    { id: "pizza", name: "Pizza party", price: 1800, palette: ["#FFB020", "#E0115F", "#FFE14A", "#5FE37A"], emojis: ["🍕", "🍟", "🍔"] },
+    { id: "animaux", name: "Zoo", price: 1800, palette: ["#C8834A", "#FFE14A", "#8FE3B0", "#FFFFFF"], emojis: ["🐶", "🐱", "🐰"] },
+    { id: "musique", name: "Musique", price: 1800, palette: ["#7B5CFF", "#29E6FF", "#FF3FD8", "#FFFFFF"], emojis: ["🎵", "🎶", "🎸"] },
+    { id: "sport", name: "But !", price: 1800, palette: ["#FFFFFF", "#1E1E1E", "#5FE37A", "#FFB020"], emojis: ["⚽", "🏀", "🏆"] },
+    { id: "ocean", name: "Océan", price: 2000, palette: ["#1274C4", "#2EC5FF", "#8FD8FF", "#FFFFFF"], emojis: ["🐠", "🐬", "🐚"] },
+    { id: "jungle", name: "Jungle", price: 2000, palette: ["#1F9E7A", "#5FE37A", "#FFE14A", "#C8834A"], emojis: ["🌴", "🐒", "🦜"] },
     { id: "feu", name: "Feu d'artifice", price: 2200, palette: ["#FF5A1F", "#FFB020", "#FFE14A", "#E0115F"], emojis: ["🔥", "💥"] },
     { id: "blizzard", name: "Blizzard", price: 2200, palette: ["#FFFFFF", "#C2E2FF", "#7FD8FF", "#B0C4FF"], emojis: ["❄️", "⛄"] },
+    { id: "halloween", name: "Halloween", price: 2200, palette: ["#FF8A1F", "#6C2BD9", "#1E1E1E", "#5FE37A"], emojis: ["🎃", "👻", "🦇"] },
+    { id: "noel", name: "Noël", price: 2200, palette: ["#E0115F", "#1F9E7A", "#FFD24A", "#FFFFFF"], emojis: ["🎄", "🎁", "⛄"] },
+    { id: "etoiles", name: "Étoiles filantes", price: 2400, palette: ["#FFE14A", "#FFFFFF", "#FFF1B0", "#C9B6FF"], emojis: ["🌠", "⭐", "💫"] },
+    { id: "arcenciel", name: "Arc-en-ciel", price: 2600, palette: ["#FF3B30", "#FF9500", "#FFCC00", "#34C759", "#29E6FF", "#7B5CFF"], emojis: ["🌈", "✨"] },
     { id: "billets", name: "Pluie de billets", price: 3000, palette: ["#2BB58F", "#8FE3B0", "#F2B53A", "#FFFFFF"], emojis: ["💸", "💰", "🤑"] },
+    { id: "glitch", name: "Glitch", price: 3000, palette: ["#3DFF6E", "#FF3FD8", "#29E6FF", "#1E1E1E"], emojis: ["👾", "🕹️", "💾"] },
+    { id: "licornes", name: "Licornes", price: 3200, palette: ["#FFB3D9", "#D9B3FF", "#B3E5FF", "#FFF0A8"], emojis: ["🦄", "🌈", "💖"] },
+    { id: "volcan", name: "Éruption", price: 3400, palette: ["#FF2A1F", "#FF8A1F", "#FFD24A", "#3A1A14"], emojis: ["🌋", "🔥", "💥"] },
     { id: "fete", name: "Méga fête", price: 3500, palette: ["#FF3B30", "#FF9500", "#FFCC00", "#34C759", "#29E6FF", "#7B5CFF", "#FF5FD2"], emojis: ["🎉", "🥳", "🎊"] },
+    { id: "aliens", name: "Invasion alien", price: 4000, palette: ["#3DFF6E", "#B44CFF", "#1E1650", "#C8FF3D"], emojis: ["👽", "🛸", "🌌"] },
     { id: "cosmos", name: "Cosmos", price: 4500, palette: ["#3A0F4F", "#7B5CFF", "#2EC5FF", "#FFFFFF"], emojis: ["🪐", "⭐", "🚀"] },
+    { id: "royal", name: "Royal", price: 4800, palette: ["#7A2FE8", "#F2B53A", "#FFF1B0", "#E0115F"], emojis: ["👑", "💎", "🏆"] },
     { id: "gg", name: "GG", price: 5000, palette: ["#C8FF3D", "#FF3FD8", "#29E6FF"], emojis: ["🎮", "🏆", "👾"] },
+    { id: "supernova", name: "Supernova", price: 12000, palette: ["#FFFFFF", "#FF3FD8", "#29E6FF", "#FFD24A", "#7B5CFF"], emojis: ["🌟", "💥", "🌌"] },
+    { id: "megagoat", name: "Méga GOAT", price: 15000, palette: ["#F2B53A", "#FFF1B0", "#C8FF3D", "#FFFFFF"], emojis: ["🐐", "👑", "🏆"] },
+    { id: "coeursvip", name: "Cœurs VIP", price: 0, vip: "bronze", palette: ["#B44CFF", "#FF7EB6", "#FFFFFF", "#E0115F"], emojis: ["💖", "💎"] },
+    { id: "couronnes", name: "Pluie de couronnes", price: 0, vip: "argent", palette: ["#F2B53A", "#FFF1B0", "#C0C7D6", "#FFFFFF"], emojis: ["👑", "✨"] },
     { id: "diamants", name: "Pluie de diamants", price: 0, vip: "or", palette: ["#BFF3FF", "#7FD8FF", "#FFFFFF", "#C9B6FF"], emojis: ["💎", "✨"] },
   ],
   sons: [
     { id: "classique", name: "Classique", price: 0, icon: "🎵" },
     { id: "doux", name: "Tout doux", price: 1000, icon: "🌙", wave: "sine", pitch: 1, decay: 1.3, volume: 0.6 },
     { id: "retro", name: "Rétro 8-bit", price: 1200, icon: "👾", wave: "square", pitch: 1, decay: 0.7 },
+    { id: "souris", name: "Souris", price: 1200, icon: "🐭", wave: "sine", pitch: 2.4, decay: 0.6 },
+    { id: "bulles", name: "Bulles", price: 1400, icon: "💧", wave: "sine", pitch: 1.6, decay: 0.35 },
     { id: "cristal", name: "Cristal", price: 1500, icon: "🔔", wave: "sine", pitch: 2, decay: 1.6 },
     { id: "grave", name: "Grave", price: 1500, icon: "🥁", wave: "triangle", pitch: 0.5, decay: 1.2 },
+    { id: "geant", name: "Géant", price: 1500, icon: "🦕", wave: "triangle", pitch: 0.4, decay: 1.4 },
+    { id: "piano", name: "Piano", price: 1800, icon: "🎹", wave: "triangle", pitch: 1, decay: 1.8, chord: 2 },
     { id: "arcade", name: "Arcade", price: 2000, icon: "🕹️", wave: "sawtooth", pitch: 1.5, decay: 0.6 },
+    { id: "orgue", name: "Orgue", price: 2000, icon: "🎼", wave: "sine", pitch: 1, decay: 1.5, chord: 1.5 },
+    { id: "laser", name: "Laser", price: 2000, icon: "⚡", wave: "sawtooth", pitch: 2, decay: 0.5 },
+    { id: "montagne", name: "Écho", price: 2200, icon: "🏔️", wave: "sine", pitch: 1, echo: 0.16 },
+    { id: "ovni", name: "Ovni", price: 2400, icon: "🛸", wave: "sine", pitch: 1.2, vibrato: 7, depth: 0.06 },
+    { id: "jeuvideo", name: "Jeu vidéo", price: 2400, icon: "🎮", wave: "square", pitch: 1.25, decay: 0.8, chord: 1.5 },
+    { id: "robot", name: "Robot", price: 2600, icon: "🤖", wave: "square", pitch: 0.8, vibrato: 28, depth: 0.08 },
+    { id: "boite", name: "Boîte à musique", price: 2800, icon: "🎁", wave: "triangle", pitch: 2, decay: 2, echo: 0.12 },
+    { id: "cathedrale", name: "Cathédrale", price: 3000, icon: "🏰", wave: "triangle", pitch: 1, decay: 1.6, chord: 2, echo: 0.24 },
+    { id: "fantome", name: "Fantôme", price: 3000, icon: "👻", wave: "sine", pitch: 0.9, decay: 1.6, vibrato: 4, depth: 0.05, echo: 0.2 },
+    { id: "synthwave", name: "Synthwave", price: 3500, icon: "🌆", wave: "sawtooth", pitch: 0.75, echo: 0.18, vibrato: 5, depth: 0.01 },
+    { id: "orchestre", name: "Orchestre", price: 10000, icon: "🎻", wave: "triangle", pitch: 1, decay: 2, chord: 1.5, echo: 0.14 },
+    { id: "vipson", name: "Son VIP", price: 0, vip: "argent", icon: "💎", wave: "sine", pitch: 1.5, chord: 1.25, echo: 0.1 },
   ],
-  // Les titres s'affichent à côté de ton pseudo, dans le classement
+  // Les titres s'affichent à côté de ton pseudo, dans le classement (30 caractères au maximum)
   titres: [
     { id: "aucun", name: "Sans titre", price: 0, icon: "🏷️", title: "" },
+    { id: "noob", name: "Noob assumé", price: 200, icon: "🐌", title: "Noob assumé 🐌" },
+    { id: "debutant", name: "Débutant", price: 300, icon: "🐣", title: "Débutant 🐣" },
+    { id: "tranquille", name: "Tranquille", price: 500, icon: "🍃", title: "Tranquille 🍃" },
     { id: "chill", name: "Chill guy", price: 600, icon: "😎", title: "Chill guy 😎" },
+    { id: "clown", name: "Clown officiel", price: 600, icon: "🤡", title: "Clown officiel 🤡" },
+    { id: "malin", name: "Petit malin", price: 700, icon: "🦊", title: "Petit malin 🦊" },
+    { id: "gourmand", name: "Gourmand", price: 700, icon: "🍩", title: "Gourmand 🍩" },
     { id: "genie", name: "Petit génie", price: 800, icon: "🧠", title: "Petit génie 🧠" },
+    { id: "cuistot", name: "Chef cuistot", price: 900, icon: "🍳", title: "Chef cuistot 🍳" },
     { id: "hibou", name: "Insomniaque", price: 1000, icon: "🦉", title: "Insomniaque 🦉" },
     { id: "elephant", name: "Mémoire d'éléphant", price: 1200, icon: "🐘", title: "Mémoire d'éléphant 🐘" },
+    { id: "detective", name: "Détective", price: 1200, icon: "🕵️", title: "Détective 🕵️" },
+    { id: "fantome", name: "Fantôme", price: 1300, icon: "👻", title: "Fantôme 👻" },
+    { id: "dino", name: "Dino rugissant", price: 1400, icon: "🦖", title: "Dino rugissant 🦖" },
     { id: "speed", name: "Speedrunner", price: 1500, icon: "⚡", title: "Speedrunner ⚡" },
+    { id: "licorne", name: "Licorne magique", price: 1500, icon: "🦄", title: "Licorne magique 🦄" },
+    { id: "lutin", name: "Lutin du Père Noël", price: 1500, icon: "🎅", title: "Lutin du Père Noël 🎅" },
+    { id: "sorcier", name: "Sorcier des cartes", price: 1600, icon: "🧙", title: "Sorcier des cartes 🧙" },
+    { id: "pirate", name: "Pirate des paires", price: 1600, icon: "🏴‍☠️", title: "Pirate des paires 🏴‍☠️" },
     { id: "tryharder", name: "Tryharder", price: 1800, icon: "💪", title: "Tryharder 💪" },
+    { id: "astronaute", name: "Astronaute", price: 1800, icon: "🚀", title: "Astronaute 🚀" },
+    { id: "mainchaude", name: "Main chaude", price: 1800, icon: "🌶️", title: "Main chaude 🌶️" },
+    { id: "zen", name: "Maître zen", price: 2000, icon: "🧘", title: "Maître zen 🧘" },
+    { id: "requin", name: "Requin des paires", price: 2000, icon: "🦈", title: "Requin des paires 🦈" },
+    { id: "lion", name: "Cœur de lion", price: 2000, icon: "🦁", title: "Cœur de lion 🦁" },
     { id: "fer", name: "Main de fer", price: 2200, icon: "🦾", title: "Main de fer 🦾" },
+    { id: "sanspitie", name: "Sans pitié", price: 2200, icon: "😤", title: "Sans pitié 😤" },
+    { id: "cyborg", name: "Cyborg", price: 2200, icon: "🤖", title: "Cyborg 🤖" },
+    { id: "champion", name: "Champion", price: 2400, icon: "🏆", title: "Champion 🏆" },
+    { id: "nuit", name: "Roi de la nuit", price: 2400, icon: "🌙", title: "Roi de la nuit 🌙" },
+    { id: "radar", name: "Radar humain", price: 2400, icon: "📡", title: "Radar humain 📡" },
     { id: "combo", name: "Roi du combo", price: 2500, icon: "🔥", title: "Roi du combo 🔥" },
     { id: "ninja", name: "Ninja des paires", price: 2600, icon: "🥷", title: "Ninja des paires 🥷" },
+    { id: "progamer", name: "Pro gamer", price: 2600, icon: "🎮", title: "Pro gamer 🎮" },
+    { id: "grocerveau", name: "Gros cerveau", price: 2600, icon: "🧠", title: "Gros cerveau 🧠" },
+    { id: "inarretable", name: "Inarrêtable", price: 2800, icon: "🚂", title: "Inarrêtable 🚂" },
     { id: "zero", name: "Zéro erreur", price: 3000, icon: "🎯", title: "Zéro erreur 🎯" },
+    { id: "flash", name: "Plus rapide que Flash", price: 3000, icon: "⚡", title: "Plus rapide que Flash ⚡" },
+    { id: "prince", name: "Prince des cartes", price: 3000, icon: "🤴", title: "Prince des cartes 🤴" },
+    { id: "princesse", name: "Princesse des cartes", price: 3000, icon: "👸", title: "Princesse des cartes 👸" },
+    { id: "galaxie", name: "Cerveau galaxie", price: 3200, icon: "🌌", title: "Cerveau galaxie 🌌" },
+    { id: "sigma", name: "Sigma", price: 3300, icon: "🗿", title: "Sigma 🗿" },
     { id: "farmer", name: "Aura farmer", price: 3500, icon: "✨", title: "Aura farmer ✨" },
+    { id: "infinie", name: "Mémoire infinie", price: 3600, icon: "♾️", title: "Mémoire infinie ♾️" },
+    { id: "temps", name: "Maître du temps", price: 3800, icon: "⏳", title: "Maître du temps ⏳" },
     { id: "boss", name: "Boss final", price: 4000, icon: "💀", title: "Boss final 💀" },
+    { id: "instinct", name: "Ultra instinct", price: 4200, icon: "💫", title: "Ultra instinct 💫" },
+    { id: "imbattable", name: "Imbattable", price: 4500, icon: "🛡️", title: "Imbattable 🛡️" },
     { id: "legende", name: "Légende vivante", price: 5000, icon: "🌟", title: "Légende vivante 🌟" },
     { id: "roi", name: "Roi du Memory", price: 6000, icon: "👑", title: "Roi du Memory 👑" },
+    { id: "reine", name: "Reine du Memory", price: 6000, icon: "👸", title: "Reine du Memory 👸" },
     { id: "goat", name: "Le GOAT", price: 6700, icon: "🐐", title: "Le GOAT 🐐" },
+    { id: "empereur", name: "Empereur", price: 12000, icon: "🏛️", title: "Empereur 🏛️" },
+    { id: "immortel", name: "Immortel", price: 15000, icon: "🔱", title: "Immortel 🔱" },
+    { id: "dieu", name: "Dieu du Memory", price: 20000, icon: "⚡", title: "Dieu du Memory ⚡" },
     { id: "vip", name: "VIP", price: 0, vip: "bronze", icon: "💎", title: "VIP 💎" },
+    { id: "starvip", name: "Star VIP", price: 0, vip: "argent", icon: "⭐", title: "Star VIP ⭐" },
     { id: "legendeor", name: "Légende Or", price: 0, vip: "or", icon: "🥇", title: "Légende Or 🥇" },
   ],
   bonus: [
-    { id: "coupdoeil", name: "Coup d'œil x3", price: 900, icon: "👀", peeks: 3,
-      about: "Montre toutes les cartes une seconde, pendant la partie." },
-    { id: "coupdoeil10", name: "Coup d'œil x10", price: 2500, icon: "👀", peeks: 10,
-      about: "Dix coups d'œil, moins cher à l'unité." },
     { id: "indice", name: "Indice x3", price: 800, icon: "💡", hints: 3,
       about: "Après avoir retourné une carte, montre où se cache sa jumelle." },
-    { id: "indice10", name: "Indice x10", price: 2200, icon: "💡", hints: 10,
-      about: "Dix indices, moins cher à l'unité." },
+    { id: "coupdoeil", name: "Coup d'œil x3", price: 900, icon: "👀", peeks: 3,
+      about: "Montre toutes les cartes une seconde, pendant la partie." },
     { id: "bouclier", name: "Bouclier x3", price: 1200, icon: "🛡️", shields: 3,
       about: "Une erreur ne casse pas ton combo : le bouclier s'utilise tout seul." },
-    { id: "bouclier10", name: "Bouclier x10", price: 3200, icon: "🛡️", shields: 10,
-      about: "Dix boucliers, moins cher à l'unité." },
     { id: "boost", name: "Aura x2", price: 1500, icon: "⚡", boosts: 1,
       about: "Ta prochaine partie rapporte deux fois plus d'aura." },
+    { id: "indice10", name: "Indice x10", price: 2200, icon: "💡", hints: 10,
+      about: "Dix indices, moins cher à l'unité." },
+    { id: "decouverte", name: "Pack découverte", price: 2400, icon: "🎒", peeks: 2, hints: 2, shields: 2,
+      about: "2 coups d'œil, 2 indices et 2 boucliers." },
+    { id: "coupdoeil10", name: "Coup d'œil x10", price: 2500, icon: "👀", peeks: 10,
+      about: "Dix coups d'œil, moins cher à l'unité." },
+    { id: "bouclier10", name: "Bouclier x10", price: 3200, icon: "🛡️", shields: 10,
+      about: "Dix boucliers, moins cher à l'unité." },
     { id: "boost3", name: "Aura x2 (3 parties)", price: 3900, icon: "⚡", boosts: 3,
       about: "Tes trois prochaines parties rapportent deux fois plus d'aura." },
+    { id: "indice25", name: "Indice x25", price: 4900, icon: "💡", hints: 25,
+      about: "Vingt-cinq indices : le moins cher à l'unité." },
+    { id: "coupdoeil25", name: "Coup d'œil x25", price: 5500, icon: "👀", peeks: 25,
+      about: "Vingt-cinq coups d'œil : le moins cher à l'unité." },
+    { id: "megapack", name: "Méga pack", price: 6900, icon: "🎁", peeks: 5, hints: 5, shields: 5, boosts: 1,
+      about: "5 coups d'œil, 5 indices, 5 boucliers et une partie à aura x2." },
+    { id: "bouclier25", name: "Bouclier x25", price: 7000, icon: "🛡️", shields: 25,
+      about: "Vingt-cinq boucliers : le moins cher à l'unité." },
+    { id: "boost10", name: "Aura x2 (10 parties)", price: 11000, icon: "⚡", boosts: 10,
+      about: "Tes dix prochaines parties rapportent deux fois plus d'aura." },
   ],
 };
 
@@ -1534,8 +1883,9 @@ function cssRgb(rgb, alpha) {
 }
 const COL = {};
 // Ce qui est sur la table en ce moment (la boutique peut le changer)
-const look = { pop: SETTINGS.pop, mat: SETTINGS.mat, matPattern: "", sky: SETTINGS.sky, emoji: SETTINGS.emoji, finish: 0, effect: null, sound: {} };
-const FINISHES = { holo: 0, metal: 1, galaxy: 2, neon: 3, marble: 4, carbon: 5, rainbow: 6 };
+const look = { pop: SETTINGS.pop, mat: SETTINGS.mat, matPattern: "", sky: SETTINGS.sky, emoji: SETTINGS.emoji, finish: 0, effect: null, sound: {}, theme: null };
+const FINISHES = { holo: 0, metal: 1, galaxy: 2, neon: 3, marble: 4, carbon: 5, rainbow: 6,
+  glitter: 7, lava: 8, ice: 9, camo: 10, wood: 11, plasma: 12, pixel: 13, pearl: 14, tiger: 15 };
 function loadColors() {
   COL.sky = linOf(look.sky);
   COL.mat = linOf(look.mat);
@@ -1799,13 +2149,110 @@ void main() {
       topGloss = 150.0;
       topSpec = 0.9;
       glint *= 0.3;
-    } else {
+    } else if (uFinish < 6.5) {
       // arc-en-ciel qui défile
       float hh = fract(uvT.x * 0.6 + uvT.y * 0.4 + uTime * 0.12 + view * 0.3);
       vec3 rb = hsv2rgb(vec3(hh, 0.7, 1.0));
       backCol = rb * rb * 0.9;
       backCol = mix(backCol, vec3(1.0), pat * 0.7);
       topGloss = 130.0;
+    } else if (uFinish < 7.5) {
+      // paillettes : des milliers de petits éclats qui s'allument selon l'angle
+      vec2 pg = uvT * 64.0;
+      float r1 = hash(floor(pg)), r2 = hash(floor(pg) + 13.1);
+      float flash = pow(max(0.0, sin(view * 7.0 + r1 * 40.0 + uTime * 1.2)), 14.0);
+      float speck = smoothstep(0.55, 0.1, length(fract(pg) - 0.5));
+      backCol = uPop * (0.5 + 0.4 * r2);
+      backCol = mix(backCol, mix(uPop, vec3(1.0), 0.45), pat * 0.55);
+      emissive += mix(uPop, vec3(1.0), 0.5) * flash * speck * 2.0 * top;
+      metal = 0.3 * top;
+      metalTint = mix(uPop, vec3(1.0), 0.3);
+      topGloss = 140.0;
+      topSpec = 1.0;
+    } else if (uFinish < 8.5) {
+      // lave : une croûte noire, et la lave qui coule dans les fissures
+      vec2 lq = uvT * 4.0;
+      float ln = vnoise(lq + vec2(0.0, uTime * 0.25)) * 0.6 + vnoise(lq * 2.3 - uTime * 0.15) * 0.4;
+      float crack = smoothstep(0.045, 0.0, abs(ln - 0.5));
+      float core = smoothstep(0.015, 0.0, abs(ln - 0.5));
+      float hot = (0.75 + 0.25 * sin(uTime * 2.0 + ln * 10.0));
+      backCol = vec3(0.035, 0.02, 0.02) + uPop * 0.025;
+      emissive += (uPop * crack * 1.3 + mix(uPop, vec3(1.0, 0.9, 0.5), 0.6) * core * 0.9) * hot * top;
+      emissive += uPop * pat * 0.7 * top;
+      topGloss = 50.0;
+      topSpec = 0.2;
+      glint *= 0.2;
+    } else if (uFinish < 9.5) {
+      // glace : du givre, des fêlures blanches et un reflet bleuté sur les bords
+      float frost = vnoise(uvT * 9.0) * 0.5 + vnoise(uvT * 23.0) * 0.5;
+      float fel = smoothstep(0.035, 0.0, abs(vnoise(uvT * 5.0 + 3.3) - 0.5));
+      float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+      backCol = uPop * (0.55 + 0.3 * frost);
+      backCol = mix(backCol, vec3(0.95, 0.98, 1.0), fel * 0.6 + pat * 0.35);
+      emissive += vec3(0.55, 0.8, 1.0) * fres * 0.35 * top;
+      topGloss = 200.0;
+      topSpec = 0.9;
+    } else if (uFinish < 10.5) {
+      // camouflage : des taches plus ou moins foncées
+      vec3 camo = uPop * 0.45;
+      camo = mix(camo, uPop * 0.8, step(0.5, vnoise(uvT * 4.0 + 1.7)));
+      camo = mix(camo, mix(uPop, vec3(0.1, 0.08, 0.05), 0.55), step(0.58, vnoise(uvT * 4.0 - 5.3)));
+      camo = mix(camo, uPop * 1.15 + 0.05, step(0.7, vnoise(uvT * 6.0 + 9.1)));
+      backCol = mix(camo, camo * 1.4 + 0.08, pat * 0.6);
+      topGloss = 40.0;
+      topSpec = 0.25;
+      glint = 0.0;
+    } else if (uFinish < 11.5) {
+      // bois verni : des veines et des cernes
+      float wn = vnoise(uvT * vec2(2.0, 10.0)) * 1.5;
+      float cerne = fract(uvT.x * 7.0 + wn + vnoise(uvT * 2.0) * 1.5);
+      float veine = smoothstep(0.0, 0.25, cerne) * smoothstep(1.0, 0.6, cerne);
+      backCol = uPop * (0.55 + 0.45 * veine) * (0.9 + 0.1 * vnoise(uvT * vec2(80.0, 4.0)));
+      backCol = mix(backCol, uPop * 0.35, pat * 0.6);
+      topGloss = 90.0;
+      topSpec = 0.55;
+      glint *= 0.2;
+    } else if (uFinish < 12.5) {
+      // plasma : des couleurs qui ondulent et brillent
+      float pl = sin(uvT.x * 9.0 + uTime * 1.3) + sin(uvT.y * 7.0 - uTime * 1.1)
+        + sin((uvT.x + uvT.y) * 6.0 + uTime * 0.9) + sin(length(uvT - 0.5) * 14.0 - uTime * 2.0);
+      vec3 plc = hsv2rgb(vec3(fract(pl * 0.12 + uTime * 0.05 + dot(uPop, vec3(0.3))), 0.85, 1.0));
+      backCol = plc * plc * 0.35 + uPop * 0.1;
+      emissive += plc * plc * (0.55 + pat * 1.2) * top;
+      topGloss = 120.0;
+      topSpec = 0.6;
+      glint *= 0.3;
+    } else if (uFinish < 13.5) {
+      // pixel : de gros pixels, comme un vieux jeu vidéo
+      vec2 pxc = floor(uvT * 12.0);
+      backCol = uPop * (0.55 + 0.5 * floor(hash(pxc + 3.0) * 4.0) / 3.0);
+      vec2 pf = fract(uvT * 12.0);
+      backCol *= 0.85 + 0.15 * step(0.1, min(pf.x, pf.y));
+      float pp = texture(uAtlas, (uBackCell + 0.03 + (pxc + 0.5) / 12.0 * 0.94) / 5.0).a;
+      backCol = mix(backCol, vec3(1.0), step(0.5, pp) * 0.85);
+      Nt = N;
+      topGloss = 60.0;
+      topSpec = 0.4;
+      glint = 0.0;
+    } else if (uFinish < 14.5) {
+      // nacre : des reflets doux, roses et bleus
+      float nn = vnoise(uvT * 5.0);
+      vec3 nacre = hsv2rgb(vec3(fract(view * 0.9 + nn * 0.5 + uvT.x * 0.3 + 0.55), 0.55, 1.0));
+      float plum = dot(uPop, vec3(0.3, 0.59, 0.11));
+      backCol = mix(uPop * 0.85, nacre * nacre * (0.2 + 0.8 * plum), 0.5) * (0.88 + 0.12 * nn);
+      backCol = mix(backCol, vec3(1.0), pat * 0.4);
+      topGloss = 160.0;
+      topSpec = 0.9;
+      glint *= 0.5;
+    } else {
+      // tigre : des rayures sombres et ondulées
+      float rs = sin(uvT.y * 26.0 + uvT.x * 3.0 + vnoise(uvT * vec2(4.0, 3.0)) * 5.0);
+      float rayure = smoothstep(0.2, 0.55, rs) * smoothstep(0.2, 0.45, vnoise(uvT * vec2(3.0, 9.0) + 2.0) + 0.25);
+      backCol = mix(uPop, vec3(0.04, 0.03, 0.03), rayure * 0.92);
+      backCol = mix(backCol, vec3(1.0, 0.95, 0.85), pat * 0.5);
+      topGloss = 70.0;
+      topSpec = 0.4;
+      glint *= 0.1;
     }
 
     // la face avec le dessin
@@ -2165,6 +2612,8 @@ function cellOf(i) { return [i % ATLAS_CELLS, Math.floor(i / ATLAS_CELLS)]; }
 function drawAtlas(symbols) {
   const ctx = atlasCanvas.getContext("2d");
   ctx.clearRect(0, 0, 1280, 1280);
+  // les thèmes de la boutique sont des emojis en couleur
+  const font = themeSymbols(look.theme) ? EMOJI_FONT : GLYPH_FONT;
   symbols.forEach(function (symbol, i) {
     const c = cellOf(i % 24);
     const cx = c[0] * 256 + 128, cy = c[1] * 256 + 128;
@@ -2185,7 +2634,7 @@ function drawAtlas(symbols) {
       ctx.arc(cx, cy, 74, 0, Math.PI * 2);
       ctx.stroke();
     } else {
-      drawGlyph(ctx, symbol, cx, cy, 150, INK, GLYPH_FONT);
+      drawGlyph(ctx, symbol, cx, cy, 150, INK, font);
     }
   });
   // le dos des cartes (dernière case) : un cadre et le dessin, en relief
@@ -2312,8 +2761,102 @@ function drawMatPattern(ctx, pattern, w, h, pxu, col) {
     for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
     ctx.strokeStyle = cssRgb(srgbOf("#29E6FF"), 0.32);
     for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  } else if (pattern === "coeurs") {
+    const c = step * 1.25;
+    for (let y = c / 2, row = 0; y < h + c; y += c, row++) {
+      for (let x = (row % 2) * c / 2; x < w + c; x += c) { heartPath(ctx, x, y, c * 0.36); ctx.fill(); }
+    }
+  } else if (pattern === "losanges") {
+    const c = step * 1.4;
+    for (let y = 0, row = 0; y < h + c; y += c, row++) {
+      for (let x = (row % 2) * c / 2; x < w + c; x += c) {
+        ctx.beginPath();
+        ctx.moveTo(x, y - c * 0.5); ctx.lineTo(x + c * 0.25, y); ctx.lineTo(x, y + c * 0.5); ctx.lineTo(x - c * 0.25, y);
+        ctx.fill();
+      }
+    }
+    ctx.lineWidth = pxu * 0.01;
+    for (let x = -h; x < w + h; x += c / 2) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + h / 2, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - h / 2, h); ctx.stroke();
+    }
+  } else if (pattern === "ecossais") {
+    const c = step * 1.6;
+    ctx.fillStyle = cssRgb(col, 0.11);
+    for (let x = 0; x < w; x += c) { ctx.fillRect(x, 0, c * 0.4, h); }
+    for (let y = 0; y < h; y += c) { ctx.fillRect(0, y, w, c * 0.4); }
+    ctx.lineWidth = pxu * 0.012;
+    ctx.strokeStyle = cssRgb(col, 0.3);
+    for (let x = c * 0.7; x < w; x += c) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = c * 0.7; y < h; y += c) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  } else if (pattern === "hexagones") {
+    const r = step * 0.55, hw = Math.sqrt(3) * r;
+    ctx.lineWidth = pxu * 0.014;
+    for (let y = 0, row = 0; y < h + r * 2; y += r * 1.5, row++) {
+      for (let x = (row % 2) * hw / 2; x < w + hw; x += hw) {
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = Math.PI / 6 + k * Math.PI / 3;
+          ctx.lineTo(x + Math.cos(a) * r * 0.92, y + Math.sin(a) * r * 0.92);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+  } else if (pattern === "nuages") {
+    for (let i = 0; i < 26; i++) {
+      const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * w;
+      const y = (Math.sin(i * 78.233) * 12345.6789 % 1 + 1) % 1 * h;
+      const s = pxu * (0.16 + ((i * 37) % 10) / 70);
+      ctx.beginPath();
+      ctx.arc(x - s * 0.7, y, s * 0.55, 0, Math.PI * 2);
+      ctx.arc(x, y - s * 0.3, s * 0.75, 0, Math.PI * 2);
+      ctx.arc(x + s * 0.75, y, s * 0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(x - s * 0.7, y - s * 0.05, s * 1.45, s * 0.6);
+    }
+  } else if (pattern === "zebre") {
+    const c = step * 0.95;
+    for (let x = -c, i = 0; x < w + c; x += c, i++) {
+      const wob = function (y) { return Math.sin(y / (pxu * 0.35) + i * 1.7) * pxu * 0.09; };
+      ctx.beginPath();
+      for (let y = 0; y <= h; y += pxu * 0.05) { ctx.lineTo(x + wob(y), y); }
+      for (let y = h; y >= 0; y -= pxu * 0.05) { ctx.lineTo(x + c * (0.32 + 0.12 * Math.sin(y / (pxu * 0.5) + i)) + wob(y), y); }
+      ctx.fill();
+    }
+  } else if (pattern === "confettis") {
+    const colors = ["#FF3FD8", "#29E6FF", "#FFE14A", "#5FE37A", "#FF7A1F", "#FFFFFF"];
+    for (let i = 0; i < 260; i++) {
+      const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * w;
+      const y = (Math.sin(i * 78.233) * 12345.6789 % 1 + 1) % 1 * h;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(i * 2.4);
+      ctx.fillStyle = cssRgb(srgbOf(colors[i % colors.length]), 0.38);
+      ctx.fillRect(-pxu * 0.04, -pxu * 0.016, pxu * 0.08, pxu * 0.032);
+      ctx.restore();
+    }
+  } else if (pattern === "eclairs") {
+    const c = step * 1.5;
+    for (let y = c / 2, row = 0; y < h + c; y += c, row++) {
+      for (let x = (row % 2) * c / 2; x < w + c; x += c) {
+        const s = c * 0.32;
+        ctx.beginPath();
+        ctx.moveTo(x + s * 0.2, y - s); ctx.lineTo(x - s * 0.45, y + s * 0.1); ctx.lineTo(x - s * 0.02, y + s * 0.1);
+        ctx.lineTo(x - s * 0.25, y + s); ctx.lineTo(x + s * 0.5, y - s * 0.15); ctx.lineTo(x + s * 0.05, y - s * 0.15);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
   }
   ctx.restore();
+}
+function heartPath(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y + s * 0.75);
+  ctx.bezierCurveTo(x - s * 1.1, y + s * 0.05, x - s * 0.6, y - s * 0.85, x, y - s * 0.3);
+  ctx.bezierCurveTo(x + s * 0.6, y - s * 0.85, x + s * 1.1, y + s * 0.05, x, y + s * 0.75);
+  ctx.closePath();
 }
 function drawPrint() {
   const pxu = 150;
@@ -2691,9 +3234,38 @@ function createTile(symbol, index, cell) {
   };
 }
 
+// Les dessins des cartes posées (une case de l'atlas par paire)
+let deckSymbols = [];
+function themeSymbols(theme) {
+  if (!theme) { return null; }
+  if (theme.mix) {
+    // le méga mix : un peu de tous les thèmes
+    const all = [];
+    SHOP.themes.forEach(function (t) { (t.symbols || []).forEach(function (x) { if (all.indexOf(x) < 0) { all.push(x); } }); });
+    return all;
+  }
+  return theme.symbols || null;
+}
+// Change les dessins des cartes déjà posées, sans rien changer à la partie
+// (les deux cartes d'une paire gardent le même dessin, et elles restent à leur place)
+function reskinBoard() {
+  if (!deckSymbols.length) { return; }
+  const symbols = pickSymbols(deckSymbols.length);
+  deckSymbols = symbols;
+  drawAtlas(symbols);
+  tiles.concat(showcase ? [showcase] : []).forEach(function (t) {
+    t.symbol = symbols[(t.cell[0] + t.cell[1] * ATLAS_CELLS) % symbols.length];
+    t.icon = ICONS[t.symbol] || null;
+    t.iconModels = [];
+    t.iconVisible = false;
+  });
+}
 // Les anciennes cartes s'envolent, les nouvelles sont lancées sur le tapis
 // Les dessins d'une partie : ceux des réglages, puis les autres icônes 3D, puis des emojis
 function pickSymbols(pairTotal) {
+  // un thème de la boutique : des emojis tirés au hasard dans sa liste
+  const list = themeSymbols(look.theme);
+  if (list) { return shuffle(list.slice()).slice(0, Math.min(pairTotal, 24)); }
   const extras = Object.keys(ICONS).concat(["🍕", "🎈", "🌵", "⚽", "🎸", "🚀"]).filter(function (x) { return SETTINGS.symbols.indexOf(x) < 0; });
   return SETTINGS.symbols.concat(extras).slice(0, Math.min(pairTotal, 24));
 }
@@ -2713,7 +3285,9 @@ function dealTiles(pairTotal, preset) {
   hovered = null;
   focusIndex = -1;
   auraShown = 0;
-  const symbols = preset ? preset.symbols : pickSymbols(pairTotal);
+  // en battle, chacun voit les dessins de son thème (seul l'ordre des paires compte)
+  const symbols = pickSymbols(preset ? preset.symbols.length : pairTotal);
+  deckSymbols = symbols;
   drawAtlas(symbols);
   setLayout(pairTotal);
   frameCamera();
@@ -2902,7 +3476,7 @@ let shopOpen = false;
 const showcaseSpin = Spring(0, 60, 11);
 function showcaseOn(on) {
   if (on && !showcase) {
-    showcase = createTile(SETTINGS.symbols[0], 0, [0, 0]);
+    showcase = createTile(deckSymbols[0] || SETTINGS.symbols[0], 0, [0, 0]);
     showcase.size.x = 0;
   }
   if (showcase) { showcase.size.target = on ? 1.7 : 0; }
@@ -3273,10 +3847,28 @@ function tone(freq, when, length, wave, volume, freqEnd) {
   length = length * (pack.decay || 1);
   volume = volume * (pack.volume || 1) * (wave === "square" || wave === "sawtooth" ? 0.55 : 1);
   const t = ctx.currentTime + when;
+  playTone(ctx, freq, t, length, wave, volume, freqEnd, pack);
+  // chord = une deuxième note en même temps ; echo = la note revient deux fois, plus doucement
+  if (pack.chord) { playTone(ctx, freq * pack.chord, t, length, wave, volume * 0.45, freqEnd && freqEnd * pack.chord, pack); }
+  if (pack.echo) {
+    for (let k = 1; k <= 2; k++) { playTone(ctx, freq, t + pack.echo * k, length, wave, volume * Math.pow(0.38, k), freqEnd, pack); }
+  }
+}
+function playTone(ctx, freq, t, length, wave, volume, freqEnd, pack) {
   const o = ctx.createOscillator(), g = ctx.createGain();
   o.type = wave;
   o.frequency.setValueAtTime(freq, t);
   if (freqEnd) { o.frequency.exponentialRampToValueAtTime(freqEnd, t + length); }
+  // vibrato = la note tremble (vibrato : la vitesse, depth : la force)
+  if (pack.vibrato) {
+    const lfo = ctx.createOscillator(), lg = ctx.createGain();
+    lfo.frequency.value = pack.vibrato;
+    lg.gain.value = freq * (pack.depth || 0.03);
+    lfo.connect(lg);
+    lg.connect(o.frequency);
+    lfo.start(t);
+    lfo.stop(t + length + 0.05);
+  }
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(Math.max(0.001, volume), t + 0.008);
   g.gain.exponentialRampToValueAtTime(0.0001, t + length);
@@ -3788,7 +4380,7 @@ function readSaved(key) {
   try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
 }
 // Les rayons dont on équipe un objet (les bonus, eux, se consomment)
-const EQUIP_RAYONS = ["cartes", "tapis", "tables", "mascottes", "effets", "sons", "titres"];
+const EQUIP_RAYONS = ["cartes", "themes", "tapis", "tables", "mascottes", "effets", "sons", "titres"];
 const CONSUMABLES = ["peeks", "hints", "shields", "boosts"];
 function emptyEquipped() {
   const e = {};
@@ -3849,6 +4441,8 @@ function isOwned(rayon, item) {
 function applyLook(choice) {
   const card = itemOf("cartes", choice.cartes), mat = itemOf("tapis", choice.tapis), pet = itemOf("mascottes", choice.mascottes);
   const table = itemOf("tables", choice.tables), effect = itemOf("effets", choice.effets), sound = itemOf("sons", choice.sons);
+  const theme = itemOf("themes", choice.themes);
+  const themeChanged = look.theme !== theme;
   const matChanged = look.mat !== mat.color || look.matPattern !== (mat.pattern || "");
   look.pop = card.color;
   look.finish = FINISHES[card.finish] || 0;
@@ -3859,8 +4453,10 @@ function applyLook(choice) {
   look.sound = sound;
   look.emoji = pet.emoji;
   if (mascot.faceTimer <= 0) { mascot.face = look.emoji; }
+  look.theme = theme;
   loadColors();
   if (matChanged && printTex) { drawPrint(); }
+  if (themeChanged && atlasTex) { reskinBoard(); }
 }
 
 let shopTab = "cartes";
@@ -3895,6 +4491,12 @@ function closeShop() {
     showScreen(shopReturn);
   }
 }
+// Les quatre dessins montrés sur la vignette d'un thème
+function themePreview(item) {
+  if (item.preview) { return item.preview; }
+  const list = themeSymbols(item) || [];
+  return item.mix ? [list[0], list[30], list[60], list[90]].filter(Boolean) : list;
+}
 function swatchStyle(rayon, item) {
   if (rayon === "cartes") {
     const c = srgbOf(item.color);
@@ -3921,6 +4523,36 @@ function swatchStyle(rayon, item) {
     if (item.finish === "rainbow") {
       return "background: linear-gradient(135deg, #FF5A5F, #FFB020, #FFE14A, #5FE37A, #2EC5FF, #7B5CFF, #FF5FD2)";
     }
+    if (item.finish === "glitter") {
+      return "background: radial-gradient(rgba(255,255,255,0.95) 0.8px, transparent 1.4px) 0 0 / 7px 7px, radial-gradient(rgba(255,255,255,0.6) 0.7px, transparent 1.3px) 3px 4px / 9px 8px, " +
+        "linear-gradient(135deg, " + light + ", " + item.color + " 45%, " + dark + ")";
+    }
+    if (item.finish === "lava") {
+      return "background: linear-gradient(115deg, transparent 0 38%, " + item.color + " 41% 45%, transparent 49%), linear-gradient(35deg, transparent 0 57%, " + item.color + " 60% 63%, transparent 66%), " +
+        "radial-gradient(circle at 28% 30%, " + item.color + " 0 7%, transparent 20%), #1A0D0B; box-shadow: 0 0 12px -3px " + item.color;
+    }
+    if (item.finish === "ice") {
+      return "background: linear-gradient(125deg, rgba(255,255,255,0.85) 0 16%, transparent 30% 60%, rgba(255,255,255,0.55) 70%, transparent 80%), linear-gradient(160deg, " + light + ", " + item.color + ")";
+    }
+    if (item.finish === "camo") {
+      return "background: radial-gradient(circle at 25% 30%, " + dark + " 0 18%, transparent 19%), radial-gradient(circle at 72% 62%, " + dark + " 0 22%, transparent 23%), " +
+        "radial-gradient(circle at 62% 20%, " + light + " 0 12%, transparent 13%), radial-gradient(circle at 30% 80%, " + light + " 0 14%, transparent 15%), " + item.color;
+    }
+    if (item.finish === "wood") {
+      return "background: repeating-linear-gradient(100deg, " + item.color + " 0 4px, " + dark + " 5px 6px, " + item.color + " 7px 11px), " + item.color;
+    }
+    if (item.finish === "plasma") {
+      return "background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), transparent 40%), conic-gradient(from 30deg, #FF3FD8, #7B5CFF, #29E6FF, #5FE37A, #FFE14A, #FF3FD8); box-shadow: 0 0 12px -3px #FF3FD8";
+    }
+    if (item.finish === "pixel") {
+      return "background: conic-gradient(" + light + " 25%, " + item.color + " 0 50%, " + dark + " 0 75%, " + item.color + " 0) 0 0 / 12.5px 12.5px";
+    }
+    if (item.finish === "pearl") {
+      return "background: radial-gradient(circle at 30% 25%, #fff 0 9%, transparent 35%), linear-gradient(135deg, #FFE3F2, " + item.color + " 40%, #D9F0FF 75%, " + item.color + ")";
+    }
+    if (item.finish === "tiger") {
+      return "background: repeating-linear-gradient(168deg, " + item.color + " 0 6px, #140C08 7px 10px, " + item.color + " 11px 15px)";
+    }
     return "background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(120,240,255,0.35) 38%, rgba(255,250,140,0.35) 66%, rgba(255,255,255,0.45)), " + item.color;
   }
   if (rayon === "tapis") {
@@ -3931,11 +4563,22 @@ function swatchStyle(rayon, item) {
       etoiles: "radial-gradient(#fff 1px, transparent 1.6px) 3px 5px / 13px 11px, radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1.6px) 9px 1px / 17px 15px, ",
       vagues: "radial-gradient(circle at 50% 120%, transparent 6px, rgba(255,255,255,0.35) 7px, transparent 8.5px) 0 0 / 14px 10px, ",
       grille: "linear-gradient(rgba(41,230,255,0.5) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, rgba(255,63,216,0.5) 1px, transparent 1px) 0 0 / 10px 10px, ",
+      coeurs: "radial-gradient(circle at 35% 40%, rgba(255,255,255,0.4) 0 2px, transparent 2.5px) 0 0 / 12px 12px, radial-gradient(circle at 65% 40%, rgba(255,255,255,0.4) 0 2px, transparent 2.5px) 0 0 / 12px 12px, conic-gradient(from 135deg at 50% 70%, rgba(255,255,255,0.4) 0 90deg, transparent 0) 0 0 / 12px 12px, ",
+      losanges: "conic-gradient(from 45deg, rgba(255,255,255,0.25) 25%, transparent 0 50%, rgba(255,255,255,0.25) 0 75%, transparent 0) 0 0 / 14px 20px, ",
+      ecossais: "repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 5px, transparent 5px 14px), repeating-linear-gradient(0deg, rgba(255,255,255,0.18) 0 5px, transparent 5px 14px), ",
+      hexagones: "radial-gradient(circle, transparent 0 3.5px, rgba(255,255,255,0.35) 4px 5px, transparent 5.5px) 0 0 / 12px 10px, radial-gradient(circle, transparent 0 3.5px, rgba(255,255,255,0.35) 4px 5px, transparent 5.5px) 6px 5px / 12px 10px, ",
+      nuages: "radial-gradient(ellipse 9px 5px at 30% 35%, rgba(255,255,255,0.45) 90%, transparent), radial-gradient(ellipse 11px 6px at 70% 72%, rgba(255,255,255,0.4) 90%, transparent), ",
+      zebre: "repeating-linear-gradient(80deg, rgba(255,255,255,0.4) 0 4px, transparent 4px 9px), ",
+      confettis: "linear-gradient(30deg, transparent 0 46%, rgba(255,63,216,0.8) 46% 54%, transparent 54%) 2px 3px / 13px 11px, linear-gradient(-40deg, transparent 0 45%, rgba(255,225,74,0.85) 45% 55%, transparent 55%) 7px 1px / 11px 13px, linear-gradient(70deg, transparent 0 45%, rgba(41,230,255,0.8) 45% 55%, transparent 55%) 0 6px / 12px 9px, ",
+      eclairs: "linear-gradient(115deg, transparent 0 44%, rgba(255,225,74,0.6) 44% 50%, transparent 50%) 0 0 / 14px 14px, linear-gradient(65deg, transparent 0 50%, rgba(255,225,74,0.6) 50% 56%, transparent 56%) 0 7px / 14px 14px, ",
     };
     return "background: " + (motifs[item.pattern] || "") + item.color + "; outline: 2px dashed rgba(255,255,255,0.55); outline-offset: -7px";
   }
   if (rayon === "tables") {
     return "background: " + item.color + "; border-radius: 50%; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.12), 0 4px 10px -4px rgba(30,20,64,0.5)";
+  }
+  if (rayon === "themes") {
+    return item.bg ? "background: " + item.bg : "";
   }
   if (rayon === "effets") {
     const stops = item.palette.map(function (c, i) { return c + " " + Math.round(i / item.palette.length * 100) + "% " + Math.round((i + 1) / item.palette.length * 100) + "%"; });
@@ -3950,7 +4593,84 @@ function rarityOf(item) {
   if (item.price < 1000) { return ["commun", "commun"]; }
   if (item.price < 2500) { return ["rare", "rare"]; }
   if (item.price < 5000) { return ["epique", "épique"]; }
-  return ["legendaire", "légendaire"];
+  if (item.price < 10000) { return ["legendaire", "légendaire"]; }
+  return ["mythique", "mythique"];
+}
+// ----- les promos du jour : trois objets moins chers, les mêmes pour tout le monde, jusqu'à minuit -----
+const PROMO_CUTS = [50, 40, 30];
+let promoCache = { day: "", list: [] };
+function dayKey() { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function promos() {
+  const day = dayKey();
+  if (promoCache.day === day) { return promoCache.list; }
+  let seed = 7;
+  for (let i = 0; i < day.length; i++) { seed = (seed * 31 + day.charCodeAt(i)) >>> 0; }
+  const rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < 5; i++) { rnd(); }
+  const list = [], rayons = [];
+  const pool = [];
+  EQUIP_RAYONS.forEach(function (r) {
+    SHOP[r].forEach(function (item) { if (item.price >= 1000 && !item.vip) { pool.push({ rayon: r, item: item }); } });
+  });
+  // trois objets de trois rayons différents
+  while (list.length < PROMO_CUTS.length && pool.length) {
+    const pickOne = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
+    if (rayons.indexOf(pickOne.rayon) >= 0) { continue; }
+    rayons.push(pickOne.rayon);
+    list.push({ rayon: pickOne.rayon, item: pickOne.item, cut: PROMO_CUTS[list.length] });
+  }
+  promoCache = { day: day, list: list };
+  return list;
+}
+function promoOf(rayon, item) {
+  return promos().find(function (p) { return p.rayon === rayon && p.item === item; }) || null;
+}
+// Le prix à payer aujourd'hui (arrondi à la dizaine)
+function priceOf(rayon, item) {
+  const p = promoOf(rayon, item);
+  return p ? Math.round(item.price * (100 - p.cut) / 1000) * 10 : item.price;
+}
+function hoursLeftToday() {
+  const now = new Date(), end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return Math.max(1, Math.ceil((end - now) / 3600000));
+}
+function renderPromos() {
+  const bar = document.querySelector("#shopPromos");
+  bar.innerHTML = "";
+  const head = document.createElement("span");
+  head.className = "promo-head";
+  head.textContent = "🔥 Promos du jour";
+  head.title = "Encore " + hoursLeftToday() + " h";
+  bar.append(head);
+  promos().forEach(function (p) {
+    const b = document.createElement("button");
+    const mine = isOwned(p.rayon, p.item);
+    b.className = "promo-chip" + (mine ? " mine" : "");
+    const mini = document.createElement("span");
+    mini.className = "mini";
+    const style = swatchStyle(p.rayon, p.item).replace(/; (font-size|outline|outline-offset|border-radius): [^;]*/g, "");
+    if (p.rayon === "themes") {
+      mini.textContent = themePreview(p.item)[0] || "🎴";
+    } else if (style && p.rayon !== "titres") {
+      mini.setAttribute("style", style);
+    } else {
+      mini.textContent = p.item.emoji || p.item.icon || (p.item.emojis ? p.item.emojis[0] : "✨");
+    }
+    const nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = p.item.name;
+    const cut = document.createElement("b");
+    cut.textContent = mine ? "à toi" : "-" + p.cut + " %";
+    b.append(mini, nm, cut);
+    b.setAttribute("aria-label", p.item.name + (mine ? ", déjà à toi" : ", moins " + p.cut + " pour cent aujourd'hui"));
+    b.addEventListener("click", function () {
+      if (shopTab !== p.rayon) { goShopTab(p.rayon); }
+      selectItem(p.item.id);
+      const el = document.querySelector("#shopItems .item.selected");
+      if (el) { el.scrollIntoView({ block: "nearest" }); }
+    });
+    bar.append(b);
+  });
 }
 function shopProgressText() {
   let total = 0, mine = 0;
@@ -3963,22 +4683,28 @@ function renderShop() {
   document.querySelector("#wallet").textContent = walletText();
   document.querySelectorAll("#shopTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === shopTab); });
   document.querySelector("#shopProgress").textContent = shopProgressText();
+  renderPromos();
   document.querySelector("#packsTab").hidden = false;
   document.querySelector("#passTab").hidden = false;
   const box = document.querySelector("#shopItems");
   box.innerHTML = "";
   if (shopTab === "packs") { renderPacks(box); updateShopAction(); return; }
   if (shopTab === "pass") { renderPasses(box); updateShopAction(); return; }
-  SHOP[shopTab].forEach(function (item) {
+  shopSorted(shopTab).forEach(function (item) {
     const b = document.createElement("button");
     const owned = shopTab !== "bonus" && isOwned(shopTab, item);
     const equipped = shopTab !== "bonus" && bank.equipped[shopTab] === item.id || (shopTab !== "bonus" && !bank.equipped[shopTab] && item === SHOP[shopTab][0]);
     const rarity = rarityOf(item);
-    b.className = "item " + rarity[0] + (item.id === shopSelected ? " selected" : "") + (equipped ? " equipped" : "");
+    const promo = shopTab !== "bonus" && !owned ? promoOf(shopTab, item) : null;
+    b.className = "item " + rarity[0] + (item.id === shopSelected ? " selected" : "") + (equipped ? " equipped" : "") + (promo ? " promo" : "");
     const sw = document.createElement("span");
-    sw.className = "swatch" + (shopTab === "mascottes" || shopTab === "bonus" || shopTab === "sons" ? " plain" : shopTab === "titres" ? " title" : "");
+    sw.className = "swatch" + (shopTab === "mascottes" || shopTab === "bonus" || shopTab === "sons" ? " plain" : shopTab === "titres" ? " title" : shopTab === "themes" ? " theme" : "");
     sw.setAttribute("style", swatchStyle(shopTab, item));
-    sw.textContent = item.emoji || item.icon || (item.emojis ? item.emojis[0] : "");
+    if (shopTab === "themes") {
+      themePreview(item).slice(0, 4).forEach(function (ch) { const e = document.createElement("span"); e.textContent = ch; sw.append(e); });
+    } else {
+      sw.textContent = item.emoji || item.icon || (item.emojis ? item.emojis[0] : "");
+    }
     const tag = document.createElement("span");
     tag.className = "rarity r-" + rarity[0];
     tag.textContent = rarity[1];
@@ -3987,12 +4713,29 @@ function renderShop() {
     name.textContent = item.name;
     const price = document.createElement("span");
     price.className = "price";
-    price.textContent = equipped ? "équipé" : owned ? "à toi" : item.vip ? passOf(item.vip).name : fmt(item.price) + " ✨";
+    price.textContent = equipped ? "équipé" : owned ? "à toi" : item.vip ? passOf(item.vip).name : fmt(priceOf(shopTab, item)) + " ✨";
     b.append(sw, name, tag, price);
+    if (promo) {
+      const old = document.createElement("s");
+      old.className = "old";
+      old.textContent = fmt(item.price);
+      price.prepend(old);
+      const ribbon = document.createElement("span");
+      ribbon.className = "ribbon";
+      ribbon.textContent = "-" + promo.cut + " %";
+      b.append(ribbon);
+    }
     b.addEventListener("click", function () { selectItem(item.id); });
     box.appendChild(b);
   });
   updateShopAction();
+}
+// L'ordre dans la boutique : le premier (gratuit), puis du moins cher au plus cher, et les objets VIP à la fin
+function shopSorted(rayon) {
+  return SHOP[rayon].map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
+    const ka = a.i === 0 ? -1 : a.item.vip ? 1e9 + a.i : a.item.price, kb = b.i === 0 ? -1 : b.item.vip ? 1e9 + b.i : b.item.price;
+    return ka - kb || a.i - b.i;
+  }).map(function (x) { return x.item; });
 }
 function shopList() { return shopTab === "packs" ? PAYMENTS.packs : shopTab === "pass" ? PAYMENTS.passes : SHOP[shopTab]; }
 function currentItem() { const list = shopList(); return list.find(function (it) { return it.id === shopSelected; }) || list[0]; }
@@ -4014,6 +4757,7 @@ function selectItem(id) {
     }
     if (shopTab === "tapis" || shopTab === "tables") { ringAt(0, layout.mcz); }
     if (shopTab === "effets") { launchConfetti(); }
+    if (shopTab === "themes") { showcaseSpin.target += Math.PI * 2; }
     if (shopTab === "sons") { audioReady(); sfx.flip(); later(0.25, function () { sfx.match(3); }); }
   }
   renderShop();
@@ -4031,16 +4775,19 @@ function updateShopAction() {
     hint.textContent = "Un objet VIP : il est à toi tant que tu as le " + pass.name + " (ou un Pass plus fort).";
     return;
   }
-  const missing = item.price - bank.aura;
+  const cost = priceOf(shopTab, item);
+  const missing = cost - bank.aura;
   button.disabled = false;
   if (shopTab === "bonus") {
-    const kind = CONSUMABLES.find(function (k) { return item[k]; });
-    hint.textContent = item.about + " Tu en as " + (bank[kind] || 0) + ".";
+    const kinds = CONSUMABLES.filter(function (k) { return item[k]; });
+    const icons = { peeks: "👀", hints: "💡", shields: "🛡️", boosts: "⚡" };
+    hint.textContent = item.about + (kinds.length === 1 ? " Tu en as " + (bank[kinds[0]] || 0) + "." :
+      " Tu as : " + kinds.map(function (k) { return icons[k] + " " + (bank[k] || 0); }).join(", ") + ".");
     if (ownerMode) {
       button.textContent = "Prendre (gratuit pour toi)";
       return;
     }
-    button.textContent = missing > 0 ? "Il te manque " + fmt(missing) + " ✨" : "Acheter pour " + fmt(item.price) + " ✨";
+    button.textContent = missing > 0 ? "Il te manque " + fmt(missing) + " ✨" : "Acheter pour " + fmt(cost) + " ✨";
     button.disabled = missing > 0;
     return;
   }
@@ -4053,9 +4800,14 @@ function updateShopAction() {
     button.textContent = "Équiper";
     hint.textContent = ownerMode ? "Mode créateur : toute la boutique est à toi." : "Tu l'as déjà.";
   } else {
-    button.textContent = missing > 0 ? "Il te manque " + fmt(missing) + " ✨" : "Acheter pour " + fmt(item.price) + " ✨";
+    button.textContent = missing > 0 ? "Il te manque " + fmt(missing) + " ✨" : "Acheter pour " + fmt(cost) + " ✨";
     button.disabled = missing > 0;
-    hint.textContent = "Tu l'essaies sur la table. Ferme la boutique pour revenir à ton style.";
+    const promo = promoOf(shopTab, item);
+    hint.textContent = (promo ? "En promo : -" + promo.cut + " %, encore " + hoursLeftToday() + " h ! " : "") + "Tu l'essaies sur la table. Ferme la boutique pour revenir à ton style.";
+  }
+  if (shopTab === "themes") {
+    const list = themeSymbols(item);
+    hint.textContent = (list ? list.length + " dessins : " + list.slice(0, 10).join(" ") + " …" : "Les icônes en 3D qui sortent des cartes.") + (hint.textContent ? " " + hint.textContent : "");
   }
 }
 function shopAction() {
@@ -4063,10 +4815,11 @@ function shopAction() {
   if (shopTab === "packs") { buyPack(item); return; }
   if (shopTab === "pass") { buyPass(item); return; }
   if (item.vip && !isOwned(shopTab, item)) { goShopTab("pass"); return; }
+  const cost = priceOf(shopTab, item);
   if (shopTab === "bonus") {
     if (!ownerMode) {
-      if (bank.aura < item.price) { return; }
-      bank.aura -= item.price;
+      if (bank.aura < cost) { return; }
+      bank.aura -= cost;
     }
     CONSUMABLES.forEach(function (k) { if (item[k]) { bank[k] = (bank[k] || 0) + item[k]; } });
     celebrateBuy();
@@ -4076,8 +4829,8 @@ function shopAction() {
     mascotHop(4);
     if (shopTab === "mascottes" || shopTab === "titres") { syncRankEntry(); }
   } else {
-    if (bank.aura < item.price) { return; }
-    bank.aura -= item.price;
+    if (bank.aura < cost) { return; }
+    bank.aura -= cost;
     bank.owned.push(shopTab + ":" + item.id);
     bank.equipped[shopTab] = item.id;
     celebrateBuy();

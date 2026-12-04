@@ -17,7 +17,7 @@ service cloud.firestore {
         && request.resource.data.aura >= 0
         && request.resource.data.aura < 100000000
         && request.resource.data.owned is list
-        && request.resource.data.owned.size() < 300;
+        && request.resource.data.owned.size() < 2000;
     }
 
     // Les créateurs du jeu (tout gratuit dans la boutique, 1 milliard au classement).

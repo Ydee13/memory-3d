@@ -10,7 +10,11 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 
 - Retourne deux cartes : si elles sont pareilles, elles restent ouvertes. Trouve toutes les paires en un minimum de coups.
 - Enchaîne les paires sans te tromper pour faire monter ton combo et ton aura.
-- Dépense ton aura à la boutique : plus de 120 objets, du commun au légendaire. Dos de cartes (holo, chrome, or, galaxie, néon, marbre, carbone, arc-en-ciel), tapis à motifs, tables, mascottes, effets de victoire, sons, titres et bonus (coup d'œil, indice, bouclier, aura x2).
+- Dépense ton aura à la boutique : plus de 400 objets, du commun au mythique.
+  - Dos de cartes en 16 finitions : holo, métal, galaxie, néon, marbre, carbone, arc-en-ciel, paillettes, lave, glace, camouflage, bois, plasma, pixel, nacre et tigre.
+  - Thèmes de cartes : les dessins changent (animaux, Noël, espace, desserts, sport, Halloween, méga mix…).
+  - Tapis à 14 motifs, tables, plus de 100 mascottes, effets de victoire, sons (avec écho, accords et vibrato), titres et bonus.
+  - Chaque jour, trois promos (-50 %, -40 % et -30 %), les mêmes pour tout le monde, jusqu'à minuit.
 - **Chill** : 6 paires, tranquille.
 - **Tryhard** : 10 niveaux qui se débloquent un par un, de 8 à 18 paires, avec des niveaux contre la montre et des niveaux où les cartes cachées changent de place.
 - **Battle 1 contre 1** : une course en ligne contre de vrais joueurs. Chacun a son plateau, départ en même temps (3, 2, 1, GO), et le premier qui trouve toutes ses paires gagne. On voit l'avancement de l'autre en direct. Partie rapide, ou défi entre amis avec un code.
