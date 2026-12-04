@@ -63,6 +63,8 @@ et pas besoin du forfait payant de Firebase. Le code est dans `paiements/worker.
    Copie l'adresse du Worker (`https://memory-3d-paiements.….workers.dev`).
 5. Worker → **Paramètres → Variables et secrets** → ajoute un **secret** `FIREBASE_SERVICE_ACCOUNT`
    et colle **tout le contenu** du fichier `.json` de l'étape 1.
+6. Pendant les essais avec la fausse carte seulement : ajoute la variable `ALLOW_TEST` = `1`.
+   **Enlève-la** avant de passer en vrai, sinon la fausse carte donnerait des Pass gratuits.
 
 (Autre possibilité : passer Firebase au forfait Blaze et mettre `paiements/index.js` sur Google Cloud Run.
 Ça marche aussi, mais il faut une carte bancaire sur Google Cloud.)

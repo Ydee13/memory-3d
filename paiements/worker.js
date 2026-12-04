@@ -8,6 +8,7 @@
 // Deux secrets à mettre dans Cloudflare (Worker → Paramètres → Variables et secrets) :
 //   STRIPE_WEBHOOK_SECRET : le « secret de signature » du webhook Stripe (whsec_...)
 //   FIREBASE_SERVICE_ACCOUNT : le fichier JSON du compte de service Firebase (copié en entier)
+// Et, seulement pendant les essais avec la fausse carte : la variable ALLOW_TEST = 1 (à enlever ensuite).
 
 // Le prix payé (en centimes, avant taxes) → l'aura donnée. Les mêmes packs que PAYMENTS dans index.html.
 const PACKS = {
@@ -33,6 +34,8 @@ export default {
       return new Response("signature invalide", { status: 400 });
     }
     const event = JSON.parse(raw);
+    // Les paiements de test (fausse carte 4242…) ne donnent rien, sauf pendant les essais (ALLOW_TEST = 1)
+    if (event.livemode === false && env.ALLOW_TEST !== "1") { return Response.json({ ignore: "paiement de test" }); }
     const db = new Firestore(JSON.parse(env.FIREBASE_SERVICE_ACCOUNT));
     try {
       return Response.json(await handle(event, db));
