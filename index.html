@@ -765,8 +765,8 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     <button data-tab="sons">Sons</button>
     <button data-tab="titres">Titres</button>
     <button data-tab="bonus">Bonus</button>
-    <button data-tab="pass" id="passTab" hidden>Pass VIP</button>
-    <button data-tab="packs" id="packsTab" hidden>Étoiles</button>
+    <button data-tab="pass" id="passTab">Pass VIP</button>
+    <button data-tab="packs" id="packsTab">Étoiles</button>
   </div>
   <div class="items" id="shopItems"></div>
   <button class="btn lime wide" id="shopAction">Équipé</button>
@@ -3963,8 +3963,8 @@ function renderShop() {
   document.querySelector("#wallet").textContent = walletText();
   document.querySelectorAll("#shopTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === shopTab); });
   document.querySelector("#shopProgress").textContent = shopProgressText();
-  document.querySelector("#packsTab").hidden = !(activePacks().length || ownerMode);
-  document.querySelector("#passTab").hidden = !passTabVisible();
+  document.querySelector("#packsTab").hidden = false;
+  document.querySelector("#passTab").hidden = false;
   const box = document.querySelector("#shopItems");
   box.innerHTML = "";
   if (shopTab === "packs") { renderPacks(box); updateShopAction(); return; }
@@ -3994,7 +3994,7 @@ function renderShop() {
   });
   updateShopAction();
 }
-function shopList() { return shopTab === "packs" ? activePacks() : shopTab === "pass" ? PAYMENTS.passes : SHOP[shopTab]; }
+function shopList() { return shopTab === "packs" ? PAYMENTS.packs : shopTab === "pass" ? PAYMENTS.passes : SHOP[shopTab]; }
 function currentItem() { const list = shopList(); return list.find(function (it) { return it.id === shopSelected; }) || list[0]; }
 function selectItem(id) {
   shopSelected = id;
@@ -4028,7 +4028,7 @@ function updateShopAction() {
     const pass = passOf(item.vip);
     button.textContent = "Avec le " + pass.name;
     button.disabled = !passTabVisible();
-    hint.textContent = passTabVisible() ? "Un objet VIP : il est à toi tant que tu as le " + pass.name + " (ou un Pass plus fort)." : "Un objet VIP : bientôt avec les Pass.";
+    hint.textContent = "Un objet VIP : il est à toi tant que tu as le " + pass.name + " (ou un Pass plus fort).";
     return;
   }
   const missing = item.price - bank.aura;
@@ -4428,16 +4428,7 @@ let parentPack = null;
 let walletUnsub = null;
 function activePacks() { return PAYMENTS.packs.filter(function (p) { return !!p.link; }); }
 function renderPacks(box) {
-  const list = activePacks();
-  if (!list.length) {
-    const note = document.createElement("p");
-    note.className = "shop-hint";
-    note.style.gridColumn = "1 / -1";
-    note.textContent = "Les packs d'étoiles ne sont pas encore branchés. Créateur : suis le guide PAIEMENTS.md, puis colle tes liens Stripe dans PAYMENTS.";
-    box.append(note);
-    return;
-  }
-  list.forEach(function (pack) {
+  PAYMENTS.packs.forEach(function (pack) {
     const b = document.createElement("button");
     b.className = "item" + (pack.id === shopSelected ? " selected" : "");
     const sw = document.createElement("span");
@@ -4456,11 +4447,21 @@ function renderPacks(box) {
     b.addEventListener("click", function () { selectItem(pack.id); });
     box.append(b);
   });
+  if (!activePacks().length && ownerMode) { box.append(soonNote("Les packs d'étoiles")); }
+}
+// Tant que Stripe n'est pas branché : tout le monde voit les offres, le créateur voit quoi faire
+function soonNote(what) {
+  const note = document.createElement("p");
+  note.className = "shop-hint";
+  note.style.gridColumn = "1 / -1";
+  note.textContent = what + " ne sont pas encore branchés : les joueurs voient « Bientôt disponible ». Suis le guide PAIEMENTS.md, puis colle tes liens Stripe dans PAYMENTS.";
+  return note;
 }
 function updatePackAction(pack, button, hint) {
   button.disabled = false;
-  if (!pack) { button.textContent = "Bientôt"; button.disabled = true; hint.textContent = ""; return; }
+  if (!pack) { button.textContent = "Bientôt disponible"; button.disabled = true; hint.textContent = ""; return; }
   if (ownerMode) { button.textContent = "Tu as déjà tout (∞)"; button.disabled = true; hint.textContent = "Mode créateur : tes étoiles sont infinies."; return; }
+  if (!pack.link) { button.textContent = "Bientôt disponible"; button.disabled = true; hint.textContent = "Les achats d'étoiles arrivent très bientôt."; return; }
   if (!currentUser) {
     button.textContent = "Crée un compte pour acheter";
     hint.textContent = "Il faut un compte pour savoir à qui donner les étoiles.";
@@ -4470,7 +4471,7 @@ function updatePackAction(pack, button, hint) {
   hint.textContent = "Paiement sécurisé par Stripe : carte, Apple Pay, Google Pay ou PayPal. Demande toujours à un adulte.";
 }
 function buyPack(pack) {
-  if (!pack || ownerMode) { return; }
+  if (!pack || ownerMode || !pack.link) { return; }
   if (!currentUser) { authMode = "signup"; openAccount("shop"); return; }
   openParentGate({ link: pack.link, label: fmt(pack.aura) + " ✨ pour " + pack.price });
 }
@@ -4542,7 +4543,7 @@ function passOf(id) { return PAYMENTS.passes.find(function (p) { return p.id ===
 function activePassId() { return passState.tier && passState.until > Date.now() ? passState.tier : ""; }
 function activePass() { const id = activePassId(); return id ? passOf(id) : null; }
 function hasPass(tier) { return PASS_ORDER.indexOf(activePassId()) >= PASS_ORDER.indexOf(tier); }
-function passTabVisible() { return ownerMode || !!activePassId() || PAYMENTS.passes.some(function (p) { return !!p.link; }); }
+function passTabVisible() { return true; }   // tout le monde voit les Pass (« Bientôt disponible » tant qu'ils ne sont pas branchés)
 function dateFr(ms) { return new Date(ms).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); }
 function goShopTab(tab) {
   const b = document.querySelector('#shopTabs button[data-tab="' + tab + '"]');
@@ -4577,13 +4578,7 @@ function renderPasses(box) {
     b.addEventListener("click", function () { selectItem(pass.id); });
     box.append(b);
   });
-  if (!PAYMENTS.passes.some(function (p) { return !!p.link; })) {
-    const note = document.createElement("p");
-    note.className = "shop-hint";
-    note.style.gridColumn = "1 / -1";
-    note.textContent = "Les Pass ne sont pas encore branchés. Créateur : suis le guide PAIEMENTS.md, puis colle tes liens Stripe dans PAYMENTS.";
-    box.append(note);
-  }
+  if (!PAYMENTS.passes.some(function (p) { return !!p.link; }) && ownerMode) { box.append(soonNote("Les Pass VIP")); }
 }
 function updatePassAction(pass, button, hint) {
   button.disabled = false;
@@ -4595,7 +4590,7 @@ function updatePassAction(pass, button, hint) {
     hint.textContent = "Ton " + passOf(mine).name + " se renouvelle le " + dateFr(passState.until) + ". Tu peux le changer ou l'arrêter quand tu veux.";
     return;
   }
-  if (!pass.link) { button.textContent = "Bientôt"; button.disabled = true; hint.textContent = ""; return; }
+  if (!pass.link) { button.textContent = "Bientôt disponible"; button.disabled = true; hint.textContent = "Les Pass VIP arrivent très bientôt."; return; }
   if (!currentUser) { button.textContent = "Crée un compte pour t'abonner"; hint.textContent = "Il faut un compte pour savoir à qui donner le Pass."; return; }
   button.textContent = "S'abonner · " + pass.price;
   hint.textContent = "Renouvelé chaque mois, arrêtable à tout moment. Paiement sécurisé par Stripe. Demande toujours à un adulte.";
