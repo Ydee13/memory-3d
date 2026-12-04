@@ -230,6 +230,10 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 15px; background: rgba(30, 20, 64, 0.07); overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 #shopTabs button { flex: 1 0 auto; padding: 8px 11px; }
+/* à la souris (ordinateur), on ne peut pas faire glisser : toutes les catégories restent visibles */
+@media (hover: hover) and (pointer: fine) {
+  #shopTabs { flex-wrap: wrap; overflow: visible; }
+}
 .shop-progress { margin: -6px 0 10px !important; font-size: 13px !important; font-weight: 700; opacity: 0.65; }
 .item .rarity { font-size: 10.5px; font-weight: 900; letter-spacing: 0.02em; padding: 1px 7px; border-radius: 999px; }
 .r-base { color: #6B6B80; background: rgba(30, 20, 64, 0.06); }
@@ -4113,6 +4117,13 @@ document.querySelector("#hintBtn").addEventListener("click", function () {
   sfx.ui();
   mascotReact("🤓", 1.2);
 });
+// La molette fait défiler les catégories quand elles dépassent (écran tactile avec souris, etc.)
+document.querySelector("#shopTabs").addEventListener("wheel", function (e) {
+  const bar = this;
+  if (bar.scrollWidth <= bar.clientWidth + 1 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { return; }
+  e.preventDefault();
+  bar.scrollLeft += e.deltaY;
+}, { passive: false });
 document.querySelectorAll("#shopTabs button").forEach(function (b) {
   b.addEventListener("click", function () {
     shopTab = b.dataset.tab;
