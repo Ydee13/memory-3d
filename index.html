@@ -400,8 +400,14 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .name-row .ghost { width: auto; margin: 0; min-height: 48px; padding: 0 18px; }
 .btn.battle-btn { --c: #29E6FF; --edge: #1287A8; width: 100%; margin-top: 10px; }
 #bQuit { display: none; }
-.in-battle #bQuit { display: grid; }
-.in-battle #tools .icon-btn:not(#soundBtn):not(#bQuit) { display: none; }
+.in-battle #tools .icon-btn:not(#soundBtn):not(#bQuit):not(#helpBtn) { display: none; }
+/* Le bouton Menu : toujours là pendant une partie, pour revenir à l'accueil */
+#tools .icon-btn.menu-btn { display: flex; align-items: center; justify-content: center; width: auto; padding: 0 14px 0 11px; gap: 6px; border-radius: 999px;
+  background: var(--accent); color: var(--ink); font: inherit; font-size: 14px; font-weight: 900; }
+#tools #bQuit.menu-btn { display: none; }
+.in-battle:not(.in-versus) #tools #bQuit.menu-btn { display: flex; }      /* battle en ligne : Menu quitte la course */
+.in-battle:not(.in-versus) #tools #helpBtn.menu-btn { display: none; }    /* robot, amis, boss et le reste : Menu met en pause */
+
 .in-battle #hud .stats { visibility: hidden; }
 #battleBar { position: fixed; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; margin: 0 auto; width: min(560px, calc(100% - 24px)); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; padding: 7px; border-radius: 24px; background: rgba(255, 252, 247, 0.94); box-shadow: 0 10px 30px -12px rgba(30, 20, 64, 0.5); font-weight: 900; color: var(--ink); transition: opacity 0.25s; }
 #battleBar[hidden] { display: none; }
@@ -562,8 +568,13 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   #intro, #end, #account, #levels, #ranking, #battle, #parent, #setup, #profile, #gift, #settings, #modes, #bpass { max-height: min(80%, calc(100% - 96px - env(safe-area-inset-top))); }
   #tools .icon-btn { width: min(52px, 11.4vw); height: min(52px, 11.4vw); }
   #tools { max-width: calc(100% - 16px); }
+  #tools .icon-btn.menu-btn { width: auto; height: min(52px, 11.4vw); background: var(--accent); padding: 0 12px 0 10px; }
   .sheet h2 { font-size: 24px; }
   .score-grid b { font-size: 19px; }
+}
+@media (max-width: 374px) {
+  #tools .menu-label { display: none; }
+  #tools .icon-btn.menu-btn { padding: 0; width: min(52px, 11.4vw); }
 }
 /* ----- Petit téléphone : on raccourcit le texte d'accueil pour garder les boutons visibles ----- */
 @media (max-width: 560px) and (max-height: 760px) {
@@ -741,6 +752,7 @@ details.rules { margin-top: 12px; padding: 10px 14px; border-radius: 16px; backg
 details.rules summary { font-weight: 900; cursor: pointer; }
 details.rules p { font-size: 14px; margin: 8px 0 0; }
 .sheet .credits { margin: 14px 0 0; font-size: 13px; text-align: center; }
+.ghost.end-menu { width: 100%; justify-content: center; margin-top: 12px; }
 .credits a { color: inherit; }
 /* Les notifications et le tutoriel */
 #toasts { position: fixed; z-index: 6; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(380px, calc(100% - 24px)); display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
@@ -854,16 +866,14 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
   <span class="mini" id="bMini" aria-hidden="true" title="Le plateau de l'autre"></span>
 </div>
 <div id="tools">
-  <button class="icon-btn" id="bQuit" aria-label="Quitter la battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg></button>
+  <button class="icon-btn menu-btn" id="helpBtn" aria-label="Retour au menu (la partie se met en pause)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6V20h4.4v-5.4h3.6V20h4.4V9.6"/></svg><span class="menu-label">Menu</span></button>
+  <button class="icon-btn menu-btn" id="bQuit" aria-label="Retour au menu (tu quittes la battle)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6V20h4.4v-5.4h3.6V20h4.4V9.6"/></svg><span class="menu-label">Menu</span></button>
   <button class="icon-btn" id="peekBtn" aria-label="Utiliser un coup d'œil" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="badge" id="peekCount">0</span></button>
   <button class="icon-btn" id="hintBtn" aria-label="Utiliser un indice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="badge" id="hintCount">0</span></button>
   <button class="icon-btn" id="rankBtn" aria-label="Classement" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7l-.6-3h-5.8z"/></svg></button>
   <button class="icon-btn" id="shopBtn" aria-label="Boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg></button>
   <button class="icon-btn" id="accountBtn" aria-label="Mon compte" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span class="avatar-mini" id="accountInitial" hidden></span></button>
   <button class="icon-btn" id="soundBtn" aria-label="Couper le son"></button>
-  <button class="icon-btn" id="helpBtn" aria-label="Pause et menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M9 6.5v11M15 6.5v11"/></svg>
-  </button>
 </div>
 
 <section class="sheet hub away" id="intro" aria-label="Accueil">
@@ -921,6 +931,7 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
     <button class="btn" id="replay">Rejouer</button>
     <button class="btn lime" id="switchMode">Tryhard</button>
   </div>
+  <button class="ghost end-menu" id="endMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.8 9.6V20h4.4v-5.4h3.6V20h4.4V9.6"/></svg>Retour au menu</button>
   <div class="duo">
   <button class="ghost" id="endShop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8.5h14l-1.2 11.5H6.2z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>Boutique<span class="coins" id="endWallet">0 ✨</span></button>
   <button class="ghost" id="endRank" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6"/><path d="M12 14v3.5M8.5 20.5h7l-.6-3h-5.8z"/></svg>Classement<span class="coins" id="endRankText"></span></button>
@@ -1891,6 +1902,265 @@ const SHOP = {
       about: "Tes dix prochaines parties rapportent deux fois plus d'aura." },
   ],
 };
+
+// ===== LES OBJETS EN PLUS · fabriqués à partir des listes ci-dessous, pour avoir 200 objets par rayon =====
+// Ne change pas ces listes : les objets déjà achetés en dépendent. Pour avoir plus d'objets, augmente SHOP_SIZE
+// (les 200 premiers restent les mêmes) ou ajoute tes objets à la main dans SHOP.
+const SHOP_SIZE = 200;   // le nombre d'objets voulu dans chaque rayon (sans compter ceux du pass de combat)
+const GEN_COLORS = [
+  ["Cerise", "#D2042D"], ["Tomate", "#FF4B3E"], ["Framboise", "#E3256B"], ["Fuchsia", "#FF2FB4"], ["Rose bonbon", "#FF7EB6"],
+  ["Rose poudré", "#F4B6C8"], ["Saumon", "#FF8C69"], ["Abricot", "#FFB06B"], ["Mandarine", "#FF8A1F"], ["Ambre", "#FFB300"],
+  ["Moutarde", "#D9A400"], ["Citron", "#FFE14A"], ["Vanille", "#FFF1B0"], ["Olive", "#7A8B2A"], ["Kiwi", "#8EE04A"],
+  ["Pomme", "#5FD35F"], ["Émeraude", "#10B26C"], ["Sapin", "#1E6B45"], ["Menthe", "#5FE3C0"], ["Turquoise", "#20C9C9"],
+  ["Lagon", "#2EC5FF"], ["Azur", "#3D9BFF"], ["Saphir", "#2457FF"], ["Cobalt", "#1E3FAE"], ["Marine", "#12286B"],
+  ["Indigo", "#4B2BD9"], ["Lavande", "#B9A3FF"], ["Lilas", "#C89BFF"], ["Violet", "#8E3BFF"], ["Prune", "#6B1F5E"],
+  ["Aubergine", "#4A1840"], ["Bordeaux", "#7A1030"], ["Chocolat", "#5A3422"], ["Caramel", "#C07A3A"], ["Sable", "#E0C48F"],
+  ["Café", "#6F4E37"], ["Gris perle", "#C9CED8"], ["Ardoise", "#4A5568"], ["Anthracite", "#2B2E36"], ["Nuit", "#15132E"],
+  ["Neige", "#EEF3FA"], ["Corail", "#FF6F61"], ["Pêche", "#FFB38A"], ["Pistache", "#A8D86A"], ["Céladon", "#9FD8B8"],
+  ["Glacier", "#A8E6FF"], ["Bleuet", "#6A8DFF"], ["Pervenche", "#9EA7FF"], ["Orchidée", "#DA70D6"], ["Magenta", "#E0119E"],
+  ["Rubis", "#C8105A"], ["Cuivre", "#C26B3A"], ["Bronze", "#A0703C"], ["Or", "#F2B53A"], ["Argent", "#C0C7D6"],
+  ["Jade", "#1F9E7A"], ["Cyan", "#00D1E0"], ["Grenat", "#8B1E3F"], ["Ocre", "#CC7722"], ["Charbon", "#1E1E24"],
+];
+// Les finitions : le mot du nom, et combien elles coûtent par rapport au holo
+const GEN_FINISHES = [
+  ["holo", "holo", 1], ["metal", "métal", 1.6], ["neon", "néon", 1.6], ["glitter", "paillettes", 1.5], ["pearl", "nacre", 1.8],
+  ["marble", "marbre", 1.5], ["galaxy", "galaxie", 2.1], ["lava", "lave", 2.4], ["ice", "glace", 1.4], ["plasma", "plasma", 3],
+  ["carbon", "carbone", 1.4], ["camo", "camo", 1.1], ["wood", "bois", 1.1], ["pixel", "pixel", 1.1], ["tiger", "tigre", 1.6],
+];
+const GEN_PATTERNS = [
+  ["", ""], ["pois", "Pois"], ["rayures", "Rayures"], ["coeurs", "Cœurs"], ["etoiles", "Étoiles"], ["losanges", "Losanges"],
+  ["vagues", "Vagues"], ["nuages", "Nuages"], ["ecossais", "Écossais"], ["hexagones", "Hexagones"], ["damier", "Damier"],
+  ["zebre", "Zèbre"], ["confettis", "Confettis"], ["eclairs", "Éclairs"], ["grille", "Grille"],
+];
+// Les teintes et les tons des tables
+const GEN_HUES = [["Rouge", 0], ["Corail", 12], ["Orange", 28], ["Abricot", 36], ["Jaune", 50], ["Citron", 60], ["Pistache", 85], ["Vert", 120],
+  ["Émeraude", 150], ["Menthe", 162], ["Turquoise", 176], ["Cyan", 188], ["Ciel", 202], ["Bleu", 218], ["Saphir", 230], ["Indigo", 248],
+  ["Violet", 268], ["Lilas", 282], ["Magenta", 305], ["Rose", 330]];
+const GEN_TONES = [["givré", 40, 95, 400], ["pastel", 70, 90, 400], ["doux", 55, 84, 500], ["clair", 65, 76, 600], ["brume", 18, 80, 600],
+  ["lumineux", 80, 66, 900], ["profond", 55, 40, 1200], ["sombre", 45, 28, 1400], ["nuit", 40, 17, 1600]];
+// Les mascottes en plus : l'emoji et son nom
+const GEN_MASCOTS = [
+  ["😀", "Grand sourire"], ["😁", "Tout sourire"], ["😂", "Mort de rire"], ["🤣", "Plié de rire"], ["😅", "Ouf"], ["😉", "Clin d'œil"],
+  ["😊", "Rougissant"], ["😇", "Petit ange"], ["🙂", "Tranquille"], ["🙃", "À l'envers"], ["😋", "Miam"], ["😛", "Langue tirée"],
+  ["😜", "Farceur"], ["🤪", "Zinzin"], ["😝", "Grimace"], ["🤑", "Riche"], ["🤗", "Câlin"], ["🤭", "Oups"], ["🤫", "Chut"],
+  ["🤔", "Penseur"], ["🤐", "Bouche cousue"], ["🤨", "Sceptique"], ["😐", "Neutre"], ["😏", "Malin"], ["😒", "Blasé"],
+  ["🙄", "Yeux au ciel"], ["😬", "Gêné"], ["😌", "Zen"], ["😴", "Dormeur"], ["🤤", "Baveux"], ["😷", "Masqué"], ["🤒", "Fiévreux"],
+  ["🤕", "Bandage"], ["🤢", "Nauséeux"], ["🤧", "Atchoum"], ["🥵", "Bouillant"], ["🥴", "Étourdi"], ["😵", "KO"], ["🤯", "Explosé"],
+  ["🧐", "Monocle"], ["😕", "Perplexe"], ["😮", "Bouche bée"], ["😲", "Stupéfait"], ["😳", "Tout rouge"], ["🥺", "Yeux doux"],
+  ["😨", "Effrayé"], ["😰", "Inquiet"], ["😢", "Petite larme"], ["😭", "Pleurnichard"], ["😱", "Terrifié"], ["😤", "Fumant"],
+  ["😡", "Furieux"], ["😸", "Chat rieur"], ["😹", "Chat mort de rire"], ["😻", "Chat amoureux"], ["😼", "Chat malin"],
+  ["😽", "Chat bisou"], ["🙀", "Chat effrayé"], ["😿", "Chat triste"], ["😾", "Chat grognon"], ["🙉", "Singe sourd"],
+  ["🙊", "Singe muet"], ["🐁", "Souriceau"], ["🐀", "Rat"], ["🐈", "Matou"], ["🐕", "Toutou"], ["🐩", "Caniche"], ["🐅", "Tigre du Bengale"],
+  ["🐃", "Buffle"], ["🐂", "Taureau"], ["🐄", "Vache laitière"], ["🐖", "Porcelet"], ["🐏", "Bélier"], ["🐑", "Mouton"], ["🦙", "Lama"],
+  ["🐫", "Dromadaire"], ["🕊️", "Colombe"], ["🐦", "Oiseau bleu"], ["🐤", "Poussin jaune"], ["🐣", "Bébé poussin"], ["🐋", "Baleine bleue"],
+  ["🐟", "Poisson"], ["🐠", "Poisson tropical"], ["🐡", "Poisson-globe"], ["🦑", "Calamar"], ["🦐", "Crevette"], ["🦞", "Homard"],
+  ["🐜", "Fourmi"], ["🦗", "Grillon"], ["🦠", "Microbe"], ["🍎", "Pomme"], ["🍌", "Banane"], ["🍉", "Pastèque"], ["🍓", "Fraise"],
+];
+// Les pluies de la fin de partie : l'emoji et le nom au pluriel
+const GEN_RAINS = [
+  ["🍕", "pizzas"], ["🍔", "burgers"], ["🍟", "frites"], ["🌭", "hot-dogs"], ["🍪", "cookies"], ["🧁", "cupcakes"], ["🍰", "gâteaux"],
+  ["🍩", "donuts"], ["🍦", "glaces"], ["🍭", "sucettes"], ["🍫", "chocolats"], ["🥐", "croissants"], ["🧇", "gaufres"], ["🥞", "crêpes"],
+  ["🍿", "pop-corn"], ["🍎", "pommes"], ["🍌", "bananes"], ["🍉", "pastèques"], ["🍓", "fraises"], ["🍒", "cerises"], ["🍍", "ananas"],
+  ["🥝", "kiwis"], ["🥥", "noix de coco"], ["🍋", "citrons"], ["🍊", "oranges"], ["🍇", "raisins"], ["🍑", "pêches"], ["🥕", "carottes"],
+  ["🌽", "maïs"], ["🥦", "brocolis"], ["🍄", "champignons"], ["🧀", "fromages"], ["🥨", "bretzels"], ["🐶", "chiots"], ["🐱", "chatons"],
+  ["🐰", "lapins"], ["🐼", "pandas"], ["🐨", "koalas"], ["🦊", "renards"], ["🐸", "grenouilles"], ["🐵", "singes"], ["🐧", "pingouins"],
+  ["🐥", "poussins"], ["🦄", "licornes"], ["🐝", "abeilles"], ["🐞", "coccinelles"], ["🦋", "papillons"], ["🐢", "tortues"], ["🐙", "pieuvres"],
+  ["🐠", "poissons"], ["🐬", "dauphins"], ["🐳", "baleines"], ["🦈", "requins"], ["🦀", "crabes"], ["🦖", "dinosaures"], ["🐉", "dragons"],
+  ["🦁", "lions"], ["🐯", "tigres"], ["🐮", "vaches"], ["🐷", "cochons"], ["🐔", "poules"], ["🦆", "canards"], ["🦉", "hiboux"], ["🦜", "perroquets"],
+  ["🦩", "flamants"], ["🐌", "escargots"], ["⚽", "ballons de foot"], ["🏀", "ballons de basket"], ["🏈", "ballons de rugby"], ["🎾", "balles de tennis"],
+  ["🏐", "ballons de volley"], ["🎱", "boules de billard"], ["🏓", "raquettes"], ["🥊", "gants de boxe"], ["🏆", "trophées"], ["🥇", "médailles d'or"],
+  ["🎯", "cibles"], ["🎮", "manettes"], ["🕹️", "joysticks"], ["🎲", "dés"], ["🧩", "puzzles"], ["🧸", "nounours"], ["🪀", "yo-yo"], ["🪁", "cerfs-volants"],
+  ["🎈", "ballons"], ["🎁", "cadeaux"], ["🎀", "rubans"], ["🎂", "anniversaires"], ["🎵", "notes"], ["🎸", "guitares"], ["🎹", "pianos"], ["🥁", "tambours"],
+  ["🎺", "trompettes"], ["🎻", "violons"], ["🎤", "micros"], ["🎧", "casques"], ["📻", "radios"], ["🚗", "voitures"], ["🚕", "taxis"], ["🚌", "bus"],
+  ["🚓", "voitures de police"], ["🚒", "camions de pompiers"], ["🚜", "tracteurs"], ["🏎️", "bolides"], ["🚲", "vélos"], ["🛴", "trottinettes"],
+  ["🚂", "trains"], ["✈️", "avions"], ["🚁", "hélicoptères"], ["🚀", "fusées"], ["🛸", "soucoupes"], ["⛵", "voiliers"], ["⚓", "ancres"],
+  ["🌍", "planètes"], ["🌙", "lunes"], ["☀️", "soleils"], ["⭐", "étoiles"], ["☄️", "comètes"], ["🌈", "arcs-en-ciel"], ["☁️", "nuages"],
+  ["⚡", "éclairs"], ["❄️", "flocons"], ["💧", "gouttes"], ["🌊", "vagues"], ["🌸", "fleurs"], ["🌻", "tournesols"], ["🌹", "roses"],
+  ["🌷", "tulipes"], ["🍀", "trèfles"], ["🍁", "feuilles d'érable"], ["🍂", "feuilles mortes"], ["🌵", "cactus"], ["🌴", "palmiers"],
+  ["🌲", "sapins"], ["🍃", "feuilles"], ["🐚", "coquillages"], ["💎", "diamants bleus"], ["💍", "bagues"], ["👑", "couronnes dorées"],
+  ["💰", "sacs d'or"], ["🔑", "clés"], ["🗝️", "vieilles clés"], ["🔔", "cloches"], ["💡", "ampoules"], ["🔮", "boules de cristal"],
+  ["🧲", "aimants"], ["📚", "livres"], ["✏️", "crayons"], ["🖍️", "craies"], ["🎨", "palettes"], ["✂️", "ciseaux"], ["📎", "trombones"],
+  ["⏰", "réveils"], ["⌛", "sabliers"], ["📦", "cartons"], ["✉️", "lettres"], ["💌", "lettres d'amour"], ["❤️", "cœurs rouges"],
+  ["💙", "cœurs bleus"], ["💚", "cœurs verts"], ["💛", "cœurs jaunes"], ["💜", "cœurs violets"], ["🧡", "cœurs orange"], ["🖤", "cœurs noirs"],
+  ["😀", "sourires"], ["😂", "fous rires"], ["😎", "lunettes de soleil"], ["🤩", "stars"], ["🥳", "fêtards"], ["😍", "amoureux"], ["🤪", "zinzins"],
+  ["👻", "fantômes"], ["👽", "aliens"], ["🤖", "robots"], ["👾", "monstres"], ["💀", "crânes"], ["🎃", "citrouilles"], ["🦇", "chauves-souris"],
+  ["🕷️", "araignées"], ["🧙", "sorciers"], ["🧚", "fées"], ["🧜‍♀️", "sirènes"], ["🥷", "ninjas"], ["🦸", "super-héros"], ["🤠", "cowboys"],
+];
+// Les palettes des pluies (une par pluie, à tour de rôle)
+const GEN_PALETTES = [
+  ["#FF5A5F", "#FFB020", "#FFE14A", "#FFFFFF"], ["#2EC5FF", "#8FD8FF", "#7B5CFF", "#FFFFFF"], ["#FFB3D9", "#D9B3FF", "#B3E5FF", "#FFF0A8"],
+  ["#3DFF6E", "#FF3FD8", "#29E6FF", "#FFE14A"], ["#F2B53A", "#FFF1B0", "#C8902A", "#FFFFFF"], ["#1F9E7A", "#5FE37A", "#C8834A", "#FFE14A"],
+  ["#E0115F", "#7A2FE8", "#29E6FF", "#FFFFFF"], ["#FF8A1F", "#FFD24A", "#E0115F", "#FFF1B0"],
+];
+// Les sons : des familles (avec leurs réglages de base) et des façons de les jouer
+const GEN_SOUNDS = [
+  ["Piano", "🎹", { wave: "triangle", pitch: 1, decay: 1.8, chord: 2 }], ["Harpe", "🎶", { wave: "triangle", pitch: 1.5, decay: 2, echo: 0.12 }],
+  ["Flûte", "🎵", { wave: "sine", pitch: 1.5, vibrato: 5, depth: 0.012 }], ["Xylophone", "🎼", { wave: "sine", pitch: 2, decay: 0.6 }],
+  ["Cloche", "🔔", { wave: "sine", pitch: 2, decay: 1.8, chord: 2.4 }], ["Carillon", "🎐", { wave: "triangle", pitch: 2.5, echo: 0.1 }],
+  ["Gong", "🔊", { wave: "sine", pitch: 0.5, decay: 2.5, chord: 1.5 }], ["Tambour", "🥁", { wave: "triangle", pitch: 0.45, decay: 0.5 }],
+  ["Basse", "🎸", { wave: "sawtooth", pitch: 0.5, decay: 0.9 }], ["Synthé", "🎛️", { wave: "sawtooth", pitch: 1, chord: 1.5 }],
+  ["Borne d'arcade", "🕹️", { wave: "square", pitch: 1.5, decay: 0.5 }], ["Console 8-bit", "👾", { wave: "square", pitch: 1 }],
+  ["Rayon laser", "⚡", { wave: "sawtooth", pitch: 2.5, decay: 0.4 }], ["Androïde", "🤖", { wave: "square", pitch: 0.9, vibrato: 25, depth: 0.08 }],
+  ["Soucoupe", "🛸", { wave: "sine", pitch: 1.2, vibrato: 6, depth: 0.08 }], ["Revenant", "👻", { wave: "sine", pitch: 0.9, vibrato: 4, depth: 0.05, echo: 0.2 }],
+  ["Bulle", "🔵", { wave: "sine", pitch: 1.8, decay: 0.3 }], ["Goutte", "💧", { wave: "sine", pitch: 2.4, decay: 0.25 }],
+  ["Sifflet", "📯", { wave: "sine", pitch: 3, decay: 0.8, vibrato: 7, depth: 0.02 }], ["Trompette", "🎺", { wave: "sawtooth", pitch: 1, decay: 1.1, chord: 1.25 }],
+  ["Grand orgue", "⛪", { wave: "sine", pitch: 1, decay: 1.6, chord: 1.5 }], ["Guitare", "🎸", { wave: "triangle", pitch: 0.8, decay: 1.4, chord: 1.5 }],
+];
+const GEN_SOUND_WAYS = [
+  ["mini", { pitch: 1.5 }, 900], ["XXL", { pitch: 0.4, decay: 1.6 }, 1400], ["des profondeurs", { pitch: 0.6 }, 1100], ["en douceur", { volume: 0.6, decay: 1.3 }, 800],
+  ["turbo", { decay: 0.55, pitch: 1.15 }, 1000], ["en écho", { echo: 0.18 }, 1600], ["en accord", { chord: 1.5 }, 1500], ["qui tremble", { vibrato: 6, depth: 0.04 }, 1300],
+];
+// Les titres : un héros et une façon de le dire (les mots ne changent pas au féminin)
+const GEN_HEROES = [["Ninja", "🥷"], ["Pirate", "⚓"], ["Sorcier", "🧙"], ["Robot", "🤖"], ["Dragon", "🐉"], ["Licorne", "🦄"], ["Astronaute", "🚀"],
+  ["Chevalier", "⚔️"], ["Samouraï", "🗡️"], ["Viking", "🛡️"], ["Super-héros", "🦸"], ["Détective", "🕵️"], ["Magicien", "🎩"], ["Champion", "🏆"],
+  ["Génie", "🧞"], ["Loup", "🐺"], ["Requin", "🦈"]];
+const GEN_EPITHETS = [["en herbe", 500], ["mystique", 1200], ["cosmique", 1800], ["de l'ombre", 2200], ["des étoiles", 2600], ["suprême", 3200], ["légendaire", 3800], ["ultime", 4500]];
+// Les familles d'emojis (avec un nom court) : chaque nouveau thème mélange deux familles (12 dessins de chacune)
+const GEN_FAMILIES = [
+  ["Ferme", "#FFE7B8", ["🐮", "🐷", "🐔", "🐴", "🐑", "🐐", "🦆", "🐓", "🐰", "🐱", "🐶", "🦃", "🐄", "🐖", "🐏", "🐎"]],
+  ["Savane", "#DFF5C8", ["🦁", "🐯", "🐻", "🐼", "🦊", "🐺", "🦝", "🦓", "🦒", "🐘", "🦏", "🦛", "🐒", "🦘", "🐨", "🦌"]],
+  ["Océan", "#CDEBFF", ["🐳", "🐬", "🐟", "🐠", "🐡", "🦈", "🐙", "🦑", "🦐", "🦞", "🦀", "🐚", "🐢", "🐋", "🦦", "🧜‍♀️"]],
+  ["Ailes", "#FFF1B3", ["🐦", "🦉", "🦅", "🦆", "🦢", "🦜", "🦩", "🐧", "🐤", "🦚", "🐝", "🐞", "🦋", "🐛", "🐌", "🐜"]],
+  ["Fruits", "#FFE0D0", ["🍎", "🍐", "🍊", "🍋", "🍌", "🍉", "🍇", "🍓", "🍈", "🍒", "🍑", "🥭", "🍍", "🥥", "🥝", "🍅"]],
+  ["Potager", "#D4F5E2", ["🥕", "🌽", "🥦", "🥬", "🥒", "🌶️", "🍆", "🥔", "🧄", "🧅", "🍄", "🥑", "🥜", "🌰"]],
+  ["Fast-food", "#FFE7B8", ["🍕", "🍔", "🍟", "🌭", "🌮", "🌯", "🥪", "🍗", "🍖", "🥓", "🍳", "🧇", "🥞", "🥐", "🥨", "🍿"]],
+  ["Desserts", "#FFD6EA", ["🍦", "🍧", "🍨", "🍩", "🍪", "🎂", "🍰", "🧁", "🥧", "🍫", "🍬", "🍭", "🍮", "🍯", "🍡", "🥮"]],
+  ["Sport", "#D6E8FF", ["⚽", "🏀", "🏈", "⚾", "🎾", "🏐", "🏉", "🎱", "🏓", "🏸", "🏒", "🏑", "🥊", "🥋", "⛳", "🏹"]],
+  ["Musique", "#E8DAFF", ["🎸", "🎹", "🥁", "🎺", "🎷", "🎻", "🎤", "🎧", "📻", "🎼", "🎵", "🎶", "🔔", "📯", "💿", "🪕"]],
+  ["Véhicules", "#E4E7EE", ["🚗", "🚕", "🚌", "🚓", "🚑", "🚒", "🚜", "🏎️", "🏍️", "🚲", "🛴", "🚂", "🚁", "✈️", "🚀", "⛵"]],
+  ["Météo", "#D0F0FF", ["☀️", "🌙", "⭐", "🌟", "☄️", "🪐", "🌍", "🌈", "☁️", "⛅", "🌧️", "⛈️", "❄️", "🌪️", "🌊", "🔥"]],
+  ["Jardin", "#E2F7D2", ["🌸", "🌻", "🌹", "🌷", "🌼", "🌺", "🍀", "🌿", "🌵", "🌴", "🌲", "🍁", "🍂", "🌾", "🌱", "🍃"]],
+  ["Visages", "#FFF1A8", ["😀", "😂", "😍", "😎", "🤓", "🥳", "😴", "🤯", "😱", "🥶", "🥵", "🤠", "😈", "🤪", "😇", "😭"]],
+  ["Fête", "#FFE3EE", ["🎈", "🎉", "🎊", "🎁", "🎀", "🎂", "🧸", "🎲", "🧩", "🎯", "🎮", "🕹️", "🪀", "🪁", "🎨", "🎭"]],
+  ["Maison", "#F2E8DA", ["🏠", "🛋️", "🛏️", "🚪", "🪑", "💡", "🔑", "🧹", "🧺", "🧼", "🛁", "🚿", "📺", "⏰", "☎️", "📦"]],
+  ["École", "#DCD3FF", ["📚", "✏️", "📏", "📐", "✂️", "📎", "🧮", "🔬", "🔭", "🧪", "🧲", "🎒", "🖍️", "💻", "🧠", "📖"]],
+  ["Mode", "#FFD9E8", ["👕", "👖", "👗", "👔", "🧥", "👚", "🩳", "🧦", "🧤", "🧣", "👒", "🎩", "🧢", "👟", "👠", "👢"]],
+  ["Magie", "#E0D4FF", ["👻", "👽", "👾", "🤖", "🎃", "💀", "🧙", "🧛", "🧟", "🧞", "🧚", "🦄", "🐉", "🔮", "👹", "👺"]],
+  ["Trésors", "#FFF1B3", ["💎", "💍", "👑", "💰", "💸", "🏆", "🥇", "🥈", "🥉", "🎖️", "🏅", "🗝️", "⌚", "🕶️", "💄"]],
+  ["Couleurs", "#F4F4F8", ["❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "🤎", "🔴", "🟠", "🟡", "🟢", "🔵", "🟣", "🟤"]],
+  ["Voyage", "#D0F0FF", ["🏰", "🏯", "🗼", "🗽", "🗿", "⛪", "🕌", "🏟️", "🎡", "🎢", "⛲", "⛺", "🏖️", "🏜️", "🏝️", "🌋"]],
+  ["Cuisine", "#FFE7D0", ["🥛", "☕", "🍵", "🧃", "🥤", "🧂", "🥄", "🍴", "🥢", "🥫", "🍲", "🥘", "🍜", "🍝", "🍣", "🍱"]],
+  ["Jeux", "#E4E7EE", ["♠️", "♥️", "♦️", "♣️", "🃏", "🀄", "🎴", "🎲", "♟️", "🎯", "🎱", "🎳", "🏁", "🚩", "🔢", "🔤"]],
+  ["Chats", "#FFE7B8", ["😺", "😸", "😹", "😻", "😼", "😽", "🙀", "😿", "😾", "🙈", "🙉", "🙊", "🐵", "🐒", "🦍", "🦧"]],
+  ["Lune", "#D6DCF5", ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘", "🌙", "🌚", "🌛", "🌜", "🌝", "🌞", "⭐", "✨"]],
+  ["Navigation", "#CDEBFF", ["🛶", "⛵", "🚤", "🛳️", "⛴️", "🚢", "⚓", "🛩️", "✈️", "🚁", "🛸", "🪂", "🎈", "🚡", "🚠", "🚀"]],
+  ["Chiffres", "#F4F4F8", ["0️⃣", "1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟", "💯", "➕", "➖", "✖️", "➗"]],
+  ["Mains", "#FFE0C8", ["👍", "👎", "👌", "✌️", "🤞", "🤟", "🤘", "🤙", "👋", "🖐️", "✋", "👊", "✊", "👏", "🙌", "🙏"]],
+];
+// Les bonus en plus : des quantités pour chaque bonus, et des packs mélangés
+const GEN_BONUS_UNIT = { peeks: 300, hints: 270, shields: 400, boosts: 1500 };
+
+// ----- la fabrique : on complète chaque rayon jusqu'à SHOP_SIZE objets -----
+(function () {
+  const slug = function (t) { return t.replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); };
+  const round100 = function (n) { return Math.max(100, Math.round(n / 100) * 100); };
+  const add = function (rayon, item) {
+    const list = SHOP[rayon];
+    if (list.length >= SHOP_SIZE) { return false; }
+    if (list.some(function (it) { return it.id === item.id || it.name === item.name; })) { return false; }
+    list.push(item);
+    return true;
+  };
+  const hsl = function (h, s, l) {
+    s /= 100; l /= 100;
+    const k = function (n) { return (n + h / 30) % 12; }, a = s * Math.min(l, 1 - l);
+    const f = function (n) { return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); };
+    return "#" + [f(0), f(8), f(4)].map(function (x) { return Math.round(x * 255).toString(16).padStart(2, "0"); }).join("").toUpperCase();
+  };
+  const lum = function (hex) { const n = parseInt(hex.slice(1), 16); return (0.3 * (n >> 16) + 0.59 * (n >> 8 & 255) + 0.11 * (n & 255)) / 255; };
+  // les cartes : une couleur et une finition
+  for (let k = 0; SHOP.cartes.length < SHOP_SIZE && k < GEN_COLORS.length * GEN_FINISHES.length; k++) {
+    const c = GEN_COLORS[k % GEN_COLORS.length], f = GEN_FINISHES[(k * 7 + Math.floor(k / GEN_COLORS.length)) % GEN_FINISHES.length];
+    if (SHOP.cartes.some(function (it) { return it.color === c[1] && it.finish === f[0]; })) { continue; }
+    add("cartes", { id: "c_" + slug(c[0] + " " + f[1]), name: c[0] + " " + f[1], price: round100(650 * f[2] + (k % 9) * 120), color: c[1], finish: f[0] });
+  }
+  // les tapis : une couleur pas trop claire, uni ou avec un motif
+  const matColors = GEN_COLORS.filter(function (c) { return lum(c[1]) < 0.72; });
+  for (let k = 0; SHOP.tapis.length < SHOP_SIZE && k < matColors.length * GEN_PATTERNS.length; k++) {
+    const c = matColors[k % matColors.length], p = GEN_PATTERNS[(k * 4 + Math.floor(k / matColors.length)) % GEN_PATTERNS.length];
+    const name = p[0] ? p[1] + " " + c[0].toLowerCase() : "Tapis " + c[0].toLowerCase();
+    const item = { id: "t_" + slug(name), name: name, price: round100((p[0] ? 1500 : 700) + (k % 8) * 220), color: c[1] };
+    if (p[0]) { item.pattern = p[0]; }
+    add("tapis", item);
+  }
+  // les tables : une teinte et un ton
+  for (let k = 0; SHOP.tables.length < SHOP_SIZE && k < GEN_HUES.length * GEN_TONES.length; k++) {
+    const hu = GEN_HUES[k % GEN_HUES.length], to = GEN_TONES[Math.floor(k / GEN_HUES.length)];
+    add("tables", { id: "f_" + slug(hu[0] + " " + to[0]), name: hu[0] + " " + to[0], price: round100(to[3] + (k % 5) * 60), color: hsl(hu[1], to[1], to[2]) });
+  }
+  // les mascottes
+  GEN_MASCOTS.forEach(function (m, k) {
+    if (SHOP.mascottes.some(function (it) { return it.emoji === m[0]; })) { return; }
+    add("mascottes", { id: "m_" + slug(m[1]), name: m[1], price: round100(400 + (k % 12) * 180), emoji: m[0] });
+  });
+  // les pluies de fin de partie
+  GEN_RAINS.forEach(function (r, k) {
+    const name = "Pluie " + (/^(?!hibou)[aeiouéèêàâîôûœh]/i.test(r[1]) ? "d'" : "de ") + r[1];
+    add("effets", { id: "e_" + slug(r[1]), name: name, price: round100(1000 + (k % 10) * 250), palette: GEN_PALETTES[k % GEN_PALETTES.length], emojis: [r[0]] });
+  });
+  // les sons : chaque famille, jouée de 8 façons
+  GEN_SOUNDS.forEach(function (fam) {
+    GEN_SOUND_WAYS.forEach(function (way) {
+      const p = Object.assign({}, fam[2]);
+      Object.keys(way[1]).forEach(function (key) {
+        if (key === "pitch" || key === "decay") { p[key] = Math.round(Math.min(3, Math.max(0.35, (p[key] || 1) * way[1][key])) * 100) / 100; } else { p[key] = way[1][key]; }
+      });
+      add("sons", Object.assign({ id: "s_" + slug(fam[0] + " " + way[0]), name: fam[0] + " " + way[0], price: way[2], icon: fam[1] }, p));
+    });
+  });
+  // les titres
+  GEN_HEROES.forEach(function (hero) {
+    GEN_EPITHETS.forEach(function (ep) {
+      const title = hero[0] + " " + ep[0] + " " + hero[1];
+      if (title.length > 28) { return; }
+      add("titres", { id: "r_" + slug(hero[0] + " " + ep[0]), name: hero[0] + " " + ep[0], price: ep[1], icon: hero[1], title: title });
+    });
+  });
+  // les bonus : des quantités, puis des packs mélangés
+  const labels = { peeks: ["Coup d'œil", "coups d'œil"], hints: ["Indice", "indices"], shields: ["Bouclier", "boucliers"], boosts: ["Aura x2", "parties à aura x2"] };
+  const icons = { peeks: "👀", hints: "💡", shields: "🛡️", boosts: "⚡" };
+  const bonusPrice = function (pack) {
+    let total = 0, n = 0;
+    Object.keys(GEN_BONUS_UNIT).forEach(function (key) { if (pack[key]) { total += pack[key] * GEN_BONUS_UNIT[key]; n += pack[key]; } });
+    return round100(total * (1 - Math.min(0.4, 0.06 * Math.log2(n + 1))));
+  };
+  const singles = [1, 2, 4, 5, 6, 7, 8, 9, 12, 15, 18, 20, 30, 35, 40, 50, 60, 75, 80, 100, 120, 150, 200, 250, 300];
+  ["peeks", "hints", "shields"].forEach(function (key) {
+    singles.forEach(function (q) {
+      const pack = {}; pack[key] = q;
+      add("bonus", Object.assign({ id: "b_" + key + "_" + q, name: labels[key][0] + " x" + q, price: bonusPrice(pack), icon: icons[key], about: q + " " + (q > 1 ? labels[key][1] : labels[key][0].toLowerCase()) + "." }, pack));
+    });
+  });
+  [2, 4, 5, 6, 7, 8, 12, 15, 20, 25, 30, 40, 50].forEach(function (q) {
+    add("bonus", { id: "b_boosts_" + q, name: "Aura x2 (" + q + " parties)", price: bonusPrice({ boosts: q }), icon: "⚡", boosts: q, about: "Tes " + q + " prochaines parties rapportent deux fois plus d'aura." });
+  });
+  const duos = [["peeks", "hints", "Duo œil et indice"], ["hints", "shields", "Duo indice et bouclier"], ["peeks", "shields", "Duo œil et bouclier"]];
+  for (let q = 1; SHOP.bonus.length < SHOP_SIZE && q <= 30; q++) {
+    const trio = { peeks: q, hints: q, shields: q };
+    add("bonus", Object.assign({ id: "b_trio_" + q, name: "Pack trio x" + q, price: bonusPrice(trio), icon: "🎒", about: q + " coups d'œil, " + q + " indices et " + q + " boucliers." }, trio));
+    const full = { peeks: q, hints: q, shields: q, boosts: Math.max(1, Math.round(q / 3)) };
+    add("bonus", Object.assign({ id: "b_full_" + q, name: "Pack complet x" + q, price: bonusPrice(full), icon: "🎁", about: q + " de chaque bonus et " + full.boosts + " partie" + (full.boosts > 1 ? "s" : "") + " à aura x2." }, full));
+    duos.forEach(function (d) {
+      const pack = {}; pack[d[0]] = q; pack[d[1]] = q;
+      add("bonus", Object.assign({ id: "b_" + d[0] + "_" + d[1] + "_" + q, name: d[2] + " x" + q, price: bonusPrice(pack), icon: icons[d[0]], about: q + " " + labels[d[0]][1] + " et " + q + " " + labels[d[1]][1] + "." }, pack));
+    });
+  }
+  // les thèmes : deux familles mélangées, 12 dessins de chacune (24 tous différents)
+  const nf = GEN_FAMILIES.length;
+  for (let d = 1; SHOP.themes.length < SHOP_SIZE && d < nf; d++) {
+    for (let i = 0; SHOP.themes.length < SHOP_SIZE && i < nf; i++) {
+      const j = (i + d) % nf;
+      if (d > nf / 2 || (d === nf / 2 && i > j)) { continue; }
+      const A = GEN_FAMILIES[i], B = GEN_FAMILIES[j];
+      const syms = [];
+      [A[2], B[2]].forEach(function (list) { let n = 0; list.forEach(function (e) { if (n < 12 && syms.indexOf(e) < 0) { syms.push(e); n++; } }); });
+      A[2].concat(B[2]).forEach(function (e) { if (syms.length < 24 && syms.indexOf(e) < 0) { syms.push(e); } });
+      if (syms.length < 24) { continue; }
+      const name = A[0] + " et " + B[0].charAt(0).toLowerCase() + B[0].slice(1);
+      add("themes", { id: "h_" + slug(A[0] + " " + B[0]), name: name, price: round100(1200 + ((i + j) % 9) * 200), bg: "linear-gradient(135deg, " + A[1] + ", " + B[1] + ")", symbols: syms });
+    }
+  }
+})();
 
 // ===== LE PASS DE COMBAT · une saison par mois, 30 paliers =====
 // On gagne de l'XP en jouant : chaque palier débloque une récompense gratuite (parfois) et une récompense Premium.
@@ -5088,6 +5358,13 @@ document.querySelector("#chillBtn").addEventListener("click", function () {
 });
 document.querySelector("#tryhardBtn").addEventListener("click", function () { audioReady(); openLevels("intro"); });
 document.querySelector("#replay").addEventListener("click", function () { audioReady(); sfx.ui(); replayRound(); });
+document.querySelector("#endMenu").addEventListener("click", function () {
+  audioReady();
+  sfx.ui();
+  endVersus();
+  endBoss();
+  showScreen("intro");
+});
 document.querySelector("#switchMode").addEventListener("click", function () {
   audioReady();
   const go = this.dataset.go;
@@ -5585,11 +5862,11 @@ function renderShop() {
   });
   updateShopAction();
 }
-// L'ordre dans la boutique : le premier (gratuit), puis du moins cher au plus cher, et les objets VIP à la fin
+// L'ordre dans la boutique : le premier (s'il est gratuit), puis du moins cher au plus cher, et les objets VIP à la fin
 function shopSorted(rayon) {
   const month = seasonNow().month;
   return SHOP[rayon].map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
-    const key = function (x) { return x.i === 0 ? -1 : x.item.season ? 3e9 + x.i : x.item.premium ? 2e9 + x.i : x.item.vip ? 1e9 + x.i : x.item.price; };
+    const key = function (x) { return x.i === 0 && x.item.price === 0 ? -1 : x.item.season ? 3e9 + x.i : x.item.premium ? 2e9 + x.i : x.item.vip ? 1e9 + x.i : x.item.price; };
     const ka = key(a), kb = key(b);
     return ka - kb || a.i - b.i;
   }).map(function (x) { return x.item; }).filter(function (item) {

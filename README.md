@@ -42,15 +42,15 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 - **Succès** : 60 défis pour toujours, chacun rapporte de l'aura.
 - **Cadeau du jour** : 7 jours de cadeaux de plus en plus gros (si on rate un jour, ça recommence).
 - **Statistiques** : parties, victoires, paires, meilleur combo, record de survie, robots battus…
-- **Pause** : le bouton ⏸ met la partie en pause, « Reprendre la partie » la relance.
+- **Menu** : le bouton 🏠 Menu, en haut (ou en bas sur téléphone), ramène à l'accueil dans tous les modes. La partie est mise en pause, « Reprendre la partie » la relance. En fin de partie, « Retour au menu » fait pareil. Pendant une battle en ligne, Menu quitte la course (en touchant deux fois).
 - **Réglages** : sons, musique (fabriquée par le navigateur), vibrations, animations douces, tutoriel, règles.
 
 ### La boutique (avec l'aura gagnée en jouant)
 
-- Plus de 400 objets, du commun au mythique.
+- 200 objets dans chaque rayon (cartes, thèmes, tapis, tables, mascottes, effets, sons, titres, bonus) : 1 800 objets, du commun au mythique, plus ceux du pass de combat.
 - Dos de cartes en 16 finitions : holo, métal, galaxie, néon, marbre, carbone, arc-en-ciel, paillettes, lave, glace, camouflage, bois, plasma, pixel, nacre et tigre.
-- Thèmes de cartes : les dessins changent (animaux, Noël, espace, desserts, sport, Halloween, méga mix…).
-- Tapis à 14 motifs, tables, plus de 100 mascottes, effets de victoire, sons, titres et bonus.
+- Thèmes de cartes : les dessins changent (animaux, Noël, espace, desserts, sport, Halloween, méga mix…), et des thèmes qui mélangent deux familles (ferme et océan, chiffres et mains, magie et trésors…).
+- Tapis à 14 motifs, tables de toutes les couleurs, 200 mascottes, pluies de fin de partie, sons (piano, harpe, gong, laser…), titres et packs de bonus.
 - Chaque jour, trois promos (-50 %, -40 % et -30 %), les mêmes pour tout le monde.
 
 ### Le Magasin (avec du vrai argent, toujours avec un adulte)
@@ -97,7 +97,8 @@ Tout est dans `index.html`, en haut du code :
 - `WORLDS` et `LEVELS` : les mondes et les niveaux tryhard (paires, chrono, coups, mélange, plateau qui tourne, flash).
 - `ROBOT`, `SURVIE`, `DEFIS`, `BOSSES`, `SUBITE`, `PHOTO`, `CHRONO`, `MATHS`, `ANGLAIS` : les réglages des autres modes.
 - `BATTLE` : la taille d'une battle et ce qu'elle rapporte.
-- `SHOP` : les articles de la boutique et leurs prix. Tu peux ajouter les tiens.
+- `SHOP` : les articles écrits à la main et leurs prix. Tu peux ajouter les tiens.
+- `SHOP_SIZE` et les listes `GEN_…` (couleurs, finitions, motifs, mascottes, pluies, sons, héros, familles d'emojis) : les objets fabriqués pour remplir chaque rayon. Ne change pas ces listes (les objets déjà achetés en dépendent) : pour en avoir plus, augmente `SHOP_SIZE` (les rayons dont la liste est finie s'arrêtent avant).
 - `SEASONS` : les 12 saisons du pass de combat et leurs objets (`BP_TIERS`, `BP_TIER_XP` pour les paliers).
 - `PAYMENTS` : les packs d'étoiles, les offres du Magasin, les Pass et le pass de combat vendus avec de l'argent.
 - Le défi d'une ligne : cherche `DÉFI` et déclenche un super-pouvoir (`confetti()`, `snowStorm()`, `shake()`, `rainbowSky()`, `giant()`, `disco()`, `peek()`).
