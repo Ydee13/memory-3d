@@ -559,7 +559,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   #tools .icon-btn { background: transparent; box-shadow: none; }
   #tools .icon-btn svg { width: 24px; height: 24px; }
   .sheet { padding: 20px 18px 18px; border-radius: 26px; max-height: 64%; }
-  #intro, #end, #account, #levels, #ranking, #battle, #parent, #setup, #profile, #gift, #settings { max-height: min(80%, calc(100% - 96px - env(safe-area-inset-top))); }
+  #intro, #end, #account, #levels, #ranking, #battle, #parent, #setup, #profile, #gift, #settings, #modes { max-height: min(80%, calc(100% - 96px - env(safe-area-inset-top))); }
   #tools .icon-btn { width: min(52px, 11.4vw); height: min(52px, 11.4vw); }
   #tools { max-width: calc(100% - 16px); }
   .sheet h2 { font-size: 24px; }
@@ -648,7 +648,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   .hub .hub-links > :last-child:nth-child(odd) { grid-column: auto; }
 }
 /* Robot et jeu à deux */
-.robot-list { display: flex; flex-direction: column; gap: 10px; }
+.robot-list { display: flex; flex-direction: column; gap: 10px; max-height: 52vh; overflow-y: auto; padding: 2px; }
 .robot-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2.5px solid transparent; border-radius: 18px; background: rgba(30, 20, 64, 0.05); font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: border-color 0.15s, transform 0.1s; }
 .robot-card:hover { border-color: var(--ink); }
 .robot-card:active { transform: scale(0.98); }
@@ -665,7 +665,30 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 #duoSize button { padding: 9px 4px; font-size: 16px; }
 .sheet p.field-label { margin: 0 0 6px; font-size: 13px; font-weight: 800; opacity: 0.7; }
 .in-versus #bMini { display: none; }
-.in-versus .bturn { grid-column: 1 / -1; text-align: center; padding-left: 0; }
+.in-versus .bturn { grid-column: 1 / -1; grid-row: auto; text-align: center; padding-left: 0; }
+.bp[hidden] { display: none; }
+.bp.p3 .prog i { background: linear-gradient(90deg, #1FAE5B, #8FE3B0); }
+.bp.p4 .prog i { background: linear-gradient(90deg, #FF8A1F, #FFD24A); }
+.in-boss .bp.rival .prog i { background: linear-gradient(90deg, #E0115F, #FF7A9C); }
+.in-boss .bp:not(.rival) .prog i { background: linear-gradient(90deg, #E0115F, #FF5FB8); }
+.m-boss { --mc: #FFC9C9; --me: #D9706F; }
+.m-all { --mc: #E4E7EE; --me: #A6ADBD; }
+.m-subite { --mc: #D9D9E3; --me: #8E8EA6; }
+.m-photo { --mc: #CDF1F5; --me: #6CC3CF; }
+.m-chrono { --mc: #FFEFB0; --me: #D9B83D; }
+.m-maths { --mc: #D5F5D5; --me: #6FC36F; }
+.m-anglais { --mc: #D6E4FF; --me: #7F9FE0; }
+.m-battle { --mc: #BDF4FF; --me: #4CB8D1; }
+.mode[hidden] { display: none; }
+.sheet p.mode-group { margin: 12px 2px 6px; font-size: 13px; font-weight: 900; opacity: 0.6; }
+.sheet p.mode-group:first-child { margin-top: 0; }
+.modes-scroll { max-height: 60vh; overflow-y: auto; padding: 2px 2px 6px; }
+@media (min-width: 640px) { #modes .modes { grid-template-columns: repeat(3, 1fr); } }
+.robot-card.locked { opacity: 0.45; cursor: default; }
+.robot-card.done .rc-face { background: #DFF5C8; }
+#duoCount { margin-bottom: 12px; }
+#duoCount button { padding: 9px 4px; font-size: 16px; }
+.duo-names .field[hidden] { display: none; }
 /* Le profil */
 .prof-level { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px; border-radius: 18px; background: var(--ink); color: #fff; }
 .pl-badge { width: 54px; height: 54px; flex: none; display: grid; place-items: center; border-radius: 16px; background: var(--accent); color: var(--ink); font-size: 25px; font-weight: 900; }
@@ -760,6 +783,16 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
     <span class="bp-info"><span class="nm"></span><span class="prog"><i></i></span></span>
     <b class="sc">0/8</b>
   </div>
+  <div class="bp p3" id="bp3" hidden>
+    <span class="face"></span>
+    <span class="bp-info"><span class="nm"></span><span class="prog"><i></i></span></span>
+    <b class="sc">0/8</b>
+  </div>
+  <div class="bp p4" id="bp4" hidden>
+    <span class="face"></span>
+    <span class="bp-info"><span class="nm"></span><span class="prog"><i></i></span></span>
+    <b class="sc">0/8</b>
+  </div>
   <div class="bturn" id="bTurn" role="status"></div>
   <span class="mini" id="bMini" aria-hidden="true" title="Le plateau de l'autre"></span>
 </div>
@@ -792,10 +825,10 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
   <div class="modes">
     <button class="mode m-chill" id="chillBtn"><span class="mi" aria-hidden="true">😌</span><b>Chill</b><small>6 paires</small></button>
     <button class="mode m-tryhard" id="tryhardBtn"><span class="mi" aria-hidden="true">🔥</span><b>Tryhard</b><small>100 niveaux</small></button>
+    <button class="mode m-boss" id="bossBtn"><span class="mi" aria-hidden="true">🐉</span><b>Boss</b><small>10 boss à battre</small></button>
     <button class="mode m-robot" id="robotBtn"><span class="mi" aria-hidden="true">🤖</span><b>Robot</b><small>3 difficultés</small></button>
-    <button class="mode m-duo" id="duoBtn"><span class="mi" aria-hidden="true">👫</span><b>À deux</b><small>même écran</small></button>
-    <button class="mode m-survie" id="survieBtn"><span class="mi" aria-hidden="true">⏱️</span><b>Survie</b><small>record : 0 paires</small></button>
     <button class="mode m-defi" id="defiBtn"><span class="mi" aria-hidden="true">📅</span><b>Défi du jour</b><small>une règle par jour</small></button>
+    <button class="mode m-all" id="allModesBtn"><span class="mi" aria-hidden="true">🎮</span><b>Tous les modes</b><small>13 modes</small></button>
   </div>
   <button class="btn wide battle-btn" id="battleBtn" hidden>Battle 1 contre 1<small>le premier qui finit son plateau gagne</small></button>
   <div class="hub-links">
@@ -979,21 +1012,63 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
   <p class="shop-hint" id="shopHint"></p>
 </section>
 
+<section class="sheet shop away" id="modes" aria-label="Tous les modes">
+  <div class="shop-head">
+    <h2>Tous les modes</h2>
+    <button class="icon-btn" id="modesClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="modes-scroll">
+    <p class="mode-group">Tout seul</p>
+    <div class="modes">
+      <button class="mode m-chill" data-mode="chill"><span class="mi" aria-hidden="true">😌</span><b>Chill</b><small>6 paires, tranquille</small></button>
+      <button class="mode m-tryhard" data-mode="tryhard"><span class="mi" aria-hidden="true">🔥</span><b>Tryhard</b><small>100 niveaux</small></button>
+      <button class="mode m-boss" data-mode="boss"><span class="mi" aria-hidden="true">🐉</span><b>Boss</b><small>10 boss à battre</small></button>
+      <button class="mode m-survie" id="survieBtn"><span class="mi" aria-hidden="true">⏱️</span><b>Survie</b><small>record : 0 paires</small></button>
+      <button class="mode m-subite" data-mode="subite"><span class="mi" aria-hidden="true">💀</span><b>Mort subite</b><small>une erreur et c'est fini</small></button>
+      <button class="mode m-photo" data-mode="photo"><span class="mi" aria-hidden="true">📸</span><b>Mémoire photo</b><small>regarde, puis retrouve</small></button>
+      <button class="mode m-chrono" data-mode="chrono"><span class="mi" aria-hidden="true">🏁</span><b>Contre-la-montre</b><small>le plus vite possible</small></button>
+    </div>
+    <p class="mode-group">Pour apprendre</p>
+    <div class="modes">
+      <button class="mode m-maths" data-mode="maths"><span class="mi" aria-hidden="true">🔢</span><b>Maths</b><small>le calcul et son résultat</small></button>
+      <button class="mode m-anglais" data-mode="anglais"><span class="mi" aria-hidden="true">🇬🇧</span><b>Anglais</b><small>le mot et son dessin</small></button>
+    </div>
+    <p class="mode-group">À plusieurs</p>
+    <div class="modes">
+      <button class="mode m-robot" data-mode="robot"><span class="mi" aria-hidden="true">🤖</span><b>Robot</b><small>3 difficultés</small></button>
+      <button class="mode m-duo" id="duoBtn"><span class="mi" aria-hidden="true">👫</span><b>Entre amis</b><small>2 à 4 joueurs</small></button>
+      <button class="mode m-battle" data-mode="battle" id="modesBattle" hidden><span class="mi" aria-hidden="true">⚔️</span><b>Battle en ligne</b><small>contre un vrai joueur</small></button>
+    </div>
+    <p class="mode-group">Chaque jour</p>
+    <div class="modes">
+      <button class="mode m-defi" data-mode="defi"><span class="mi" aria-hidden="true">📅</span><b>Défi du jour</b><small>une règle par jour</small></button>
+    </div>
+  </div>
+</section>
+
 <section class="sheet shop away" id="setup" aria-label="Choisir la partie">
   <div class="shop-head">
     <h2 id="setupTitle">Contre le robot</h2>
     <button class="icon-btn" id="setupClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div id="setupRobot">
-    <p class="shop-progress">Chacun son tour. Une paire trouvée, tu rejoues ; une erreur, c'est au robot. Celui qui a le plus de paires gagne.</p>
+    <p class="shop-progress" id="setupIntro">Chacun son tour. Une paire trouvée, tu rejoues ; une erreur, c'est au robot. Celui qui a le plus de paires gagne.</p>
     <div class="robot-list" id="robotList"></div>
   </div>
   <div id="setupDuo" hidden>
-    <p class="shop-progress">Deux joueurs, un seul écran, chacun son tour. Une paire trouvée, tu rejoues. Le plus de paires gagne.</p>
+    <p class="shop-progress">De 2 à 4 joueurs sur le même écran, chacun son tour. Une paire trouvée, tu rejoues. Le plus de paires gagne.</p>
     <form id="duoForm">
+      <p class="field-label">Le nombre de joueurs</p>
+      <div class="tabs" id="duoCount" role="group" aria-label="Le nombre de joueurs">
+        <button type="button" data-n="2" class="on">2</button>
+        <button type="button" data-n="3">3</button>
+        <button type="button" data-n="4">4</button>
+      </div>
       <div class="duo-names">
         <label class="field"><span>🦊 Joueur 1</span><input id="duoName1" maxlength="12" autocomplete="off" placeholder="Joueur 1"></label>
         <label class="field"><span>🐼 Joueur 2</span><input id="duoName2" maxlength="12" autocomplete="off" placeholder="Joueur 2"></label>
+        <label class="field" id="duoField3"><span>🐸 Joueur 3</span><input id="duoName3" maxlength="12" autocomplete="off" placeholder="Joueur 3"></label>
+        <label class="field" id="duoField4"><span>🐯 Joueur 4</span><input id="duoName4" maxlength="12" autocomplete="off" placeholder="Joueur 4"></label>
       </div>
       <p class="field-label">Le nombre de paires</p>
       <div class="tabs" id="duoSize" role="group" aria-label="Le nombre de paires">
@@ -1048,7 +1123,9 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
     <summary>Comment jouer</summary>
     <p>Retourne deux cartes. Si elles sont pareilles, elles restent ouvertes ; sinon, elles se referment. Trouve toutes les paires. Enchaîne les paires sans te tromper : ton combo monte et ton aura explose.</p>
     <p><b>Chill</b> : 6 paires, tranquille. <b>Tryhard</b> : 100 niveaux dans 10 mondes, avec des chronos ⏱️, des coups comptés 🎯, des cartes qui se mélangent 🔀, un plateau qui tourne 🌀 et des cartes qui se montrent au début 📸.</p>
-    <p><b>Contre le robot</b> et <b>À deux</b> : chacun son tour ; une paire trouvée, tu rejoues. <b>Survie</b> : chaque paire te donne du temps, tiens le plus longtemps possible. <b>Défi du jour</b> : le même plateau pour tout le monde, une règle différente chaque jour. <b>Battle</b> : une course en ligne contre un vrai joueur.</p>
+    <p><b>Boss</b> : 10 monstres à battre ; chaque erreur, le boss t'attaque et tu perds une vie. <b>Survie</b> : chaque paire te donne du temps. <b>Mort subite</b> : une seule erreur et c'est fini. <b>Mémoire photo</b> : regarde les cartes, puis retrouve-les (3 vies). <b>Contre-la-montre</b> : le plus vite possible.</p>
+    <p><b>Maths</b> : le calcul va avec son résultat. <b>Anglais</b> : le mot anglais va avec son dessin.</p>
+    <p><b>Robot</b> et <b>Entre amis</b> (2 à 4 joueurs) : chacun son tour ; une paire trouvée, tu rejoues. <b>Défi du jour</b> : le même plateau pour tout le monde, une règle différente chaque jour. <b>Battle</b> : une course en ligne contre un vrai joueur.</p>
     <p>L'aura gagnée se dépense dans la boutique. Chaque jour : un cadeau 🎁, trois missions 🎯 et des promos 🔥.</p>
   </details>
   <p class="soft credits">Memory 3D, créé par Ydee. <a href="confidentialite.html">Confidentialité</a></p>
@@ -1175,6 +1252,42 @@ const DEFIS = [
   { name: "Chaos total", pairs: 12, time: 160, shuffle: true },
 ];
 const DEFI_REWARD = 1500;   // l'aura en plus, la première fois qu'on réussit le défi du jour
+// Les boss : trouve toutes les paires avant de perdre tes vies (chaque erreur, le boss t'attaque)
+const BOSSES = [
+  { name: "Le loup", face: "🐺", pairs: 6, lives: 4, reward: 600 },
+  { name: "Le scorpion", face: "🦂", pairs: 8, lives: 4, reward: 900 },
+  { name: "Le crocodile", face: "🐊", pairs: 8, lives: 3, shuffle: true, reward: 1200 },
+  { name: "La pieuvre", face: "🐙", pairs: 10, lives: 4, spin: true, reward: 1500 },
+  { name: "Le vampire", face: "🧛", pairs: 10, lives: 4, time: 130, reward: 2000 },
+  { name: "L'ogre", face: "👹", pairs: 12, lives: 4, shuffle: true, reward: 2500 },
+  { name: "Le T-rex", face: "🦖", pairs: 12, lives: 4, spin: true, reward: 3000 },
+  { name: "Le kraken", face: "🦑", pairs: 14, lives: 5, shuffle: true, time: 230, reward: 4000 },
+  { name: "Le dragon", face: "🐉", pairs: 16, lives: 5, spin: true, shuffle: true, reward: 5000 },
+  { name: "Le roi des monstres", face: "👾", pairs: 18, lives: 6, spin: true, shuffle: true, time: 300, reward: 8000 },
+];
+// La mort subite : une seule erreur et c'est fini ; chaque plateau fini en amène un plus grand
+const SUBITE = { firstPairs: 4, maxPairs: 18 };
+// La mémoire photo : les cartes se montrent au début de chaque manche, 3 vies pour toute la partie
+const PHOTO = { firstPairs: 4, maxPairs: 16, lives: 3 };
+function photoLook(n) { return Math.max(2, Math.round(1.5 + n * 0.3)); }   // les secondes pour regarder
+// Le contre-la-montre : stars = les temps (en secondes) pour 3 étoiles et pour 2 étoiles
+const CHRONO = [
+  { pairs: 8, stars: [40, 65], face: "🐇", name: "Sprint" },
+  { pairs: 12, stars: [75, 110], face: "🏃", name: "Course" },
+  { pairs: 16, stars: [120, 170], face: "🏁", name: "Marathon" },
+];
+// Apprendre en jouant : chaque paire, c'est deux cartes différentes qui vont ensemble
+const MATHS = [
+  { id: "add", name: "Additions", face: "➕", about: "7 + 5 va avec 12" },
+  { id: "sub", name: "Soustractions", face: "➖", about: "15 − 6 va avec 9" },
+  { id: "mul", name: "Multiplications", face: "✖️", about: "les tables de 2 à 10" },
+];
+const ANGLAIS = [
+  { id: "animaux", name: "Les animaux", face: "🐶", words: [["cat", "🐱"], ["dog", "🐶"], ["bird", "🐦"], ["fish", "🐟"], ["horse", "🐴"], ["cow", "🐮"], ["pig", "🐷"], ["rabbit", "🐰"], ["mouse", "🐭"], ["lion", "🦁"], ["monkey", "🐵"], ["frog", "🐸"], ["bear", "🐻"], ["duck", "🦆"], ["snake", "🐍"], ["sheep", "🐑"]] },
+  { id: "manger", name: "À manger", face: "🍎", words: [["apple", "🍎"], ["banana", "🍌"], ["bread", "🍞"], ["cheese", "🧀"], ["milk", "🥛"], ["egg", "🥚"], ["cake", "🍰"], ["pizza", "🍕"], ["carrot", "🥕"], ["grapes", "🍇"], ["strawberry", "🍓"], ["ice cream", "🍦"], ["cookie", "🍪"], ["chicken", "🍗"], ["orange", "🍊"], ["tomato", "🍅"]] },
+  { id: "monde", name: "Le monde", face: "🌍", words: [["sun", "☀️"], ["moon", "🌙"], ["star", "⭐"], ["tree", "🌳"], ["flower", "🌸"], ["house", "🏠"], ["car", "🚗"], ["ball", "⚽"], ["book", "📖"], ["cloud", "☁️"], ["snow", "❄️"], ["boat", "⛵"], ["train", "🚂"], ["plane", "✈️"], ["key", "🔑"], ["rain", "🌧️"]] },
+];
+const LEARN_PAIRS = 8;
 
 // ===== LA BATTLE · 1 contre 1 en ligne, chacun son tour sur le même tapis =====
 const BATTLE = {
@@ -1790,10 +1903,13 @@ const chillPairs = SETTINGS.symbols.length;   // le mode chill
 let mode = "chill";    // "chill", "levels" (tryhard), "robot", "duo", "survie" ou "defi"
 let level = 0;         // le numéro du niveau tryhard (0 dans les autres modes)
 let pairCount = chillPairs;
-const MODE_NAMES = { chill: "Chill", levels: "Tryhard", robot: "Contre le robot", duo: "À deux", survie: "Survie", defi: "Défi du jour", battle: "Battle" };
+const MODE_NAMES = { chill: "Chill", levels: "Tryhard", robot: "Contre le robot", duo: "Entre amis", survie: "Survie", defi: "Défi du jour", battle: "Battle",
+  boss: "Boss", subite: "Mort subite", photo: "Mémoire photo", chrono: "Contre-la-montre", maths: "Maths", anglais: "Anglais" };
 function levelInfo() {
   if (level > 0) { return LEVELS[level - 1]; }
   if (mode === "defi") { return defiToday(); }
+  if (mode === "boss" && boss) { return BOSSES[boss.i]; }
+  if (mode === "photo") { return { name: "Mémoire photo", pairs: pairCount, time: 0, shuffle: false, flash: photoLook(pairCount) }; }
   return { name: MODE_NAMES[mode] || "Chill", pairs: pairCount, time: 0, shuffle: false };
 }
 // Le nom de la partie en cours, pour les messages
@@ -1824,22 +1940,14 @@ function newGame() {
   aura = 0;
   paused = false;
   resetPowers();
-  dealTiles(pairCount, mode === "defi" ? defiPreset(pairCount) : undefined);
+  dealTiles(pairCount, mode === "defi" ? defiPreset(pairCount) : learn ? { assoc: learnPairs() } : undefined);
   updateHud();
   playing = true;
   showScreen(null);
   // les niveaux 📸 : toutes les cartes se montrent un moment, puis à toi
   const info = levelInfo();
-  flashPending = !!info.flash;
-  if (info.flash) {
-    const r = round;
-    later(1 + pairCount * 0.12, function () {
-      if (r !== round) { return; }
-      flashPending = false;
-      sayBig("Regarde bien 📸", info.flash + " secondes", "combo");
-      peekAll(info.flash);
-    });
-  }
+  flashPending = false;
+  if (info.flash) { startFlash(info.flash); }
 }
 
 function startClock() {
@@ -1859,6 +1967,7 @@ function startClock() {
 // Le chrono : il monte, ou il descend dans les niveaux contre la montre
 function showTime() {
   const el = document.querySelector("#time");
+  if (boss) { renderBossBar(); }
   if (mode === "survie" && survie) {
     el.textContent = formatTime(Math.max(0, survie.left));
     el.classList.toggle("hurry", survie.left <= 10);
@@ -1874,6 +1983,7 @@ function timeUp() { loseRound("Temps écoulé ⏱️", "Temps écoulé"); }
 function outOfMoves() { loseRound("Plus de coups 🃏", "Plus de coups"); }
 function loseRound(big, title) {
   if (!playing) { return; }
+  if (mode === "boss" && boss) { sayBig(big, "", "oops"); bossLost(title); return; }
   playing = false;
   clearInterval(clock);
   clock = null;
@@ -1894,6 +2004,7 @@ function loseRound(big, title) {
 }
 // Le nombre de coups, ou « coups / maximum » quand il y a une limite
 function showMoves() {
+  if (livesText()) { showNumber("moves", livesText()); return; }
   const limit = levelInfo().moves;
   showNumber("moves", limit ? moves + "/" + limit : moves);
   document.querySelector("#moves").classList.toggle("hurry", !!limit && limit - moves <= 3);
@@ -1968,6 +2079,8 @@ function compare(first, second) {
     if (versus) { versusPair(first, second); } else { cheer(first, second); }
     if (battle) { battleProgress(first, second, true); }
     if (mode === "survie") { surviePair(); }
+    if (rounds) { rounds.total = rounds.total + 1; }
+    if (boss) { bossDamage(); }
     tutoStep("match");
 
     // ===== TON DÉFI D'UNE LIGNE =====
@@ -1979,8 +2092,9 @@ function compare(first, second) {
     else if (movesLeft() <= 0) { outOfMoves(); }
     else if (versus) { versusAgain(); }
   } else {
-    if (versus) { versusMiss(first, second); } else { oops(first, second); }
+    if (versus) { versusMiss(first, second); } else if (boss) { bossAttack(first, second); } else { oops(first, second); }
     if (battle) { battleProgress(first, second, false); }
+    if (rounds) { roundMiss(); }
     tutoStep("miss");
     const thisRound = round;
     if (versus) { versus.busy = true; }
@@ -2047,9 +2161,12 @@ function endGame() {
   if (battle) { battleFinish(); return; }   // battle : le premier qui finit gagne
   if (versus) { versusFinish(); return; }   // robot ou à deux : celui qui a le plus de paires
   if (mode === "survie") { survieNextBoard(); return; }   // survie : un nouveau plateau arrive
+  if (boss) { bossWin(); return; }                        // le boss est battu
+  if (rounds) { nextRound(); return; }                    // mort subite, photo : la manche suivante
+  if (mode === "chrono") { chronoFinish(); return; }      // contre-la-montre : un temps
   playing = false;
   clearInterval(clock);
-  const key = mode === "defi" ? "defi-" + dayKey() : SETTINGS.title + pairCount + (level > 0 ? "-niv" + level : "");
+  const key = mode === "defi" ? "defi-" + dayKey() : learn ? "apprendre-" + mode + "-" + learn.topic : SETTINGS.title + pairCount + (level > 0 ? "-niv" + level : "");
   const record = readRecord(key);
   const ratio = moves / pairCount;   // 1 = parfait : chaque coup a trouvé une paire
   let stars = 1;
@@ -2139,11 +2256,12 @@ function updateHud() {
   const limit = levelInfo().moves;
   document.querySelector("#moves").textContent = limit ? moves + "/" + limit : moves;
   document.querySelector("#moves").classList.toggle("hurry", !!limit && limit - moves <= 3);
-  document.querySelector("#movesLabel").textContent = limit ? "coups max" : "coups";
+  document.querySelector("#movesLabel").textContent = livesText() ? "vies" : limit ? "coups max" : "coups";
+  if (livesText()) { document.querySelector("#moves").textContent = livesText(); }
   document.querySelector("#pairs").textContent = pairs;
   document.querySelector("#total").textContent = pairCount;
   showTime();
-  document.querySelector("#pairsLabel").textContent = level > 0 ? "niv. " + level : mode === "survie" && survie ? "plateau " + survie.board : mode === "defi" ? "défi" : "paires";
+  document.querySelector("#pairsLabel").textContent = level > 0 ? "niv. " + level : mode === "survie" && survie ? "plateau " + survie.board : rounds ? "manche " + rounds.round : mode === "defi" ? "défi" : "paires";
   showCombo(combo);
 }
 // Remet les super-pouvoirs à zéro (au début de chaque partie)
@@ -3024,14 +3142,15 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 // Dessine un caractère bien centré dans une boîte
-function drawGlyph(ctx, text, cx, cy, box, color, font) {
+function drawGlyph(ctx, text, cx, cy, box, color, font, weight) {
+  const w = weight ? weight + " " : "";
   let size = 200;
-  ctx.font = size + "px " + font;
+  ctx.font = w + size + "px " + font;
   let m = ctx.measureText(text);
-  const w = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || m.width;
-  const h = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || size;
-  size = size * box / Math.max(w, h, 1);
-  ctx.font = size + "px " + font;
+  const tw = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) || m.width;
+  const th = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || size;
+  size = size * box / Math.max(tw, th, 1);
+  ctx.font = w + size + "px " + font;
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   m = ctx.measureText(text);
@@ -3048,15 +3167,22 @@ let atlasTex = null;
 // L'atlas des dessins : 5 x 5 cases de 256 pixels (la dernière, c'est le dos des cartes)
 const ATLAS_CELLS = 5;
 function cellOf(i) { return [i % ATLAS_CELLS, Math.floor(i / ATLAS_CELLS)]; }
-function drawAtlas(symbols) {
+// text = les cases écrites en lettres et en chiffres (les modes Maths et Anglais)
+function drawAtlas(symbols, text) {
   const ctx = atlasCanvas.getContext("2d");
   ctx.clearRect(0, 0, 1280, 1280);
-  // les thèmes de la boutique sont des emojis en couleur
-  const font = themeSymbols(look.theme) ? EMOJI_FONT : GLYPH_FONT;
+  // les thèmes de la boutique (et les modes pour apprendre) sont des emojis en couleur
+  const font = themeSymbols(look.theme) || text ? EMOJI_FONT : GLYPH_FONT;
   symbols.forEach(function (symbol, i) {
     const c = cellOf(i % 24);
     const cx = c[0] * 256 + 128, cy = c[1] * 256 + 128;
-    if (ICONS[symbol]) {
+    if (text && text.has(i)) {
+      // une carte écrite : un cadre doux et le texte en gros
+      ctx.fillStyle = "rgba(123, 92, 255, 0.12)";
+      roundRect(ctx, cx - 112, cy - 112, 224, 224, 36);
+      ctx.fill();
+      drawGlyph(ctx, symbol, cx, cy, symbol.length > 6 ? 196 : symbol.length > 3 ? 170 : 120, INK, ROUND_FONT, "900");
+    } else if (ICONS[symbol]) {
       // sous une icône 3D : une tache de couleur douce, comme un socle
       const col = srgbOf(ICONS[symbol][0].color);
       const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, 104);
@@ -3688,7 +3814,7 @@ function themeSymbols(theme) {
 // Change les dessins des cartes déjà posées, sans rien changer à la partie
 // (les deux cartes d'une paire gardent le même dessin, et elles restent à leur place)
 function reskinBoard() {
-  if (!deckSymbols.length) { return; }
+  if (!deckSymbols.length || learn) { return; }   // les cartes pour apprendre gardent leurs dessins
   const symbols = pickSymbols(deckSymbols.length);
   deckSymbols = symbols;
   drawAtlas(symbols);
@@ -3724,16 +3850,33 @@ function dealTiles(pairTotal, preset) {
   hovered = null;
   focusIndex = -1;
   auraShown = 0;
-  // en battle, chacun voit les dessins de son thème (seul l'ordre des paires compte)
-  const symbols = pickSymbols(preset ? preset.symbols.length : pairTotal);
-  deckSymbols = symbols;
-  drawAtlas(symbols);
+  let symbols, deck, keyOf;
+  if (preset && preset.assoc) {
+    // deux cartes différentes qui vont ensemble (7 + 5 et 12, cat et 🐱) : une case de l'atlas par carte
+    symbols = [];
+    const text = new Set();
+    preset.assoc.forEach(function (p, k) {
+      symbols.push(p.a, p.b);
+      if (p.ta) { text.add(2 * k); }
+      if (p.tb) { text.add(2 * k + 1); }
+    });
+    deckSymbols = symbols;
+    drawAtlas(symbols, text);
+    deck = shuffle(symbols.map(function (s, i) { return i; }));
+    keyOf = function (f) { return "paire" + (f >> 1); };
+  } else {
+    // en battle, chacun voit les dessins de son thème (seul l'ordre des paires compte)
+    symbols = pickSymbols(preset ? preset.symbols.length : pairTotal);
+    deckSymbols = symbols;
+    drawAtlas(symbols);
+    deck = preset ? preset.deck.slice() : shuffle(symbols.map(function (s, i) { return i; }).concat(symbols.map(function (s, i) { return i; })));
+    keyOf = function (f) { return symbols[f]; };
+  }
   setLayout(pairTotal);
   frameCamera();
-  const deck = preset ? preset.deck.slice() : shuffle(symbols.map(function (s, i) { return i; }).concat(symbols.map(function (s, i) { return i; })));
   const startZ = layout.mcz + layout.mhz + 2.2;
   deck.forEach(function (symbolIndex, i) {
-    const t = createTile(symbols[symbolIndex], i, cellOf(symbolIndex % 24));
+    const t = createTile(keyOf(symbolIndex), i, cellOf(symbolIndex % 24));
     t.px.x = t.px.target = rand(-0.4, 0.4);
     t.pz.x = t.pz.target = startZ;
     t.py.x = t.py.target = REST_Y + 2.4 + i * 0.03;
@@ -4691,7 +4834,7 @@ function showScreen(name) {
     }
   }
   if (name === "battle") { renderBattleGate(); }
-  ["intro", "end", "shop", "account", "ranking", "levels", "battle", "parent", "setup", "profile", "gift", "settings"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
+  ["intro", "end", "shop", "account", "ranking", "levels", "battle", "parent", "setup", "profile", "gift", "settings", "modes"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
   document.querySelector("#hud").classList.toggle("on", name === null);
   document.querySelector("#tools").classList.toggle("on", name === null);
   const sheet = name ? document.querySelector("#" + name) : null;
@@ -4734,6 +4877,7 @@ function showEnd(stars, rank, recordLine, isRecord, earned, boosted, lost, level
   document.querySelector("#stars").innerHTML = html;
   const next = document.querySelector("#switchMode");
   if (mode === "defi") { next.textContent = "Accueil"; next.dataset.go = "hub"; }
+  else if (learn) { next.textContent = "Autre leçon"; next.dataset.go = mode; }
   else if (level === 0) { next.textContent = "Tryhard"; next.dataset.go = "levels"; }
   else if (lost) { next.textContent = "Niveaux"; next.dataset.go = "levels"; }
   else if (level < LEVELS.length) { next.textContent = "Niveau " + (level + 1); next.dataset.go = "next"; }
@@ -4773,8 +4917,10 @@ document.querySelector("#switchMode").addEventListener("click", function () {
   const go = this.dataset.go;
   if (go === "levels") { openLevels("end"); }
   else if (go === "next") { startLevel(level + 1); }
-  else if (go === "hub") { endVersus(); showScreen("intro"); }
-  else if (go === "robot") { openSetup("robot"); }
+  else if (go === "hub") { endVersus(); endBoss(); showScreen("intro"); }
+  else if (go === "boss-next") { startBoss(boss ? Math.min(BOSSES.length - 1, boss.i + 1) : 0); }
+  else if (go === "modes") { openModes(); }
+  else if (["robot", "boss", "chrono", "maths", "anglais"].indexOf(go) >= 0) { endBoss(); openSetup(go); }
   else { startLevel(0); }
 });
 
@@ -4880,6 +5026,7 @@ function resetBank() {
   bank.gift = { last: "", count: 0, streak: 0 };
   bank.defi = { day: "" };
   bank.offers = {};
+  bank.boss = 0;
 }
 // replace = on remplace tout ; sinon on garde le meilleur des deux (plus d'aura, tous les objets)
 function mergeBank(data, replace) {
@@ -4899,6 +5046,7 @@ function mergeBank(data, replace) {
   bank.giftDay = replace ? day : (day > (bank.giftDay || "") ? day : bank.giftDay || "");
   // la progression : XP, statistiques, succès, missions, cadeau, défi, offres du magasin déjà reçues
   bank.xp = replace ? num(data.xp) : Math.max(bank.xp || 0, num(data.xp));
+  bank.boss = Math.min(BOSSES.length, replace ? num(data.boss) : Math.max(bank.boss || 0, num(data.boss)));
   const obj = function (v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; };
   const maxMerge = function (mine, theirs) {
     const out = replace ? {} : Object.assign({}, mine);
@@ -4930,7 +5078,7 @@ function mergeBank(data, replace) {
 }
 function bankData() {
   const d = { aura: bank.aura, owned: bank.owned, equipped: bank.equipped, level: bank.level, levelStars: bank.levelStars, claimed: bank.claimed || 0, giftDay: bank.giftDay || "",
-    xp: bank.xp || 0, stats: bank.stats, ach: bank.ach, missions: bank.missions, gift: bank.gift, defi: bank.defi, offers: bank.offers };
+    xp: bank.xp || 0, boss: bank.boss || 0, stats: bank.stats, ach: bank.ach, missions: bank.missions, gift: bank.gift, defi: bank.defi, offers: bank.offers };
   CONSUMABLES.forEach(function (k) { d[k] = bank[k] || 0; });
   return d;
 }
@@ -6084,7 +6232,7 @@ function addToLeaderboard(earned) {
 
 function updateRankButtons() {
   const on = accountsEnabled();
-  ["#rankBtn", "#introRank", "#endRank", "#battleBtn"].forEach(function (id) { document.querySelector(id).hidden = !on; });
+  ["#rankBtn", "#introRank", "#endRank", "#battleBtn", "#modesBattle"].forEach(function (id) { document.querySelector(id).hidden = !on; });
   let text = "";
   if (rankMine && currentUser) { text = rankMine.place + (rankMine.place === 1 ? "er" : "e"); }
   document.querySelector("#introRankText").textContent = text;
@@ -6481,7 +6629,10 @@ function startRace(d) {
   bestCombo = 0;
   aura = 0;
   endVersus();
+  endBoss();
   survie = null;
+  rounds = null;
+  learn = null;
   paused = false;
   flashPending = false;
   mode = "battle";
@@ -6785,7 +6936,7 @@ document.querySelector("#battleClose").addEventListener("click", function () {
 document.querySelector("#bRematch").addEventListener("click", function () { audioReady(); sfx.ui(); rematch(); });
 document.querySelector("#bLeave").addEventListener("click", function () { sfx.ui(); leaveToIntro(); });
 document.querySelector("#bQuit").addEventListener("click", function () {
-  if (!battle && !versus) { return; }
+  if (!battle && !versus && !boss) { return; }
   if (!quitArmed) {
     quitArmed = true;
     sayBig("Touche encore pour quitter", battle ? "tu perds la battle" : "la partie s'arrête", "oops");
@@ -6794,8 +6945,9 @@ document.querySelector("#bQuit").addEventListener("click", function () {
   }
   sfx.ui();
   quitArmed = false;
-  if (versus) {
+  if (versus || boss) {
     endVersus();
+    endBoss();
     playing = false;
     opened = [];
     pairs = pairCount;   // cette partie ne se reprend pas
@@ -7311,8 +7463,11 @@ function playerName() {
 function leaveModes() {
   if (typeof leaveBattle === "function") { leaveBattle(); }
   endVersus();
+  endBoss();
   paused = false;
   survie = null;
+  rounds = null;
+  learn = null;
   flashPending = false;
 }
 
@@ -7344,6 +7499,11 @@ function showEnd2(o) {
 function replayRound() {
   if (mode === "survie") { startSurvie(); return; }
   if (mode === "defi") { startDefi(); return; }
+  if (mode === "boss" && boss) { startBoss(boss.i); return; }
+  if (mode === "subite") { startSubite(); return; }
+  if (mode === "photo") { startPhoto(); return; }
+  if (mode === "chrono") { startChrono(chronoIdx); return; }
+  if (learn) { startLearn(learn.kind, learn.topic); return; }
   if (versus) { startVersus(versus.kind, versus.cfg); return; }
   newGame();
 }
@@ -7358,7 +7518,7 @@ function startRobot(diff) {
   startVersus("robot", { diff: diff, pairs: r.pairs, names: [playerName(), "Robot " + r.name], faces: [look.emoji, r.face] });
 }
 function startDuo(names, n) {
-  startVersus("duo", { pairs: n, names: names, faces: ["🦊", "🐼"] });
+  startVersus("duo", { pairs: n, names: names, faces: ["🦊", "🐼", "🐸", "🐯"].slice(0, names.length) });
 }
 function startVersus(kind, cfg) {
   sfx.ui();
@@ -7380,15 +7540,12 @@ function startVersus(kind, cfg) {
 function endVersus() {
   if (!versus) { return; }
   versus = null;
-  document.body.classList.remove("in-versus");
-  if (!battle) {
-    document.body.classList.remove("in-battle");
-    document.querySelector("#battleBar").hidden = true;
-  }
+  hideTopBar();
 }
 function renderVersusBar() {
   if (!versus) { return; }
-  const chips = [document.querySelector("#bpMe"), document.querySelector("#bpThem")];
+  const chips = topChips();
+  chips.forEach(function (c, i) { c.hidden = i >= versus.players.length; });
   versus.players.forEach(function (p, i) {
     fillChip(chips[i], p.face, p.name, p.pairs, pairCount);
     chips[i].classList.toggle("lead", i === versus.turn && !versus.done);
@@ -7424,7 +7581,7 @@ function versusPair(first, second) {
   }
   sayBig(robot ? "Paire pour le robot" : versus.kind === "duo" ? "Paire pour " + p.name : pick(SETTINGS.hypeWords), robot ? "il rejoue" : "tu rejoues", robot ? "oops" : "hype");
   mascotReact(robot ? "😬" : "😎", 1.2);
-  const chip = document.querySelector(versus.turn === 0 ? "#bpMe" : "#bpThem");
+  const chip = topChips()[versus.turn];
   chip.classList.remove("pop");
   void chip.offsetWidth;
   chip.classList.add("pop");
@@ -7443,7 +7600,7 @@ function versusMiss(first, second) {
 function versusNextTurn() {
   if (!versus || versus.done) { return; }
   versus.busy = false;
-  versus.turn = 1 - versus.turn;
+  versus.turn = (versus.turn + 1) % versus.players.length;
   announceTurn();
 }
 // Le robot voit une carte : il la retient… ou pas (ça dépend de sa mémoire)
@@ -7509,7 +7666,9 @@ function versusFinish() {
   clock = null;
   renderVersusBar();
   const p = versus.players;
-  const winner = p[0].pairs > p[1].pairs ? 0 : p[1].pairs > p[0].pairs ? 1 : -1;
+  const top = Math.max.apply(null, p.map(function (x) { return x.pairs; }));
+  const leaders = p.map(function (x, i) { return x.pairs === top ? i : -1; }).filter(function (i) { return i >= 0; });
+  const winner = leaders.length === 1 ? leaders[0] : -1;
   let title, reward, stars, extra = "";
   const st = bank.stats;
   if (versus.kind === "robot") {
@@ -7522,14 +7681,15 @@ function versusFinish() {
     extra = "robot " + cfg.name;
   } else {
     st.duoGames = (st.duoGames || 0) + 1;
+    if (p.length >= 4) { st.party4 = (st.party4 || 0) + 1; }
     title = winner === -1 ? "Égalité 🤝" : p[winner].name + " gagne 🏆";
     reward = 300;
     stars = winner === -1 ? 1 : 3;
-    extra = "partie à deux";
+    extra = "partie entre amis";
   }
   const earned = passBoost(reward);
   bank.aura = bank.aura + earned;
-  trackGame({ won: versus.kind === "robot" ? winner === 0 : false, stars: versus.kind === "robot" ? stars : 0, pairs: p[0].pairs + (versus.kind === "duo" ? p[1].pairs : 0) });
+  trackGame({ won: versus.kind === "robot" ? winner === 0 : false, stars: versus.kind === "robot" ? stars : 0, pairs: versus.kind === "duo" ? pairCount : p[0].pairs });
   saveBank();
   addToLeaderboard(reward);
   if (winner === 0 || versus.kind === "duo") { winParty(); } else { sfx.miss(); mascotReact("😭", 2); }
@@ -7538,7 +7698,7 @@ function versusFinish() {
     if (r !== round) { return; }
     showEnd2({
       stars: stars, title: title, earned: earned, extra: extra,
-      cells: [[p[0].pairs, p[0].name], [p[1].pairs, p[1].name], [formatTime(seconds), "temps"], [moves, "coups"]],
+      cells: p.map(function (x) { return [x.pairs, x.name]; }).concat([[formatTime(seconds), "temps"], [moves, "coups"]]).slice(0, 4),
       record: kind === "robot" ? "Victoires contre ce robot : " + (st["robot" + versus.diff] || 0) : "",
       replay: "Revanche", next: kind === "robot" ? ["Autre robot", "robot"] : ["Accueil", "hub"],
     });
@@ -7715,8 +7875,10 @@ function trackGame(d) {
   if (d.won && d.stars === 3) { add("perfects", 1); }
   if (mode === "levels" && d.won) { add("levels", 1); }
   if (mode === "chill" && d.won && (!st.fastest || seconds < st.fastest)) { st.fastest = seconds; }
-  progressMissions({ type: "game", mode: mode, won: !!d.won, pairs: found, seconds: seconds, combo: bestCombo, stars: d.stars || 0, diff: versus ? versus.diff : 0, survie: d.survie || 0 });
-  addXp(found * 10 + (d.won ? 40 : 10) + (d.won && d.stars === 3 ? 30 : 0) + (mode === "defi" && d.won ? 150 : 0) + (mode === "robot" && d.won ? 50 * (versus.diff + 1) : 0));
+  add("g_" + mode, 1);
+  if (d.won) { add("w_" + mode, 1); }
+  progressMissions({ type: "game", mode: mode, won: !!d.won, pairs: found, seconds: seconds, combo: bestCombo, stars: d.stars || 0, diff: versus ? versus.diff : 0, survie: d.survie || 0, rounds: d.rounds || 0, size: pairCount });
+  addXp(found * 10 + (d.won ? 40 : 10) + (d.won && d.stars === 3 ? 30 : 0) + (mode === "defi" && d.won ? 150 : 0) + (mode === "robot" && d.won ? 50 * (versus.diff + 1) : 0) + (mode === "boss" && d.won ? 60 * (boss.i + 1) : 0));
   checkSucces();
 }
 function trackEvent(ev) {
@@ -7734,6 +7896,9 @@ const MISSIONS = [
   { id: "chill", text: "Gagne une partie Chill", goal: 1, tier: 0, count: function (e) { return e.type === "game" && e.mode === "chill" && e.won ? 1 : 0; } },
   { id: "combo3", text: "Fais un combo x3", goal: 1, tier: 0, count: function (e) { return e.type === "game" && e.combo >= 3 ? 1 : 0; } },
   { id: "survie8", text: "Trouve 8 paires en Survie", goal: 1, tier: 0, count: function (e) { return e.type === "game" && e.mode === "survie" && e.pairs >= 8 ? 1 : 0; } },
+  { id: "subite6", text: "Trouve 6 paires en Mort subite", goal: 1, tier: 0, count: function (e) { return e.type === "game" && e.mode === "subite" && e.pairs >= 6 ? 1 : 0; } },
+  { id: "maths", text: "Gagne une partie de Maths", goal: 1, tier: 0, count: function (e) { return e.type === "game" && e.mode === "maths" && e.won ? 1 : 0; } },
+  { id: "anglais", text: "Gagne une partie d'Anglais", goal: 1, tier: 0, count: function (e) { return e.type === "game" && e.mode === "anglais" && e.won ? 1 : 0; } },
   { id: "paires50", text: "Trouve 50 paires", goal: 50, tier: 1, count: function (e) { return e.type === "game" ? e.pairs : 0; } },
   { id: "victoires3", text: "Gagne 3 parties", goal: 3, tier: 1, count: function (e) { return e.type === "game" && e.won ? 1 : 0; } },
   { id: "combo5", text: "Fais un combo x5", goal: 1, tier: 1, count: function (e) { return e.type === "game" && e.combo >= 5 ? 1 : 0; } },
@@ -7742,12 +7907,18 @@ const MISSIONS = [
   { id: "rapide", text: "Gagne une partie en moins d'une minute", goal: 1, tier: 1, count: function (e) { return e.type === "game" && e.won && e.seconds < 60 ? 1 : 0; } },
   { id: "survie15", text: "Trouve 15 paires en Survie", goal: 1, tier: 1, count: function (e) { return e.type === "game" && e.mode === "survie" && e.pairs >= 15 ? 1 : 0; } },
   { id: "achat", text: "Achète un objet dans la boutique", goal: 1, tier: 1, count: function (e) { return e.type === "buy" ? 1 : 0; } },
+  { id: "boss", text: "Bats un boss", goal: 1, tier: 1, count: function (e) { return e.type === "game" && e.mode === "boss" && e.won ? 1 : 0; } },
+  { id: "photo3", text: "Finis 3 manches en Mémoire photo", goal: 1, tier: 1, count: function (e) { return e.type === "game" && e.mode === "photo" && e.rounds >= 3 ? 1 : 0; } },
+  { id: "chrono8", text: "Finis un contre-la-montre", goal: 1, tier: 1, count: function (e) { return e.type === "game" && e.mode === "chrono" && e.won ? 1 : 0; } },
   { id: "paires100", text: "Trouve 100 paires", goal: 100, tier: 2, count: function (e) { return e.type === "game" ? e.pairs : 0; } },
   { id: "combo7", text: "Fais un combo x7", goal: 1, tier: 2, count: function (e) { return e.type === "game" && e.combo >= 7 ? 1 : 0; } },
   { id: "etoiles", text: "Gagne une partie avec 3 étoiles", goal: 1, tier: 2, count: function (e) { return e.type === "game" && e.won && e.stars === 3 && e.mode !== "robot" ? 1 : 0; } },
   { id: "defi", text: "Réussis le défi du jour", goal: 1, tier: 2, count: function (e) { return e.type === "game" && e.mode === "defi" && e.won ? 1 : 0; } },
   { id: "robotfort", text: "Bats le robot Moyen ou Fort", goal: 1, tier: 2, count: function (e) { return e.type === "game" && e.mode === "robot" && e.won && e.diff >= 1 ? 1 : 0; } },
   { id: "niveaux3", text: "Gagne 3 niveaux Tryhard", goal: 3, tier: 2, count: function (e) { return e.type === "game" && e.mode === "levels" && e.won ? 1 : 0; } },
+  { id: "subite15", text: "Trouve 15 paires en Mort subite", goal: 1, tier: 2, count: function (e) { return e.type === "game" && e.mode === "subite" && e.pairs >= 15 ? 1 : 0; } },
+  { id: "boss3", text: "Bats 2 boss", goal: 2, tier: 2, count: function (e) { return e.type === "game" && e.mode === "boss" && e.won ? 1 : 0; } },
+  { id: "chrono3", text: "3 étoiles au contre-la-montre", goal: 1, tier: 2, count: function (e) { return e.type === "game" && e.mode === "chrono" && e.stars === 3 ? 1 : 0; } },
   { id: "battle", text: "Gagne une battle en ligne", goal: 1, tier: 2, online: true, count: function (e) { return e.type === "battle" && e.won ? 1 : 0; } },
 ];
 const MISSION_REWARDS = [{ aura: 300, xp: 60 }, { aura: 600, xp: 120 }, { aura: 1000, xp: 200 }];
@@ -7851,6 +8022,17 @@ const SUCCES = [
   { id: "n50", icon: "⬆️", name: "Niveau 50", text: "Atteins le niveau 50", aura: 8000, ok: function () { return playerLevel().level >= 50; } },
   { id: "eclair", icon: "⚡", name: "Éclair", text: "Gagne une partie Chill en moins de 30 secondes", aura: 1000, ok: function (s) { return !!s.fastest && s.fastest <= 30; } },
   { id: "g100", icon: "🎮", name: "Passionné", text: "Joue 100 parties", aura: 2000, ok: function (s) { return (s.games || 0) >= 100; } },
+  { id: "boss1", icon: "🐺", name: "Tueur de monstres", text: "Bats ton premier boss", aura: 500, ok: function (s, b) { return (b.boss || 0) >= 1; } },
+  { id: "boss5", icon: "🐙", name: "Chasseur de boss", text: "Bats 5 boss", aura: 3000, ok: function (s, b) { return (b.boss || 0) >= 5; } },
+  { id: "boss10", icon: "👾", name: "Roi des monstres", text: "Bats les 10 boss", aura: 10000, ok: function (s, b) { return (b.boss || 0) >= 10; } },
+  { id: "subite10", icon: "💀", name: "Sang-froid", text: "Trouve 10 paires en Mort subite", aura: 600, ok: function (s) { return (s.subiteBest || 0) >= 10; } },
+  { id: "subite30", icon: "💀", name: "Nerfs d'acier", text: "Trouve 30 paires en Mort subite", aura: 3000, ok: function (s) { return (s.subiteBest || 0) >= 30; } },
+  { id: "photo5", icon: "📸", name: "Mémoire photo", text: "Finis 5 manches en Mémoire photo", aura: 1500, ok: function (s) { return (s.photoRounds || 0) >= 5; } },
+  { id: "chrono", icon: "🏁", name: "Chronomètre", text: "Un record dans les 3 tailles du contre-la-montre", aura: 1000, ok: function (s) { return CHRONO.every(function (c) { return s["chrono" + c.pairs] > 0; }); } },
+  { id: "maths3", icon: "🔢", name: "Matheux", text: "Gagne 3 parties de Maths", aura: 800, ok: function (s) { return (s.w_maths || 0) >= 3; } },
+  { id: "anglais3", icon: "🇬🇧", name: "Bilingue", text: "Gagne 3 parties d'Anglais", aura: 800, ok: function (s) { return (s.w_anglais || 0) >= 3; } },
+  { id: "party4", icon: "🎉", name: "C'est la fête", text: "Joue une partie à 4 joueurs", aura: 500, ok: function (s) { return (s.party4 || 0) >= 1; } },
+  { id: "allmodes", icon: "🌈", name: "Touche-à-tout", text: "Joue à tous les modes (sauf la battle)", aura: 2500, ok: function (s) { return ["chill", "levels", "robot", "duo", "survie", "defi", "boss", "subite", "photo", "chrono", "maths", "anglais"].every(function (m) { return (s["g_" + m] || 0) > 0; }); } },
 ];
 function checkSucces() {
   SUCCES.forEach(function (a) {
@@ -7925,12 +8107,19 @@ function updateHub() {
   document.querySelector("#giftBtn").classList.toggle("ready", !gift.claimed);
   document.querySelector("#giftDot").hidden = gift.claimed;
   document.querySelector("#survieBtn small").textContent = "record : " + (bank.stats.survieBest || 0) + " paires";
+  const bossText = (bank.boss || 0) >= BOSSES.length ? "tous battus 👑" : (bank.boss || 0) + "/" + BOSSES.length + " battus";
+  document.querySelector("#bossBtn small").textContent = bossText;
+  document.querySelector('#modes [data-mode="boss"] small').textContent = bossText;
+  document.querySelector('#modes [data-mode="subite"] small').textContent = bank.stats.subiteBest ? "record : " + bank.stats.subiteBest + " paires" : "une erreur et c'est fini";
+  document.querySelector('#modes [data-mode="photo"] small').textContent = bank.stats.photoRounds ? "record : " + bank.stats.photoRounds + " manches" : "regarde, puis retrouve";
   const d = defiToday();
   document.querySelector("#defiBtn small").textContent = (defiDone() ? "✅ " : "") + d.name;
   const wins = (bank.stats.robot0 || 0) + (bank.stats.robot1 || 0) + (bank.stats.robot2 || 0);
   document.querySelector("#robotBtn small").textContent = wins ? wins + " victoire" + (wins > 1 ? "s" : "") : "3 difficultés";
+  document.querySelector('#modes [data-mode="defi"] small').textContent = (defiDone() ? "✅ " : "") + defiToday().name;
   const done = Object.keys(bank.levelStars).filter(function (k) { return bank.levelStars[k] > 0; }).length;
   document.querySelector("#tryhardBtn small").textContent = done + "/" + LEVELS.length + " niveaux";
+  document.querySelector('#modes [data-mode="tryhard"] small').textContent = done + "/" + LEVELS.length + " niveaux";
   document.querySelector("#resumeBtn").hidden = !canResume();
 }
 function canResume() { return paused && !battle && tiles.length > 0 && pairs < pairCount && !(versus && versus.done); }
@@ -7955,18 +8144,28 @@ function resumeGame() {
 // ----- le choix du robot ou du jeu à deux -----
 let setupKind = "robot";
 let duoPairs = 8;
+let setupReturn = "intro";
 function openSetup(kind) {
+  setupReturn = currentScreen === "modes" ? "modes" : "intro";
   setupKind = kind;
   sfx.ui();
   renderSetup();
   showScreen("setup");
 }
 function renderSetup() {
-  const robot = setupKind === "robot";
-  document.querySelector("#setupTitle").textContent = robot ? "Contre le robot" : "À deux sur le même écran";
-  document.querySelector("#setupRobot").hidden = !robot;
-  document.querySelector("#setupDuo").hidden = robot;
-  if (robot) {
+  const robot = setupKind === "robot", duo = setupKind === "duo";
+  const text = SETUP_TEXT[setupKind];
+  document.querySelector("#setupTitle").textContent = robot ? "Contre le robot" : duo ? "Entre amis" : text[0];
+  document.querySelector("#setupRobot").hidden = duo;
+  document.querySelector("#setupDuo").hidden = !duo;
+  document.querySelector("#setupIntro").textContent = robot ? "Chacun son tour. Une paire trouvée, tu rejoues ; une erreur, c'est au robot. Celui qui a le plus de paires gagne." : text ? text[1] : "";
+  if (!robot && !duo) {
+    const list = document.querySelector("#robotList");
+    list.innerHTML = "";
+    renderChoices(setupKind, list);
+    const next = list.querySelector(".robot-card:not(.done):not(.locked)");
+    if (setupKind === "boss" && next) { requestAnimationFrame(function () { next.scrollIntoView({ block: "nearest" }); }); }
+  } else if (robot) {
     const box = document.querySelector("#robotList");
     box.innerHTML = "";
     ROBOT.forEach(function (r, i) {
@@ -7996,24 +8195,31 @@ function renderSetup() {
     });
   } else {
     document.querySelectorAll("#duoSize button").forEach(function (b) { b.classList.toggle("on", Number(b.dataset.n) === duoPairs); });
+    document.querySelectorAll("#duoCount button").forEach(function (b) { b.classList.toggle("on", Number(b.dataset.n) === duoPlayers); });
+    document.querySelector("#duoField3").hidden = duoPlayers < 3;
+    document.querySelector("#duoField4").hidden = duoPlayers < 4;
   }
 }
+let duoPlayers = 2;
+document.querySelectorAll("#duoCount button").forEach(function (b) {
+  b.addEventListener("click", function () { duoPlayers = Number(b.dataset.n); sfx.ui(); renderSetup(); });
+});
 document.querySelectorAll("#duoSize button").forEach(function (b) {
   b.addEventListener("click", function () { duoPairs = Number(b.dataset.n); sfx.ui(); renderSetup(); });
 });
 document.querySelector("#duoForm").addEventListener("submit", function (e) {
   e.preventDefault();
   audioReady();
-  const n1 = document.querySelector("#duoName1").value.trim().slice(0, 12) || "Joueur 1";
-  const n2 = document.querySelector("#duoName2").value.trim().slice(0, 12) || "Joueur 2";
-  try { localStorage.setItem("memory-duo", JSON.stringify([n1, n2])); } catch (err) { /* tant pis */ }
-  startDuo([n1, n2], duoPairs);
+  const names = [];
+  for (let i = 1; i <= duoPlayers; i++) { names.push(document.querySelector("#duoName" + i).value.trim().slice(0, 12) || "Joueur " + i); }
+  try { localStorage.setItem("memory-duo", JSON.stringify([1, 2, 3, 4].map(function (i) { return document.querySelector("#duoName" + i).value.trim(); }))); } catch (err) { /* tant pis */ }
+  startDuo(names, duoPairs);
 });
 (function () {
   const saved = readSaved("memory-duo");
-  if (Array.isArray(saved)) { document.querySelector("#duoName1").value = saved[0] || ""; document.querySelector("#duoName2").value = saved[1] || ""; }
+  if (Array.isArray(saved)) { [1, 2, 3, 4].forEach(function (i) { document.querySelector("#duoName" + i).value = saved[i - 1] || ""; }); }
 })();
-document.querySelector("#setupClose").addEventListener("click", function () { sfx.ui(); showScreen("intro"); });
+document.querySelector("#setupClose").addEventListener("click", function () { sfx.ui(); showScreen(setupReturn); });
 
 // ----- le profil : missions, succès, statistiques -----
 let profileTab = "missions";
@@ -8130,6 +8336,12 @@ function renderStats(box) {
     ["👫", "Parties à deux", fmt(s.duoGames || 0)],
     ["⚔️", "Battles gagnées", (s.battleWins || 0) + " sur " + (s.battles || 0)],
     ["⏱️", "Record de survie", (s.survieBest || 0) + " paires"],
+    ["🐉", "Boss battus", (bank.boss || 0) + "/" + BOSSES.length],
+    ["💀", "Record de mort subite", (s.subiteBest || 0) + " paires"],
+    ["📸", "Record de mémoire photo", (s.photoRounds || 0) + " manches"],
+    ["🏁", "Contre-la-montre (8 / 12 / 16)", CHRONO.map(function (c) { return s["chrono" + c.pairs] ? formatTime(s["chrono" + c.pairs]) : "—"; }).join(" / ")],
+    ["🔢", "Parties de maths gagnées", fmt(s.w_maths || 0)],
+    ["🇬🇧", "Parties d'anglais gagnées", fmt(s.w_anglais || 0)],
     ["📅", "Défis du jour réussis", fmt(s.defis || 0)],
     ["🎁", "Jours d'affilée (record)", fmt(s.loginBest || 0)],
     ["🛍️", "Objets achetés", fmt(s.bought || 0)],
@@ -8324,6 +8536,376 @@ document.querySelector("#settingsBtn").addEventListener("click", function () { a
 document.querySelector("#giftBtn").addEventListener("click", function () { audioReady(); openGift(); });
 document.querySelector("#resumeBtn").addEventListener("click", function () { audioReady(); resumeGame(); });
 document.querySelector("#storeBtn").addEventListener("click", function () { audioReady(); openShop("intro"); goShopTab("offres"); });
+
+// =====================================================================
+// ===== ENCORE PLUS DE MODES : boss, mort subite, photo, chrono, maths, anglais =====
+// =====================================================================
+let boss = null;      // { i, lives, max } : le combat contre un boss
+let rounds = null;    // { round, total, lives } : la mort subite et la mémoire photo
+let learn = null;     // { kind: "maths" ou "anglais", topic } : apprendre en jouant
+let chronoIdx = 0;    // la taille choisie au contre-la-montre
+function rint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+// La barre du haut (celle de la battle) sert aussi au robot, aux amis et aux boss
+function hideTopBar() {
+  if (battle || versus || boss) { return; }
+  document.body.classList.remove("in-battle", "in-versus", "in-boss");
+  document.querySelector("#battleBar").hidden = true;
+}
+function endBoss() {
+  if (!boss) { return; }
+  boss = null;
+  document.body.classList.remove("in-boss");
+  hideTopBar();
+}
+function topChips() { return ["#bpMe", "#bpThem", "#bp3", "#bp4"].map(function (id) { return document.querySelector(id); }); }
+
+// ----- les boss -----
+function bossUnlocked(i) { return ownerMode || i <= (bank.boss || 0); }
+function startBoss(i) {
+  sfx.ui();
+  leaveModes();
+  mode = "boss";
+  level = 0;
+  const b = BOSSES[i];
+  boss = { i: i, lives: b.lives, max: b.lives };
+  pairCount = b.pairs;
+  document.body.classList.add("in-battle", "in-versus", "in-boss");
+  document.querySelector("#battleBar").hidden = false;
+  newGame();
+  renderBossBar();
+  const r = round;
+  later(1.3, function () { if (r === round) { sayBig(b.face + " " + b.name, "trouve ses " + b.pairs + " paires pour le battre", "combo"); } });
+}
+function renderBossBar() {
+  if (!boss) { return; }
+  const b = BOSSES[boss.i], chips = topChips();
+  fillChip(chips[0], look.emoji, "❤️".repeat(boss.lives) + "🖤".repeat(Math.max(0, boss.max - boss.lives)), boss.lives, boss.max);
+  fillChip(chips[1], b.face, b.name, pairCount - pairs, pairCount);
+  chips[0].hidden = chips[1].hidden = false;
+  chips[2].hidden = chips[3].hidden = true;
+  chips[0].classList.remove("lead");
+  chips[1].classList.toggle("lead", true);
+  const left = b.time ? Math.max(0, b.time - seconds) : 0;
+  document.querySelector("#bTurn").textContent = "Boss " + (boss.i + 1) + "/" + BOSSES.length + (b.time ? "  ⏱️ " + formatTime(left) : "") + (b.shuffle ? "  🔀" : "") + (b.spin ? "  🌀" : "");
+}
+// Une paire trouvée : le boss perd des points de vie
+function bossDamage() {
+  renderBossBar();
+  const chip = document.querySelector("#bpThem");
+  chip.classList.remove("pop");
+  void chip.offsetWidth;
+  chip.classList.add("pop");
+}
+// Une erreur : le boss attaque, tu perds une vie
+function bossAttack(first, second) {
+  const b = BOSSES[boss.i];
+  combo = 0;
+  showCombo(0);
+  wobbleTile(first, -1);
+  wobbleTile(second, 1);
+  sfx.miss();
+  shake();
+  buzz([50, 40, 50]);
+  boss.lives = boss.lives - 1;
+  mascotReact("😵", 1.4);
+  sayBig(b.face + " attaque !", boss.lives > 0 ? "il te reste " + boss.lives + " vie" + (boss.lives > 1 ? "s" : "") : "plus de vies", "oops");
+  renderBossBar();
+  const chip = document.querySelector("#bpMe");
+  chip.classList.remove("pop");
+  void chip.offsetWidth;
+  chip.classList.add("pop");
+  if (boss.lives <= 0) { bossLost(); }
+}
+function bossWin() {
+  playing = false;
+  clearInterval(clock);
+  clock = null;
+  const i = boss.i, b = BOSSES[i];
+  const stars = boss.lives === boss.max ? 3 : boss.lives * 2 >= boss.max ? 2 : 1;
+  const first = i >= (bank.boss || 0);
+  bank.boss = Math.max(bank.boss || 0, i + 1);
+  bank.stats.bossWins = (bank.stats.bossWins || 0) + 1;
+  const base = Math.max(0, aura) + (first ? b.reward : Math.round(b.reward / 4));
+  const earned = passBoost(base);
+  bank.aura = bank.aura + earned;
+  trackGame({ won: true, stars: stars });
+  saveBank();
+  addToLeaderboard(base);
+  winParty();
+  renderBossBar();
+  const lives = boss.lives, r = round;
+  later(1.9, function () {
+    if (r !== round) { return; }
+    const next = BOSSES[i + 1];
+    showEnd2({
+      stars: stars, title: "Tu as battu " + b.name.replace(/^Le |^La |^L'/, function (m) { return m.toLowerCase(); }) + " " + b.face, earned: earned,
+      extra: first ? "boss battu pour la première fois" : "boss déjà battu",
+      cells: [[lives + " ❤️", "vies"], [moves, "coups"], [formatTime(seconds), "temps"], ["x" + bestCombo, "combo max"]],
+      record: next ? (first ? "Nouveau boss : " : "Boss suivant : ") + next.name + " " + next.face : "Tu as battu tous les boss ! 👑", isRecord: first,
+      replay: "Rejouer", next: next ? ["Boss suivant", "boss-next"] : ["Les boss", "boss"],
+    });
+  });
+}
+function bossLost(reason) {
+  if (!playing) { return; }
+  playing = false;
+  clearInterval(clock);
+  clock = null;
+  const b = BOSSES[boss.i];
+  mascotReact("😭", 2.2);
+  const earned = passBoost(Math.max(0, aura));
+  bank.aura = bank.aura + earned;
+  trackGame({ won: false, stars: 0 });
+  saveBank();
+  addToLeaderboard(Math.max(0, aura));
+  const r = round;
+  later(1.8, function () {
+    if (r !== round) { return; }
+    showEnd2({
+      stars: 0, title: b.name + " a gagné " + b.face, earned: earned, extra: reason || "",
+      cells: [[pairs + "/" + pairCount, "paires"], [moves, "coups"], [formatTime(seconds), "temps"], ["x" + bestCombo, "combo max"]],
+      record: "Astuce : chaque erreur coûte une vie, prends ton temps.", replay: "Réessayer", next: ["Les boss", "boss"],
+    });
+  });
+}
+
+// ----- la mort subite et la mémoire photo : des manches de plus en plus grandes -----
+function startSubite() {
+  sfx.ui();
+  leaveModes();
+  mode = "subite";
+  level = 0;
+  rounds = { round: 1, total: 0 };
+  pairCount = SUBITE.firstPairs;
+  newGame();
+  const r = round;
+  later(1.3, function () { if (r === round) { sayBig("Mort subite 💀", "une seule erreur et c'est fini", "combo"); } });
+}
+function startPhoto() {
+  sfx.ui();
+  leaveModes();
+  mode = "photo";
+  level = 0;
+  rounds = { round: 1, total: 0, lives: PHOTO.lives };
+  pairCount = PHOTO.firstPairs;
+  newGame();
+}
+function livesText() { return rounds && rounds.lives !== undefined ? "❤️".repeat(rounds.lives) + "🖤".repeat(PHOTO.lives - rounds.lives) : ""; }
+function roundMiss() {
+  if (mode === "subite") { roundsOver("Une erreur 💀", "Une seule erreur"); return; }
+  rounds.lives = rounds.lives - 1;
+  updateHud();
+  if (rounds.lives <= 0) { roundsOver("Plus de vies 💔", "Plus de vies"); }
+}
+function nextRound() {
+  rounds.round = rounds.round + 1;
+  const max = mode === "subite" ? SUBITE.maxPairs : PHOTO.maxPairs;
+  const first = mode === "subite" ? SUBITE.firstPairs : PHOTO.firstPairs;
+  sayBig("Manche " + rounds.round, "+1 paire", "combo");
+  launchConfetti();
+  const r = round;
+  later(1.3, function () {
+    if (r !== round || !rounds || !playing) { return; }
+    pairCount = Math.min(max, first + rounds.round - 1);
+    opened = [];
+    pairs = 0;
+    dealTiles(pairCount);
+    updateHud();
+    if (mode === "photo") { startFlash(photoLook(pairCount)); }
+  });
+}
+function roundsOver(big, title) {
+  if (!playing) { return; }
+  playing = false;
+  clearInterval(clock);
+  clock = null;
+  sfx.miss();
+  shake();
+  mascotReact("😵", 2);
+  sayBig(big, rounds.total + " paire" + (rounds.total > 1 ? "s" : ""), "oops");
+  const key = mode === "subite" ? "subiteBest" : "photoBest";
+  const best = bank.stats[key] || 0, total = rounds.total, done = rounds.round - 1;
+  const isRecord = total > best;
+  if (isRecord) { bank.stats[key] = total; }
+  if (mode === "photo") { bank.stats.photoRounds = Math.max(bank.stats.photoRounds || 0, done); }
+  const earned = passBoost(Math.max(0, aura));
+  bank.aura = bank.aura + earned;
+  trackGame({ won: false, stars: 0, pairs: total, rounds: done });
+  saveBank();
+  addToLeaderboard(Math.max(0, aura));
+  const stars = total >= 40 ? 3 : total >= 20 ? 2 : total >= 8 ? 1 : 0;
+  const r = round, name = MODE_NAMES[mode];
+  later(1.6, function () {
+    if (r !== round) { return; }
+    showEnd2({
+      stars: stars, title: name + " : " + total + " paire" + (total > 1 ? "s" : ""), earned: earned, extra: title,
+      cells: [[total, "paires"], [done, "manches finies"], [formatTime(seconds), "temps"], ["x" + bestCombo, "combo max"]],
+      record: isRecord ? "Nouveau record !" : "Record : " + best + " paires", isRecord: isRecord,
+      replay: "Rejouer", next: ["Tous les modes", "modes"],
+    });
+  });
+}
+// Les cartes se montrent quelques secondes (niveaux 📸 et mémoire photo)
+function startFlash(secs) {
+  flashPending = true;
+  const r = round;
+  later(1 + pairCount * 0.12, function () {
+    if (r !== round) { return; }
+    flashPending = false;
+    sayBig("Regarde bien 📸", secs + " secondes", "combo");
+    peekAll(secs);
+  });
+}
+
+// ----- le contre-la-montre -----
+function startChrono(k) {
+  sfx.ui();
+  leaveModes();
+  mode = "chrono";
+  level = 0;
+  chronoIdx = k;
+  pairCount = CHRONO[k].pairs;
+  newGame();
+  const r = round;
+  later(1.3, function () { if (r === round) { sayBig("Contre-la-montre ⏱️", "le chrono part à la première carte", "combo"); } });
+}
+function chronoFinish() {
+  playing = false;
+  clearInterval(clock);
+  clock = null;
+  const c = CHRONO[chronoIdx], key = "chrono" + c.pairs;
+  const best = bank.stats[key] || 0;
+  const isRecord = !best || seconds < best;
+  if (isRecord) { bank.stats[key] = seconds; }
+  const stars = seconds <= c.stars[0] ? 3 : seconds <= c.stars[1] ? 2 : 1;
+  const base = Math.max(0, aura) + (isRecord ? 500 : 0) + stars * 150;
+  const earned = passBoost(base);
+  bank.aura = bank.aura + earned;
+  trackGame({ won: true, stars: stars });
+  saveBank();
+  addToLeaderboard(base);
+  winParty();
+  const r = round;
+  later(1.9, function () {
+    if (r !== round) { return; }
+    showEnd2({
+      stars: stars, title: formatTime(seconds) + " pour " + c.pairs + " paires", earned: earned, extra: isRecord ? "bonus record +500" : "",
+      cells: [[formatTime(seconds), "temps"], [moves, "coups"], [aura, "aura"], ["x" + bestCombo, "combo max"]],
+      record: isRecord ? "Nouveau record !" : "Record : " + formatTime(best) + " (3 étoiles en " + formatTime(c.stars[0]) + ")", isRecord: isRecord,
+      replay: "Rejouer", next: ["Autre taille", "chrono"],
+    });
+  });
+}
+
+// ----- apprendre en jouant : maths et anglais -----
+function startLearn(kind, topic) {
+  sfx.ui();
+  leaveModes();
+  mode = kind;
+  level = 0;
+  learn = { kind: kind, topic: topic };
+  pairCount = LEARN_PAIRS;
+  newGame();
+  const r = round, name = kind === "maths" ? MATHS[topic].name : ANGLAIS[topic].name;
+  later(1.3, function () {
+    if (r === round) { sayBig(kind === "maths" ? "Maths : " + name : "Anglais : " + name, kind === "maths" ? "le calcul va avec son résultat" : "le mot anglais va avec son dessin", "combo"); }
+  });
+}
+// Les paires du mode pour apprendre : deux cartes différentes, et jamais deux réponses pareilles
+function learnPairs() {
+  const n = pairCount, out = [];
+  if (learn.kind === "anglais") {
+    shuffle(ANGLAIS[learn.topic].words.slice()).slice(0, n).forEach(function (w) { out.push({ a: w[0], b: w[1], ta: true }); });
+    return out;
+  }
+  const topic = MATHS[learn.topic].id, used = new Set();
+  for (let guard = 0; out.length < n && guard < 800; guard++) {
+    let q, r;
+    if (topic === "add") { const a = rint(1, 12), b = rint(1, 12); q = a + " + " + b; r = a + b; }
+    else if (topic === "sub") { const a = rint(5, 20), b = rint(1, a); q = a + " − " + b; r = a - b; }
+    else { const a = rint(2, 10), b = rint(2, 10); q = a + " × " + b; r = a * b; }
+    if (used.has(r)) { continue; }
+    used.add(r);
+    out.push({ a: q, b: String(r), ta: true, tb: true });
+  }
+  return out;
+}
+
+// ----- le choix dans la fenêtre « setup » : boss, chrono, maths, anglais -----
+function choiceCard(o) {
+  const b = document.createElement("button");
+  b.className = "robot-card" + (o.cls ? " " + o.cls : "") + (o.locked ? " locked" : "");
+  b.disabled = !!o.locked;
+  const face = document.createElement("span");
+  face.className = "rc-face";
+  face.textContent = o.locked ? "🔒" : o.face;
+  const info = document.createElement("span");
+  info.className = "rc-info";
+  const nm = document.createElement("b");
+  nm.textContent = o.name;
+  const ab = document.createElement("small");
+  ab.textContent = o.about;
+  info.append(nm, ab);
+  if (o.stat) { const st = document.createElement("small"); st.className = "rc-stat"; st.textContent = o.stat; info.append(st); }
+  b.append(face, info);
+  if (o.badge) { const w = document.createElement("span"); w.className = "rc-win"; w.textContent = o.badge; b.append(w); }
+  if (!o.locked) { b.addEventListener("click", function () { audioReady(); o.go(); }); }
+  return b;
+}
+function renderChoices(kind, box) {
+  if (kind === "boss") {
+    BOSSES.forEach(function (b, i) {
+      const beaten = i < (bank.boss || 0);
+      const traps = (b.time ? "⏱️ " + formatTime(b.time) + " " : "") + (b.shuffle ? "🔀 " : "") + (b.spin ? "🌀" : "");
+      box.append(choiceCard({
+        face: b.face, name: (i + 1) + ". " + b.name, about: b.pairs + " paires, " + b.lives + " vies " + traps,
+        stat: beaten ? "✅ battu" : bossUnlocked(i) ? "à battre !" : "", badge: "+" + fmt(beaten ? Math.round(b.reward / 4) : b.reward) + " ✨",
+        locked: !bossUnlocked(i), cls: beaten ? "done" : "", go: function () { startBoss(i); },
+      }));
+    });
+  } else if (kind === "chrono") {
+    CHRONO.forEach(function (c, k) {
+      const best = bank.stats["chrono" + c.pairs];
+      box.append(choiceCard({
+        face: c.face, name: c.name + " : " + c.pairs + " paires", about: "3 étoiles en moins de " + formatTime(c.stars[0]),
+        stat: best ? "record : " + formatTime(best) : "pas encore de record", go: function () { startChrono(k); },
+      }));
+    });
+  } else if (kind === "maths") {
+    MATHS.forEach(function (m, k) {
+      box.append(choiceCard({ face: m.face, name: m.name, about: m.about, stat: LEARN_PAIRS + " paires", go: function () { startLearn("maths", k); } }));
+    });
+  } else {
+    ANGLAIS.forEach(function (a, k) {
+      box.append(choiceCard({ face: a.face, name: a.name, about: a.words.slice(0, 3).map(function (w) { return w[0] + " " + w[1]; }).join(", ") + "…", stat: LEARN_PAIRS + " paires", go: function () { startLearn("anglais", k); } }));
+    });
+  }
+}
+const SETUP_TEXT = {
+  boss: ["Les boss", "Trouve toutes les paires du boss avant de perdre tes vies : chaque erreur, il t'attaque. Bats-le pour débloquer le suivant."],
+  chrono: ["Contre-la-montre", "Trouve toutes les paires le plus vite possible. Le chrono part à la première carte."],
+  maths: ["Maths", "Chaque calcul va avec son résultat : 7 + 5 va avec 12. Retrouve toutes les paires !"],
+  anglais: ["Anglais", "Chaque mot anglais va avec son dessin : cat va avec 🐱. Retrouve toutes les paires !"],
+};
+
+// ----- la fenêtre « Tous les modes » -----
+function openModes() { sfx.ui(); updateHub(); showScreen("modes"); }
+document.querySelectorAll("#modes [data-mode]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    audioReady();
+    const m = b.dataset.mode;
+    if (m === "chill") { startLevel(0); if (!tutoDone() && !tuto.on) { startTuto(); } }
+    else if (m === "tryhard") { openLevels("modes"); }
+    else if (m === "subite") { startSubite(); }
+    else if (m === "photo") { startPhoto(); }
+    else if (m === "defi") { startDefi(); }
+    else if (m === "battle") { openBattle("modes"); }
+    else { openSetup(m); }
+  });
+});
+document.querySelector("#modesClose").addEventListener("click", function () { sfx.ui(); showScreen("intro"); });
+document.querySelector("#allModesBtn").addEventListener("click", function () { audioReady(); openModes(); });
+document.querySelector("#bossBtn").addEventListener("click", function () { audioReady(); openSetup("boss"); });
 
 function start() {
   if (!gl) { document.querySelector("#nogl").hidden = false; return; }

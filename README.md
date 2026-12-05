@@ -15,9 +15,15 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 
 - **Chill** : 6 paires, tranquille. La toute première partie a un petit tutoriel.
 - **Tryhard** : 100 niveaux dans 10 mondes (les bases, les pros, les légendes, la jungle, l'océan, le volcan, la banquise, l'espace, le labyrinthe, le trône). Chaque niveau gagné ouvre le suivant et donne jusqu'à 3 étoiles. Les pièges : chrono ⏱️, coups comptés 🎯, cartes qui se mélangent 🔀, plateau qui tourne 🌀, cartes montrées quelques secondes au début 📸.
-- **Robot** : contre l'ordinateur, chacun son tour, en Facile, Moyen ou Fort (sa mémoire est plus ou moins bonne).
-- **À deux** : deux joueurs sur le même écran, chacun son tour.
+- **Boss** : 10 monstres à battre, du loup au roi des monstres. Chaque erreur, le boss t'attaque et tu perds une vie ; bats-le pour débloquer le suivant.
 - **Survie** : le temps file, chaque paire en rajoute, les plateaux grandissent. Tiens le plus longtemps possible.
+- **Mort subite** : une seule erreur et c'est fini ; chaque plateau fini en amène un plus grand.
+- **Mémoire photo** : les cartes se montrent quelques secondes au début de chaque manche, puis à toi (3 vies).
+- **Contre-la-montre** : 8, 12 ou 16 paires, le plus vite possible, avec un record pour chaque taille.
+- **Maths** : chaque calcul va avec son résultat (additions, soustractions, multiplications).
+- **Anglais** : chaque mot anglais va avec son dessin (les animaux, à manger, le monde).
+- **Robot** : contre l'ordinateur, chacun son tour, en Facile, Moyen ou Fort (sa mémoire est plus ou moins bonne).
+- **Entre amis** : de 2 à 4 joueurs sur le même écran, chacun son tour.
 - **Défi du jour** : le même plateau pour tout le monde, une règle différente chaque jour, une grosse récompense.
 - **Battle 1 contre 1** : une course en ligne contre de vrais joueurs. Chacun a son plateau, départ en même temps (3, 2, 1, GO), et le premier qui trouve toutes ses paires gagne. Partie rapide, ou défi entre amis avec un code.
 - **Classement** : toute l'aura gagnée en jouant, seulement pour les comptes vérifiés.
@@ -26,7 +32,7 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 
 - **Niveau du joueur** (jusqu'au niveau 100) : chaque partie donne de l'XP, chaque niveau donne de l'aura et des bonus.
 - **Missions du jour** : trois missions (facile, moyenne, dure) et un coffre quand les trois sont réussies.
-- **Succès** : 47 défis pour toujours, chacun rapporte de l'aura.
+- **Succès** : 58 défis pour toujours, chacun rapporte de l'aura.
 - **Cadeau du jour** : 7 jours de cadeaux de plus en plus gros (si on rate un jour, ça recommence).
 - **Statistiques** : parties, victoires, paires, meilleur combo, record de survie, robots battus…
 - **Pause** : le bouton ⏸ met la partie en pause, « Reprendre la partie » la relance.
@@ -81,7 +87,7 @@ Tout est dans `index.html`, en haut du code :
 
 - `SETTINGS` : le titre, la mascotte, les icônes 3D des cartes (18 au choix), les couleurs, les sons.
 - `WORLDS` et `LEVELS` : les mondes et les niveaux tryhard (paires, chrono, coups, mélange, plateau qui tourne, flash).
-- `ROBOT`, `SURVIE`, `DEFIS` : les réglages du robot, de la survie et des défis du jour.
+- `ROBOT`, `SURVIE`, `DEFIS`, `BOSSES`, `SUBITE`, `PHOTO`, `CHRONO`, `MATHS`, `ANGLAIS` : les réglages des autres modes.
 - `BATTLE` : la taille d'une battle et ce qu'elle rapporte.
 - `SHOP` : les articles de la boutique et leurs prix. Tu peux ajouter les tiens.
 - `PAYMENTS` : les packs d'étoiles, les offres du Magasin et les Pass vendus avec de l'argent.
