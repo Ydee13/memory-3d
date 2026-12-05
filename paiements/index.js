@@ -13,13 +13,12 @@ const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestor
 initializeApp();
 const db = getFirestore();
 
-// Le prix payé (en centimes, avant taxes) → l'aura donnée.
-// Garde exactement les mêmes packs que PAYMENTS dans index.html.
-const PACKS = {
-  99: 2500,     // 0,99 €  Poignée d'étoiles
-  249: 7000,    // 2,49 €  Sac d'étoiles
-  499: 16000,   // 4,99 €  Coffre d'étoiles
-  999: 35000,   // 9,99 €  Trésor d'étoiles
+// Le prix payé (en centimes, avant taxes) → ce qu'on donne.
+// Garde exactement les mêmes que PAYMENTS.packs et PAYMENTS.offers dans index.html (et que worker.js).
+const PRODUCTS = {
+  99: { aura: 2500 }, 249: { aura: 7000 }, 499: { aura: 16000 }, 999: { aura: 35000 }, 1999: { aura: 80000 }, 4999: { aura: 220000 },
+  199: { aura: 6000, offer: "depart" }, 299: { aura: 3000, offer: "licornes" }, 349: { aura: 4000, offer: "pirates" },
+  599: { aura: 20000, offer: "champion" }, 799: { aura: 25000, offer: "royal" }, 1499: { aura: 60000, offer: "ultime" },
 };
 
 // Le prix mensuel du Pass (en centimes, avant taxes) → le Pass. Les mêmes que PAYMENTS.passes dans index.html.
@@ -70,7 +69,8 @@ functions.http("stripeWebhook", async function (req, res) {
     res.json(await subscriptionStarted(session, uid));
     return;
   }
-  const aura = PACKS[session.amount_subtotal];
+  const product = PRODUCTS[session.amount_subtotal];
+  const aura = product && product.aura;
   if (!uid || !aura) {
     console.error("Paiement sans joueur ou pack inconnu", session.id, session.amount_subtotal);
     res.json({ inconnu: true });
@@ -87,7 +87,9 @@ functions.http("stripeWebhook", async function (req, res) {
       email: (session.customer_details && session.customer_details.email) || "",
       created: FieldValue.serverTimestamp(),
     });
-    tx.set(wallet, { bought: FieldValue.increment(aura), purchases: FieldValue.increment(1), updated: FieldValue.serverTimestamp() }, { merge: true });
+    const gift = { bought: FieldValue.increment(aura), purchases: FieldValue.increment(1), updated: FieldValue.serverTimestamp() };
+    if (product.offer) { gift.offers = { [product.offer]: FieldValue.increment(1) }; }
+    tx.set(wallet, gift, { merge: true });
   });
   res.json({ ok: true });
 });

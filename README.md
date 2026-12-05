@@ -10,15 +10,42 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 
 - Retourne deux cartes : si elles sont pareilles, elles restent ouvertes. Trouve toutes les paires en un minimum de coups.
 - Enchaîne les paires sans te tromper pour faire monter ton combo et ton aura.
-- Dépense ton aura à la boutique : plus de 400 objets, du commun au mythique.
-  - Dos de cartes en 16 finitions : holo, métal, galaxie, néon, marbre, carbone, arc-en-ciel, paillettes, lave, glace, camouflage, bois, plasma, pixel, nacre et tigre.
-  - Thèmes de cartes : les dessins changent (animaux, Noël, espace, desserts, sport, Halloween, méga mix…).
-  - Tapis à 14 motifs, tables, plus de 100 mascottes, effets de victoire, sons (avec écho, accords et vibrato), titres et bonus.
-  - Chaque jour, trois promos (-50 %, -40 % et -30 %), les mêmes pour tout le monde, jusqu'à minuit.
-- **Chill** : 6 paires, tranquille.
-- **Tryhard** : 10 niveaux qui se débloquent un par un, de 8 à 18 paires, avec des niveaux contre la montre et des niveaux où les cartes cachées changent de place.
-- **Battle 1 contre 1** : une course en ligne contre de vrais joueurs. Chacun a son plateau, départ en même temps (3, 2, 1, GO), et le premier qui trouve toutes ses paires gagne. On voit l'avancement de l'autre en direct. Partie rapide, ou défi entre amis avec un code.
+
+### Les modes
+
+- **Chill** : 6 paires, tranquille. La toute première partie a un petit tutoriel.
+- **Tryhard** : 100 niveaux dans 10 mondes (les bases, les pros, les légendes, la jungle, l'océan, le volcan, la banquise, l'espace, le labyrinthe, le trône). Chaque niveau gagné ouvre le suivant et donne jusqu'à 3 étoiles. Les pièges : chrono ⏱️, coups comptés 🎯, cartes qui se mélangent 🔀, plateau qui tourne 🌀, cartes montrées quelques secondes au début 📸.
+- **Robot** : contre l'ordinateur, chacun son tour, en Facile, Moyen ou Fort (sa mémoire est plus ou moins bonne).
+- **À deux** : deux joueurs sur le même écran, chacun son tour.
+- **Survie** : le temps file, chaque paire en rajoute, les plateaux grandissent. Tiens le plus longtemps possible.
+- **Défi du jour** : le même plateau pour tout le monde, une règle différente chaque jour, une grosse récompense.
+- **Battle 1 contre 1** : une course en ligne contre de vrais joueurs. Chacun a son plateau, départ en même temps (3, 2, 1, GO), et le premier qui trouve toutes ses paires gagne. Partie rapide, ou défi entre amis avec un code.
 - **Classement** : toute l'aura gagnée en jouant, seulement pour les comptes vérifiés.
+
+### La progression
+
+- **Niveau du joueur** (jusqu'au niveau 100) : chaque partie donne de l'XP, chaque niveau donne de l'aura et des bonus.
+- **Missions du jour** : trois missions (facile, moyenne, dure) et un coffre quand les trois sont réussies.
+- **Succès** : 47 défis pour toujours, chacun rapporte de l'aura.
+- **Cadeau du jour** : 7 jours de cadeaux de plus en plus gros (si on rate un jour, ça recommence).
+- **Statistiques** : parties, victoires, paires, meilleur combo, record de survie, robots battus…
+- **Pause** : le bouton ⏸ met la partie en pause, « Reprendre la partie » la relance.
+- **Réglages** : sons, musique (fabriquée par le navigateur), vibrations, animations douces, tutoriel, règles.
+
+### La boutique (avec l'aura gagnée en jouant)
+
+- Plus de 400 objets, du commun au mythique.
+- Dos de cartes en 16 finitions : holo, métal, galaxie, néon, marbre, carbone, arc-en-ciel, paillettes, lave, glace, camouflage, bois, plasma, pixel, nacre et tigre.
+- Thèmes de cartes : les dessins changent (animaux, Noël, espace, desserts, sport, Halloween, méga mix…).
+- Tapis à 14 motifs, tables, plus de 100 mascottes, effets de victoire, sons, titres et bonus.
+- Chaque jour, trois promos (-50 %, -40 % et -30 %), les mêmes pour tout le monde.
+
+### Le Magasin (avec du vrai argent, toujours avec un adulte)
+
+- **Offres** : Pack de départ, Pack Licornes, Pack Pirates, Pack Champion, Pack Royal et Pack Ultime, avec des étoiles, des bonus et des objets qu'on ne trouve que là (thèmes Licornes et Pirates, cartes, tapis, mascottes, effets, sons, titres).
+- **Étoiles** : 6 packs, de 0,99 € à 49,99 €.
+- **Pass VIP** : 3 abonnements (Bronze, Argent, Or).
+- Paiement par Stripe, avec une question pour les parents avant chaque achat. Tout est expliqué dans `PAIEMENTS.md`.
 
 La 3D (cartes en volume, lumière, ombres, confettis) est dessinée par un petit moteur WebGL 2 écrit dans `index.html`, sans aucune bibliothèque à télécharger.
 
@@ -53,10 +80,11 @@ tout est expliqué dans [PAIEMENTS.md](PAIEMENTS.md).
 Tout est dans `index.html`, en haut du code :
 
 - `SETTINGS` : le titre, la mascotte, les icônes 3D des cartes (18 au choix), les couleurs, les sons.
-- `LEVELS` : les niveaux tryhard (paires, chrono, mélange).
+- `WORLDS` et `LEVELS` : les mondes et les niveaux tryhard (paires, chrono, coups, mélange, plateau qui tourne, flash).
+- `ROBOT`, `SURVIE`, `DEFIS` : les réglages du robot, de la survie et des défis du jour.
 - `BATTLE` : la taille d'une battle et ce qu'elle rapporte.
 - `SHOP` : les articles de la boutique et leurs prix. Tu peux ajouter les tiens.
-- `PAYMENTS` : les packs d'étoiles et les Pass vendus avec de l'argent.
+- `PAYMENTS` : les packs d'étoiles, les offres du Magasin et les Pass vendus avec de l'argent.
 - Le défi d'une ligne : cherche `DÉFI` et déclenche un super-pouvoir (`confetti()`, `snowStorm()`, `shake()`, `rainbowSky()`, `giant()`, `disco()`, `peek()`).
 
 Le site se met à jour tout seul à chaque modification envoyée sur la branche `main`.

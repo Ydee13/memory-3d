@@ -1,7 +1,8 @@
 // Memory 3D : le programme qui reçoit les paiements de Stripe (version Cloudflare Workers, gratuite).
 // Stripe l'appelle après chaque paiement ; il vérifie la signature de Stripe, puis écrit dans Firestore,
 // dans wallets/{uid} :
-//   - bought : l'aura achetée en packs (le jeu l'ajoute à la banque du joueur) ;
+//   - bought : l'aura achetée en packs et en offres (le jeu l'ajoute à la banque du joueur) ;
+//   - offers : combien de fois chaque offre du Magasin a été payée (le jeu donne ses objets et ses bonus) ;
 //   - sub : le Pass (abonnement) du joueur et sa date de fin, mise à jour à chaque mois payé ou arrêté.
 // Personne d'autre ne peut écrire dans wallets : les règles Firestore l'interdisent aux joueurs.
 //
@@ -10,12 +11,21 @@
 //   FIREBASE_SERVICE_ACCOUNT : le fichier JSON du compte de service Firebase (copié en entier)
 // Et, seulement pendant les essais avec la fausse carte : la variable ALLOW_TEST = 1 (à enlever ensuite).
 
-// Le prix payé (en centimes, avant taxes) → l'aura donnée. Les mêmes packs que PAYMENTS dans index.html.
-const PACKS = {
-  99: 2500,     // 0,99 €  Poignée d'étoiles
-  249: 7000,    // 2,49 €  Sac d'étoiles
-  499: 16000,   // 4,99 €  Coffre d'étoiles
-  999: 35000,   // 9,99 €  Trésor d'étoiles
+// Le prix payé (en centimes, avant taxes) → ce qu'on donne. Les mêmes que PAYMENTS.packs et PAYMENTS.offers dans index.html.
+// Chaque prix doit être différent : c'est lui qui dit ce qui a été acheté.
+const PRODUCTS = {
+  99: { aura: 2500 },                        // 0,99 €   Poignée d'étoiles
+  249: { aura: 7000 },                       // 2,49 €   Sac d'étoiles
+  499: { aura: 16000 },                      // 4,99 €   Coffre d'étoiles
+  999: { aura: 35000 },                      // 9,99 €   Trésor d'étoiles
+  1999: { aura: 80000 },                     // 19,99 €  Montagne d'étoiles
+  4999: { aura: 220000 },                    // 49,99 €  Galaxie d'étoiles
+  199: { aura: 6000, offer: "depart" },      // 1,99 €   Pack de départ
+  299: { aura: 3000, offer: "licornes" },    // 2,99 €   Pack Licornes
+  349: { aura: 4000, offer: "pirates" },     // 3,49 €   Pack Pirates
+  599: { aura: 20000, offer: "champion" },   // 5,99 €   Pack Champion
+  799: { aura: 25000, offer: "royal" },      // 7,99 €   Pack Royal
+  1499: { aura: 60000, offer: "ultime" },    // 14,99 €  Pack Ultime
 };
 // Le prix mensuel du Pass (en centimes, avant taxes) → le Pass. Les mêmes que PAYMENTS.passes dans index.html.
 const PASSES = {
@@ -54,16 +64,23 @@ async function handle(event, db) {
   if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") { return { attente: true }; }
   const uid = session.client_reference_id;
   if (session.mode === "subscription") { return subscriptionStarted(session, uid, db); }
-  const aura = PACKS[session.amount_subtotal];
-  if (!uid || !aura) {
+  const product = PRODUCTS[session.amount_subtotal];
+  if (!uid || !product) {
     console.error("Paiement sans joueur ou pack inconnu", session.id, session.amount_subtotal);
     return { inconnu: true };
   }
+  const aura = product.aura;
+  const gifts = [
+    { fieldPath: "bought", increment: { integerValue: String(aura) } },
+    { fieldPath: "purchases", increment: { integerValue: "1" } },
+    { fieldPath: "updated", setToServerValue: "REQUEST_TIME" },
+  ];
+  if (product.offer) { gifts.push({ fieldPath: "offers." + product.offer, increment: { integerValue: "1" } }); }
   // Une seule fois par paiement : le document payments/{id} ne doit pas déjà exister
   const done = await db.commit([
     {
       update: db.doc("payments/" + session.id, {
-        uid: uid, aura: aura, amount: session.amount_total || 0, currency: session.currency || "",
+        uid: uid, aura: aura, offer: product.offer || "", amount: session.amount_total || 0, currency: session.currency || "",
         email: (session.customer_details && session.customer_details.email) || "",
       }),
       currentDocument: { exists: false },
@@ -72,11 +89,7 @@ async function handle(event, db) {
     {
       update: db.doc("wallets/" + uid, {}),
       updateMask: { fieldPaths: [] },
-      updateTransforms: [
-        { fieldPath: "bought", increment: { integerValue: String(aura) } },
-        { fieldPath: "purchases", increment: { integerValue: "1" } },
-        { fieldPath: "updated", setToServerValue: "REQUEST_TIME" },
-      ],
+      updateTransforms: gifts,
     },
   ]);
   return done ? { ok: true } : { deja: true };

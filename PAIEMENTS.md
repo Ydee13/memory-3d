@@ -36,13 +36,19 @@ Tant que les liens de paiement sont vides dans `PAYMENTS` (dans `index.html`), l
 
 1. Crée un compte sur [stripe.com](https://stripe.com) (un adulte), et termine l'activation du compte.
 2. **Paramètres → Moyens de paiement** : active les cartes, Apple Pay, Google Pay et PayPal.
-3. **Catalogue de produits** :
-   - 4 produits avec un **prix unique** en EUR : 0,99 € · 2,49 € · 4,99 € · 9,99 € (les packs) ;
-   - 3 produits avec un **prix récurrent mensuel** en EUR : 1,99 € · 3,99 € · 6,99 € (les Pass).
+3. **Catalogue de produits** (15 produits, tous en EUR) :
+   - les packs d'étoiles, **prix unique** : 0,99 € (Poignée) · 2,49 € (Sac) · 4,99 € (Coffre) · 9,99 € (Trésor) ·
+     19,99 € (Montagne) · 49,99 € (Galaxie) ;
+   - les offres du Magasin, **prix unique** : 1,99 € (Pack de départ) · 2,99 € (Pack Licornes) · 3,49 € (Pack Pirates) ·
+     5,99 € (Pack Champion) · 7,99 € (Pack Royal) · 14,99 € (Pack Ultime) ;
+   - les Pass, **prix récurrent mensuel** : 1,99 € · 3,99 € · 6,99 €.
+   Les prix doivent rester exactement ceux-là : le programme reconnaît ce qui a été acheté grâce au prix
+   (voir `PRODUCTS` et `PASSES` dans `paiements/worker.js`). Pour changer un prix, change-le partout.
 4. Pour chaque produit : **Créer un lien de paiement**.
    Dans « Après le paiement », choisis « Ne pas afficher de page de confirmation » et mets
    `https://angelovds.me/memory-3d/?merci=1`.
-5. Garde les 7 liens (`https://buy.stripe.com/...`).
+5. Garde les 15 liens (`https://buy.stripe.com/...`) : dans `index.html`, colle-les dans `link` de
+   `PAYMENTS.packs`, `PAYMENTS.offers` et `PAYMENTS.passes`.
 6. **Paramètres → Facturation → Portail client** : active-le (changer de Pass, l'arrêter, voir ses factures),
    puis copie le **lien de connexion** du portail (`https://billing.stripe.com/p/login/...`).
    C'est obligatoire : un abonnement doit pouvoir s'arrêter facilement.
