@@ -28,11 +28,18 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 - **Battle 1 contre 1** : une course en ligne contre de vrais joueurs. Chacun a son plateau, départ en même temps (3, 2, 1, GO), et le premier qui trouve toutes ses paires gagne. Partie rapide, ou défi entre amis avec un code.
 - **Classement** : toute l'aura gagnée en jouant, seulement pour les comptes vérifiés.
 
+### Le pass de combat
+
+- Une nouvelle saison chaque mois, 12 saisons différentes : le royaume des glaces, cœurs et bonbons, le printemps fleuri, la chasse aux œufs, la jungle sauvage, vacances à la plage, feux d'artifice, le Far West, la rentrée des génies, la nuit hantée, robots et néons, le village du Père Noël.
+- 30 paliers : on monte en jouant (l'XP des parties et des missions).
+- Un parcours gratuit (aura, bonus, un titre et une table de la saison) et un parcours Premium à 9,99 € pour le mois (une carte, une carte légendaire, un thème, un tapis, une mascotte, un effet et un titre exclusifs, plus de l'aura et des bonus). Un seul paiement, pas d'abonnement.
+- Les objets gagnés restent pour toujours ; ceux des autres mois n'apparaissent dans la boutique que quand on les a.
+
 ### La progression
 
 - **Niveau du joueur** (jusqu'au niveau 100) : chaque partie donne de l'XP, chaque niveau donne de l'aura et des bonus.
 - **Missions du jour** : trois missions (facile, moyenne, dure) et un coffre quand les trois sont réussies.
-- **Succès** : 58 défis pour toujours, chacun rapporte de l'aura.
+- **Succès** : 60 défis pour toujours, chacun rapporte de l'aura.
 - **Cadeau du jour** : 7 jours de cadeaux de plus en plus gros (si on rate un jour, ça recommence).
 - **Statistiques** : parties, victoires, paires, meilleur combo, record de survie, robots battus…
 - **Pause** : le bouton ⏸ met la partie en pause, « Reprendre la partie » la relance.
@@ -49,6 +56,7 @@ Un jeu de Memory en 3D, à jouer dans le navigateur ou à installer sur son tél
 ### Le Magasin (avec du vrai argent, toujours avec un adulte)
 
 - **Offres** : Pack de départ, Pack Licornes, Pack Pirates, Pack Champion, Pack Royal et Pack Ultime, avec des étoiles, des bonus et des objets qu'on ne trouve que là (thèmes Licornes et Pirates, cartes, tapis, mascottes, effets, sons, titres).
+- **Pass de combat Premium** : 9,99 € pour le mois en cours.
 - **Étoiles** : 6 packs, de 0,99 € à 49,99 €.
 - **Pass VIP** : 3 abonnements (Bronze, Argent, Or).
 - Paiement par Stripe, avec une question pour les parents avant chaque achat. Tout est expliqué dans `PAIEMENTS.md`.
@@ -90,7 +98,8 @@ Tout est dans `index.html`, en haut du code :
 - `ROBOT`, `SURVIE`, `DEFIS`, `BOSSES`, `SUBITE`, `PHOTO`, `CHRONO`, `MATHS`, `ANGLAIS` : les réglages des autres modes.
 - `BATTLE` : la taille d'une battle et ce qu'elle rapporte.
 - `SHOP` : les articles de la boutique et leurs prix. Tu peux ajouter les tiens.
-- `PAYMENTS` : les packs d'étoiles, les offres du Magasin et les Pass vendus avec de l'argent.
+- `SEASONS` : les 12 saisons du pass de combat et leurs objets (`BP_TIERS`, `BP_TIER_XP` pour les paliers).
+- `PAYMENTS` : les packs d'étoiles, les offres du Magasin, les Pass et le pass de combat vendus avec de l'argent.
 - Le défi d'une ligne : cherche `DÉFI` et déclenche un super-pouvoir (`confetti()`, `snowStorm()`, `shake()`, `rainbowSky()`, `giant()`, `disco()`, `peek()`).
 
 Le site se met à jour tout seul à chaque modification envoyée sur la branche `main`.

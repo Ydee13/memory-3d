@@ -3,6 +3,7 @@
 // dans wallets/{uid} :
 //   - bought : l'aura achetée en packs et en offres (le jeu l'ajoute à la banque du joueur) ;
 //   - offers : combien de fois chaque offre du Magasin a été payée (le jeu donne ses objets et ses bonus) ;
+//   - bp : les pass de combat Premium payés, un par mois (bp.s2026_12 = true pour décembre 2026) ;
 //   - sub : le Pass (abonnement) du joueur et sa date de fin, mise à jour à chaque mois payé ou arrêté.
 // Personne d'autre ne peut écrire dans wallets : les règles Firestore l'interdisent aux joueurs.
 //
@@ -17,7 +18,8 @@ const PRODUCTS = {
   99: { aura: 2500 },                        // 0,99 €   Poignée d'étoiles
   249: { aura: 7000 },                       // 2,49 €   Sac d'étoiles
   499: { aura: 16000 },                      // 4,99 €   Coffre d'étoiles
-  999: { aura: 35000 },                      // 9,99 €   Trésor d'étoiles
+  899: { aura: 35000 },                      // 8,99 €   Trésor d'étoiles
+  999: { aura: 0, battlepass: true },        // 9,99 €   Pass de combat Premium du mois en cours
   1999: { aura: 80000 },                     // 19,99 €  Montagne d'étoiles
   4999: { aura: 220000 },                    // 49,99 €  Galaxie d'étoiles
   199: { aura: 6000, offer: "depart" },      // 1,99 €   Pack de départ
@@ -76,23 +78,32 @@ async function handle(event, db) {
     { fieldPath: "updated", setToServerValue: "REQUEST_TIME" },
   ];
   if (product.offer) { gifts.push({ fieldPath: "offers." + product.offer, increment: { integerValue: "1" } }); }
+  // le pass de combat : celui du mois du paiement (à l'heure de Paris)
+  const season = product.battlepass ? seasonKey((session.created || Date.now() / 1000) * 1000) : "";
   // Une seule fois par paiement : le document payments/{id} ne doit pas déjà exister
   const done = await db.commit([
     {
       update: db.doc("payments/" + session.id, {
-        uid: uid, aura: aura, offer: product.offer || "", amount: session.amount_total || 0, currency: session.currency || "",
+        uid: uid, aura: aura, offer: product.offer || "", season: season, amount: session.amount_total || 0, currency: session.currency || "",
         email: (session.customer_details && session.customer_details.email) || "",
       }),
       currentDocument: { exists: false },
       updateTransforms: [{ fieldPath: "created", setToServerValue: "REQUEST_TIME" }],
     },
     {
-      update: db.doc("wallets/" + uid, {}),
-      updateMask: { fieldPaths: [] },
+      update: db.doc("wallets/" + uid, season ? { bp: { [season]: true } } : {}),
+      updateMask: { fieldPaths: season ? ["bp." + season] : [] },
       updateTransforms: gifts,
     },
   ]);
   return done ? { ok: true } : { deja: true };
+}
+
+// Le mois à Paris (« s2026_12 ») : c'est le pass de combat de ce mois-là qui est débloqué
+function seasonKey(ms) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit" }).formatToParts(new Date(ms));
+  const get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+  return "s" + get("year") + "_" + get("month");
 }
 
 // Un abonnement vient d'être payé pour la première fois : on note à qui il appartient

@@ -36,9 +36,11 @@ Tant que les liens de paiement sont vides dans `PAYMENTS` (dans `index.html`), l
 
 1. Crée un compte sur [stripe.com](https://stripe.com) (un adulte), et termine l'activation du compte.
 2. **Paramètres → Moyens de paiement** : active les cartes, Apple Pay, Google Pay et PayPal.
-3. **Catalogue de produits** (15 produits, tous en EUR) :
-   - les packs d'étoiles, **prix unique** : 0,99 € (Poignée) · 2,49 € (Sac) · 4,99 € (Coffre) · 9,99 € (Trésor) ·
+3. **Catalogue de produits** (16 produits, tous en EUR) :
+   - les packs d'étoiles, **prix unique** : 0,99 € (Poignée) · 2,49 € (Sac) · 4,99 € (Coffre) · 8,99 € (Trésor) ·
      19,99 € (Montagne) · 49,99 € (Galaxie) ;
+   - le **pass de combat Premium**, **prix unique** de 9,99 € (un seul produit pour tous les mois : le programme
+     débloque le pass du mois où le paiement a lieu, à l'heure de Paris ; ce n'est pas un abonnement) ;
    - les offres du Magasin, **prix unique** : 1,99 € (Pack de départ) · 2,99 € (Pack Licornes) · 3,49 € (Pack Pirates) ·
      5,99 € (Pack Champion) · 7,99 € (Pack Royal) · 14,99 € (Pack Ultime) ;
    - les Pass, **prix récurrent mensuel** : 1,99 € · 3,99 € · 6,99 €.
@@ -47,8 +49,8 @@ Tant que les liens de paiement sont vides dans `PAYMENTS` (dans `index.html`), l
 4. Pour chaque produit : **Créer un lien de paiement**.
    Dans « Après le paiement », choisis « Ne pas afficher de page de confirmation » et mets
    `https://angelovds.me/memory-3d/?merci=1`.
-5. Garde les 15 liens (`https://buy.stripe.com/...`) : dans `index.html`, colle-les dans `link` de
-   `PAYMENTS.packs`, `PAYMENTS.offers` et `PAYMENTS.passes`.
+5. Garde les 16 liens (`https://buy.stripe.com/...`) : dans `index.html`, colle-les dans `link` de
+   `PAYMENTS.packs`, `PAYMENTS.offers`, `PAYMENTS.passes` et `PAYMENTS.battlepass`.
 6. **Paramètres → Facturation → Portail client** : active-le (changer de Pass, l'arrêter, voir ses factures),
    puis copie le **lien de connexion** du portail (`https://billing.stripe.com/p/login/...`).
    C'est obligatoire : un abonnement doit pouvoir s'arrêter facilement.

@@ -559,7 +559,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   #tools .icon-btn { background: transparent; box-shadow: none; }
   #tools .icon-btn svg { width: 24px; height: 24px; }
   .sheet { padding: 20px 18px 18px; border-radius: 26px; max-height: 64%; }
-  #intro, #end, #account, #levels, #ranking, #battle, #parent, #setup, #profile, #gift, #settings, #modes { max-height: min(80%, calc(100% - 96px - env(safe-area-inset-top))); }
+  #intro, #end, #account, #levels, #ranking, #battle, #parent, #setup, #profile, #gift, #settings, #modes, #bpass { max-height: min(80%, calc(100% - 96px - env(safe-area-inset-top))); }
   #tools .icon-btn { width: min(52px, 11.4vw); height: min(52px, 11.4vw); }
   #tools { max-width: calc(100% - 16px); }
   .sheet h2 { font-size: 24px; }
@@ -758,6 +758,63 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
 .sheet-open #coach { display: none; }
 #time.plus { animation: plusTime 0.55s; }
 @keyframes plusTime { 30% { color: #1FAE5B; transform: scale(1.3); } }
+
+/* Le pass de combat */
+.bp-banner { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 9px 14px 9px 9px; border: none; border-radius: 20px;
+  font: inherit; color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 4px 0 rgba(30, 20, 64, 0.18), 0 10px 18px -12px rgba(30, 20, 64, 0.55); }
+.bp-banner:active { transform: translateY(2px); }
+.bpb-icon { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 14px; background: rgba(255, 255, 255, 0.7); font-size: 27px; }
+.bpb-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.bpb-info b { font-size: 16px; font-weight: 900; }
+.bpb-info small { font-size: 12px; font-weight: 800; opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bpb-go { font-size: 22px; flex: none; }
+.bp-banner .badge { background: #E0115F; }
+.xpbar.dark { background: rgba(30, 20, 64, 0.14); }
+.bp-head { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding: 12px; border-radius: 18px; color: var(--ink); }
+.bp-big { width: 58px; height: 58px; flex: none; display: grid; place-items: center; border-radius: 18px; background: rgba(255, 255, 255, 0.72); font-size: 34px; }
+.bp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bp-info b { font-size: 18px; font-weight: 900; line-height: 1.1; }
+.bp-info small { font-size: 12px; font-weight: 800; opacity: 0.8; }
+.bp-pill { flex: none; align-self: flex-start; border: none; border-radius: 999px; padding: 7px 12px; background: var(--ink); color: #fff; font: inherit; font-size: 13px; font-weight: 900; cursor: pointer; }
+.bp-pill.on { background: #FFD24A; color: var(--ink); cursor: default; }
+.bp-list { max-height: 40vh; overflow-y: auto; padding: 2px; display: flex; flex-direction: column; gap: 6px; }
+.bp-row { display: grid; grid-template-columns: 40px 1fr 1fr; gap: 6px; align-items: stretch; }
+.bp-legend { position: sticky; top: 0; z-index: 1; background: var(--paper); padding-bottom: 2px; }
+.bp-legend span { font-size: 12px; font-weight: 900; opacity: 0.6; text-align: center; }
+.bp-num { display: grid; place-items: center; border-radius: 12px; background: rgba(30, 20, 64, 0.06); font-weight: 900; font-size: 15px; font-variant-numeric: tabular-nums; }
+.bp-row.current .bp-num { background: var(--ink); color: #fff; }
+.bp-cell { min-width: 0; display: flex; align-items: center; gap: 7px; padding: 6px 8px 6px 6px; border: 2px solid transparent; border-radius: 13px; background: rgba(30, 20, 64, 0.05); font: inherit; color: var(--ink); text-align: left; cursor: default; }
+.bp-cell.prem { background: #FFF6D6; }
+.bp-cell.empty { background: transparent; }
+.bp-cell.ready { border-color: #6DBA12; background: #F4FFDF; cursor: pointer; animation: chipPop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.bp-cell.done { opacity: 0.55; }
+.bp-row.locked .bp-cell:not(.empty) { opacity: 0.6; }
+.bp-cell.closed .bp-ic { filter: grayscale(0.6); }
+.bp-ic { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 9px; font-size: 19px; line-height: 1; }
+.bp-tx { flex: 1; min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bp-st { flex: none; font-size: 11.5px; font-weight: 900; }
+.bp-cell { position: relative; }
+.bp-cell.ready .bp-st { position: absolute; top: -8px; right: 6px; padding: 1px 7px; border-radius: 999px; background: #6DBA12; color: #fff; font-size: 10.5px; }
+@media (max-width: 480px) {
+  .bp-head { flex-wrap: wrap; }
+  .bp-pill { order: 3; width: 100%; padding: 9px 12px; }
+  .bp-row { grid-template-columns: 32px 1fr 1fr; }
+}
+.season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 48vh; overflow-y: auto; padding: 2px; }
+@media (max-width: 480px) { .season-grid { grid-template-columns: 1fr; } }
+.season-card { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px; color: var(--ink); }
+.season-card.now { box-shadow: inset 0 0 0 3px var(--ink); }
+.sc-top { display: flex; align-items: center; gap: 10px; }
+.sc-icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 13px; background: rgba(255, 255, 255, 0.72); font-size: 24px; }
+.sc-top small { display: block; font-size: 11.5px; font-weight: 800; opacity: 0.75; }
+.sc-top b { display: block; font-size: 14.5px; font-weight: 900; line-height: 1.15; }
+.sc-items { display: flex; flex-wrap: wrap; gap: 4px; }
+.sc-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border-radius: 999px; background: rgba(255, 255, 255, 0.78); font-size: 11px; font-weight: 800; }
+.sc-chip i { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-size: 12px; overflow: hidden; }
+.sc-chip.mine::after { content: "✓"; color: #1FAE5B; }
+.r-season { color: #fff; background: linear-gradient(90deg, #1E8BFF, #7B5CFF); }
+.item.season .swatch { box-shadow: 0 0 0 2px #1E8BFF, 0 4px 14px -2px rgba(30, 139, 255, 0.6); }
+.o-bp { box-shadow: inset 0 0 0 2px rgba(30, 20, 64, 0.25); }
 </style>
 </head>
 <body>
@@ -821,6 +878,12 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
     </button>
     <button class="icon-btn gift-btn" id="giftBtn" aria-label="Le cadeau du jour"><span aria-hidden="true">🎁</span><span class="badge" id="giftDot">1</span></button>
   </div>
+  <button class="bp-banner" id="bpBanner">
+    <span class="bpb-icon" id="bpbIcon" aria-hidden="true">🎄</span>
+    <span class="bpb-info"><b>Pass de combat</b><small id="bpbText">palier 1/30</small><span class="xpbar dark"><i id="bpbXp"></i></span></span>
+    <span class="bpb-go" aria-hidden="true">⚔️</span>
+    <span class="badge" id="bpbDot" hidden>0</span>
+  </button>
   <button class="btn lime wide resume" id="resumeBtn" hidden>Reprendre la partie<small>là où tu t'es arrêté</small></button>
   <div class="modes">
     <button class="mode m-chill" id="chillBtn"><span class="mi" aria-hidden="true">😌</span><b>Chill</b><small>6 paires</small></button>
@@ -1010,6 +1073,20 @@ details.rules p { font-size: 14px; margin: 8px 0 0; }
   <div class="items" id="shopItems"></div>
   <button class="btn lime wide" id="shopAction">Équipé</button>
   <p class="shop-hint" id="shopHint"></p>
+</section>
+
+<section class="sheet shop away" id="bpass" aria-label="Pass de combat">
+  <div class="shop-head">
+    <h2>Pass de combat</h2>
+    <button class="icon-btn" id="bpClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="tabs" id="bpTabs">
+    <button data-tab="now" class="on">Ce mois-ci</button>
+    <button data-tab="year">Les 12 pass</button>
+  </div>
+  <div id="bpBody"></div>
+  <button class="btn lime wide" id="bpAction">Tout récupérer</button>
+  <p class="shop-hint" id="bpHint"></p>
 </section>
 
 <section class="sheet shop away" id="modes" aria-label="Tous les modes">
@@ -1815,6 +1892,103 @@ const SHOP = {
   ],
 };
 
+// ===== LE PASS DE COMBAT · une saison par mois, 30 paliers =====
+// On gagne de l'XP en jouant : chaque palier débloque une récompense gratuite (parfois) et une récompense Premium.
+// Le Premium coûte PAYMENTS.battlepass.price pour le mois en cours (un seul paiement, pas d'abonnement).
+// Chaque saison a ses objets : carte, carte légendaire, thème, tapis, mascotte, effet et titre (Premium),
+// et un titre et une table (gratuits). Ils restent à toi pour toujours une fois récupérés.
+const BP_TIERS = 30;       // le nombre de paliers
+const BP_TIER_XP = 400;    // l'XP pour passer un palier
+const SEASONS = [
+  { month: 1, name: "Le royaume des glaces", icon: "❄️", bg: "linear-gradient(135deg, #DFF4FF, #8FD8FF)",
+    carte: { name: "Givre éternel", color: "#9EE6FF", finish: "ice" }, legende: { name: "Cristal royal", color: "#BFF3FF", finish: "glitter" },
+    theme: ["❄️", "☃️", "⛄", "🧊", "🐧", "🎿", "⛷️", "🏂", "⛸️", "🛷", "🧣", "🧤", "🥶", "🌨️", "🏔️", "🗻", "🦌", "🐺", "🦉", "🌲", "☕", "🍲", "🔥", "🏒"],
+    tapis: { name: "Banquise étoilée", color: "#1A4FA0", pattern: "etoiles" }, mascotte: { name: "Gla-gla", emoji: "🥶" },
+    effet: { name: "Tempête de glace", palette: ["#FFFFFF", "#BFF3FF", "#7FD8FF", "#C9B6FF"], emojis: ["❄️", "🧊", "☃️"] },
+    titre: "Roi des glaces 👑", titreFree: "Frileux 🧣", table: { name: "Glacier bleu", color: "#E3F6FF" } },
+  { month: 2, name: "Cœurs et bonbons", icon: "💘", bg: "linear-gradient(135deg, #FFE3EE, #FF9FC8)",
+    carte: { name: "Cœur sucré", color: "#FF7EB6", finish: "glitter" }, legende: { name: "Flèche de Cupidon", color: "#FF2E5B", finish: "neon" },
+    theme: ["❤️", "🧡", "💛", "💚", "💙", "💜", "🤎", "🖤", "🤍", "💖", "💗", "💘", "💝", "💞", "💕", "💌", "🌹", "🍫", "🍬", "🍭", "🧁", "🎀", "💐", "💍"],
+    tapis: { name: "Tapis d'amour", color: "#C2185B", pattern: "coeurs" }, mascotte: { name: "Coup de foudre", emoji: "😍" },
+    effet: { name: "Pluie de cœurs", palette: ["#FF2E5B", "#FF7EB6", "#FFD0EA", "#FFFFFF"], emojis: ["💘", "💝", "🍫"] },
+    titre: "Cœur de champion 💘", titreFree: "Amoureux 💌", table: { name: "Rose bonbon", color: "#FFD6E8" } },
+  { month: 3, name: "Le printemps fleuri", icon: "🌸", bg: "linear-gradient(135deg, #F4FFDF, #FFD0EA)",
+    carte: { name: "Pétale", color: "#FFB3D9", finish: "pearl" }, legende: { name: "Jardin enchanté", color: "#5FE37A", finish: "glitter" },
+    theme: ["🌸", "🌷", "🌹", "🌺", "🌻", "🌼", "💐", "🌱", "🌿", "🍀", "🍃", "🐝", "🐞", "🦋", "🐛", "🐌", "🐣", "🐤", "🌈", "☀️", "🌦️", "🍓", "🧺", "🐸"],
+    tapis: { name: "Prairie", color: "#3FA34D", pattern: "nuages" }, mascotte: { name: "Tournesol", emoji: "🌻" },
+    effet: { name: "Pluie de pétales", palette: ["#FFB3D9", "#FFF0A8", "#C8FFB3", "#FFFFFF"], emojis: ["🌸", "🌷", "🦋"] },
+    titre: "Maître des fleurs 🌺", titreFree: "Jardinier 🌱", table: { name: "Herbe tendre", color: "#E2F7D2" } },
+  { month: 4, name: "La chasse aux œufs", icon: "🥚", bg: "linear-gradient(135deg, #FFF6CC, #D9C2FF)",
+    carte: { name: "Œuf peint", color: "#B99BFF", finish: "pearl" }, legende: { name: "Œuf en or", color: "#F2B53A", finish: "glitter" },
+    theme: ["🥚", "🐣", "🐤", "🐥", "🐰", "🐇", "🐔", "🍫", "🍬", "🍭", "🧁", "🎀", "🌷", "🌼", "🧺", "🥕", "🎁", "🔔", "🐑", "🌈", "🍰", "🍪", "🐝", "🦋"],
+    tapis: { name: "Panier de Pâques", color: "#8E6CEF", pattern: "pois" }, mascotte: { name: "Lapin de Pâques", emoji: "🐇" },
+    effet: { name: "Pluie de chocolats", palette: ["#7A4A22", "#F2B53A", "#FFD0EA", "#C8FFB3"], emojis: ["🥚", "🍫", "🐣"] },
+    titre: "Chasseur d'œufs 🥚", titreFree: "Gourmand de Pâques 🍫", table: { name: "Lavande douce", color: "#ECE2FF" } },
+  { month: 5, name: "La jungle sauvage", icon: "🦁", bg: "linear-gradient(135deg, #DFF5C8, #FFD3A8)",
+    carte: { name: "Peau de tigre", color: "#FF8A1F", finish: "tiger" }, legende: { name: "Roi de la jungle", color: "#F2B53A", finish: "metal" },
+    theme: ["🦁", "🐯", "🐆", "🦓", "🦍", "🐒", "🦧", "🐘", "🦏", "🦛", "🦒", "🐊", "🐍", "🦜", "🦩", "🌴", "🌿", "🍌", "🥥", "🍍", "🐸", "🦎", "🐅", "🐃"],
+    tapis: { name: "Feuillage", color: "#1E5E3A", pattern: "zebre" }, mascotte: { name: "Gorille", emoji: "🦍" },
+    effet: { name: "Cri de la jungle", palette: ["#1F9E7A", "#5FE37A", "#FF8A1F", "#FFE14A"], emojis: ["🦁", "🌴", "🍌"] },
+    titre: "Roi de la jungle 🦁", titreFree: "Explorateur 🧭", table: { name: "Savane", color: "#F3E3B5" } },
+  { month: 6, name: "Vacances à la plage", icon: "🏖️", bg: "linear-gradient(135deg, #FFF1B3, #8FD8FF)",
+    carte: { name: "Vague bleue", color: "#2EC5FF", finish: "holo" }, legende: { name: "Coucher de soleil", color: "#FF5A1F", finish: "plasma" },
+    theme: ["🏖️", "🌊", "☀️", "🕶️", "👙", "🩱", "🩳", "🏄", "🤿", "⛱️", "🐚", "🦀", "🦞", "🐠", "🐬", "🐳", "🍦", "🍉", "🥥", "🧃", "🏐", "🪁", "⛵", "🌴"],
+    tapis: { name: "Sable chaud", color: "#D9A441", pattern: "vagues" }, mascotte: { name: "Crabe surfeur", emoji: "🦀" },
+    effet: { name: "Éclaboussures", palette: ["#2EC5FF", "#8FD8FF", "#FFE14A", "#FFFFFF"], emojis: ["🌊", "🏄", "🍉"] },
+    titre: "Roi de la glisse 🏄", titreFree: "En vacances 🏖️", table: { name: "Sable fin", color: "#FBEFD0" } },
+  { month: 7, name: "Feux d'artifice", icon: "🎆", bg: "linear-gradient(135deg, #2A1240, #7B5CFF)",
+    carte: { name: "Étincelle", color: "#FF3FD8", finish: "neon" }, legende: { name: "Bouquet final", color: "#7B5CFF", finish: "plasma" },
+    theme: ["🎆", "🎇", "✨", "🎉", "🎊", "🎈", "🎁", "🥳", "🎂", "🍰", "🎵", "🎶", "🎸", "🎤", "🥁", "🎺", "🕺", "💃", "🌟", "⭐", "🌙", "🍔", "🍟", "🌭"],
+    tapis: { name: "Nuit de fête", color: "#140F33", pattern: "confettis" }, mascotte: { name: "Fêtard", emoji: "🥳" },
+    effet: { name: "Grand feu d'artifice", palette: ["#FF3FD8", "#29E6FF", "#FFE14A", "#FF5A1F", "#FFFFFF"], emojis: ["🎆", "🎇", "✨"] },
+    titre: "Star de la fête 🎆", titreFree: "Fêtard 🎉", table: { name: "Ciel de fête", color: "#2A1240" } },
+  { month: 8, name: "Le Far West", icon: "🤠", bg: "linear-gradient(135deg, #F7E3C0, #D9946B)",
+    carte: { name: "Cuir de cowboy", color: "#8A4B2A", finish: "wood" }, legende: { name: "Étoile du shérif", color: "#F2B53A", finish: "metal" },
+    theme: ["🤠", "🐎", "🌵", "🏜️", "🐂", "🐄", "🐍", "🦂", "🌄", "🔥", "🪕", "🥾", "🧭", "🗺️", "💰", "🌽", "🍖", "🥩", "🦅", "🐺", "⭐", "🎯", "🚂", "🌙"],
+    tapis: { name: "Désert rouge", color: "#B5542B", pattern: "losanges" }, mascotte: { name: "Mustang", emoji: "🐎" },
+    effet: { name: "Ruée vers l'or", palette: ["#F2B53A", "#C8902A", "#8A4B2A", "#FFF1B0"], emojis: ["🤠", "💰", "🌵"] },
+    titre: "Shérif du Memory ⭐", titreFree: "Cowboy 🤠", table: { name: "Désert", color: "#F2D4A8" } },
+  { month: 9, name: "La rentrée des génies", icon: "🎒", bg: "linear-gradient(135deg, #DCD3FF, #FFE7B8)",
+    carte: { name: "Cahier à carreaux", color: "#2E7BFF", finish: "pixel" }, legende: { name: "Cerveau en or", color: "#F2B53A", finish: "glitter" },
+    theme: ["🎒", "📚", "📖", "✏️", "🖍️", "🖊️", "📏", "📐", "✂️", "📎", "📌", "🧮", "🔬", "🔭", "🧪", "🌍", "🎨", "🎓", "🏫", "🍎", "🧠", "💡", "🖥️", "🧩"],
+    tapis: { name: "Tableau noir", color: "#1F3B33", pattern: "grille" }, mascotte: { name: "Diplômé", emoji: "🎓" },
+    effet: { name: "Pluie de crayons", palette: ["#2E7BFF", "#FFE14A", "#FF5A1F", "#5FE37A"], emojis: ["✏️", "📚", "💡"] },
+    titre: "Premier de la classe 🎓", titreFree: "Écolier 🎒", table: { name: "Papier", color: "#FAF6EC" } },
+  { month: 10, name: "La nuit hantée", icon: "🎃", bg: "linear-gradient(135deg, #2B1B3F, #FF8A1F)",
+    carte: { name: "Citrouille maudite", color: "#FF8A1F", finish: "lava" }, legende: { name: "Âme perdue", color: "#7BFF9E", finish: "neon" },
+    theme: ["🎃", "👻", "💀", "🦇", "🕷️", "🕸️", "🧛", "🧟", "🧙", "🔮", "🕯️", "⚰️", "🌕", "🐈", "🦉", "🧹", "🍬", "🍭", "👹", "👺", "😱", "🌙", "🍄", "🥀"],
+    tapis: { name: "Toile d'araignée", color: "#2B1B3F", pattern: "hexagones" }, mascotte: { name: "Démon masqué", emoji: "👹" },
+    effet: { name: "Nuée de chauves-souris", palette: ["#FF8A1F", "#6C2BD9", "#1E1E1E", "#7BFF9E"], emojis: ["🦇", "👻", "🎃"] },
+    titre: "Seigneur des ténèbres 🦇", titreFree: "Chasseur de fantômes 👻", table: { name: "Nuit d'encre", color: "#1B1426" } },
+  { month: 11, name: "Robots et néons", icon: "🤖", bg: "linear-gradient(135deg, #140F33, #29E6FF)",
+    carte: { name: "Circuit néon", color: "#29E6FF", finish: "neon" }, legende: { name: "Cyber-plasma", color: "#29E6FF", finish: "plasma" },
+    theme: ["🤖", "👾", "🛸", "🚀", "🛰️", "💾", "💿", "📀", "🕹️", "🎮", "💻", "🖥️", "⌨️", "🖱️", "🔋", "🔌", "💡", "📡", "🔭", "🧲", "⚙️", "🔧", "🔩", "⚡"],
+    tapis: { name: "Grille néon", color: "#0D0B24", pattern: "grille" }, mascotte: { name: "Ovni néon", emoji: "🛸" },
+    effet: { name: "Bug informatique", palette: ["#29E6FF", "#FF3FD8", "#3DFF6E", "#140F33"], emojis: ["🤖", "⚡", "💾"] },
+    titre: "Cyborg ultime 🤖", titreFree: "Hacker 💻", table: { name: "Nuit numérique", color: "#0F1430" } },
+  { month: 12, name: "Le village du Père Noël", icon: "🎄", bg: "linear-gradient(135deg, #FFD9D9, #C8F0D0)",
+    carte: { name: "Sucre d'orge", color: "#E0115F", finish: "glitter" }, legende: { name: "Étoile du sapin", color: "#FFD24A", finish: "plasma" },
+    theme: ["🎄", "🎅", "🤶", "🦌", "⛄", "❄️", "🎁", "🔔", "🕯️", "🍪", "🥛", "🧦", "🧣", "🧤", "⭐", "🎀", "🛷", "🍫", "🍭", "🏠", "🌟", "🎶", "🧸", "🚂"],
+    tapis: { name: "Pull de Noël", color: "#B3122E", pattern: "losanges" }, mascotte: { name: "Renne magique", emoji: "🦌" },
+    effet: { name: "Magie de Noël", palette: ["#E0115F", "#1F9E7A", "#FFD24A", "#FFFFFF"], emojis: ["🎄", "🎁", "🦌"] },
+    titre: "Lutin en chef 🎄", titreFree: "Petit lutin 🧦", table: { name: "Neige de Noël", color: "#F2F6FF" } },
+];
+// Les objets des saisons arrivent dans les rayons de la boutique (on les gagne seulement avec le pass)
+function seasonItemId(month, slot) { return "s" + String(month).padStart(2, "0") + slot; }
+SEASONS.forEach(function (s) {
+  const m = s.month, id = function (slot) { return seasonItemId(m, slot); };
+  const title = function (t) { const parts = t.split(" "); return { name: parts.slice(0, -1).join(" "), icon: parts[parts.length - 1], title: t }; };
+  SHOP.cartes.push(Object.assign({ id: id("carte"), price: 0, season: m }, s.carte));
+  SHOP.cartes.push(Object.assign({ id: id("legende"), price: 0, season: m }, s.legende));
+  SHOP.themes.push({ id: id("theme"), name: s.name, price: 0, season: m, bg: s.bg, symbols: s.theme });
+  SHOP.tapis.push(Object.assign({ id: id("tapis"), price: 0, season: m }, s.tapis));
+  SHOP.mascottes.push(Object.assign({ id: id("mascotte"), price: 0, season: m }, s.mascotte));
+  SHOP.effets.push(Object.assign({ id: id("effet"), price: 0, season: m }, s.effet));
+  SHOP.titres.push(Object.assign({ id: id("titre"), price: 0, season: m }, title(s.titre)));
+  SHOP.titres.push(Object.assign({ id: id("titrefree"), price: 0, season: m, free: true }, title(s.titreFree)));
+  SHOP.tables.push(Object.assign({ id: id("table"), price: 0, season: m, free: true }, s.table));
+});
+
 // ===== LES ACHATS · des packs d'étoiles ✨ avec du vrai argent =====
 // Le paiement se fait sur la page sécurisée de Stripe : carte bancaire, Apple Pay, Google Pay et PayPal.
 // Un pack reste caché tant que son link est vide. Tout est expliqué dans PAIEMENTS.md.
@@ -1824,7 +1998,7 @@ const PAYMENTS = {
     { id: "poignee", name: "Poignée d'étoiles", aura: 2500, price: "0,99 €", link: "" },
     { id: "sac", name: "Sac d'étoiles", aura: 7000, price: "2,49 €", link: "" },
     { id: "coffre", name: "Coffre d'étoiles", aura: 16000, price: "4,99 €", link: "", best: "le plus pris" },
-    { id: "tresor", name: "Trésor d'étoiles", aura: 35000, price: "9,99 €", link: "", best: "le plus pris" },
+    { id: "tresor", name: "Trésor d'étoiles", aura: 35000, price: "8,99 €", link: "", best: "le plus pris" },
     { id: "montagne", name: "Montagne d'étoiles", aura: 80000, price: "19,99 €", link: "" },
     { id: "galaxie", name: "Galaxie d'étoiles", aura: 220000, price: "49,99 €", link: "", best: "meilleur prix" },
   ],
@@ -1850,6 +2024,8 @@ const PAYMENTS = {
     { id: "or", name: "Pass Or", price: "6,99 € / mois", mult: 3, gifts: { peeks: 2, hints: 2, shields: 2 }, badge: "🥇 Or", link: "",
       perks: ["Aura x3 à chaque partie", "2 coups d'œil, 2 indices et 2 boucliers offerts chaque jour", "Tous les objets VIP", "Badge 🥇 dans le classement"] },
   ],
+  // Le pass de combat Premium : un paiement par mois (pas d'abonnement), pour la saison en cours
+  battlepass: { price: "9,99 €", link: "" },
   // Le lien « portail client » de Stripe : pour gérer ou arrêter son abonnement
   portal: "",
 };
@@ -4834,7 +5010,7 @@ function showScreen(name) {
     }
   }
   if (name === "battle") { renderBattleGate(); }
-  ["intro", "end", "shop", "account", "ranking", "levels", "battle", "parent", "setup", "profile", "gift", "settings", "modes"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
+  ["intro", "end", "shop", "account", "ranking", "levels", "battle", "parent", "setup", "profile", "gift", "settings", "modes", "bpass"].forEach(function (id) { document.querySelector("#" + id).classList.toggle("away", id !== name); });
   document.querySelector("#hud").classList.toggle("on", name === null);
   document.querySelector("#tools").classList.toggle("on", name === null);
   const sheet = name ? document.querySelector("#" + name) : null;
@@ -5027,6 +5203,7 @@ function resetBank() {
   bank.defi = { day: "" };
   bank.offers = {};
   bank.boss = 0;
+  bank.bp = null;
 }
 // replace = on remplace tout ; sinon on garde le meilleur des deux (plus d'aura, tous les objets)
 function mergeBank(data, replace) {
@@ -5047,6 +5224,17 @@ function mergeBank(data, replace) {
   // la progression : XP, statistiques, succès, missions, cadeau, défi, offres du magasin déjà reçues
   bank.xp = replace ? num(data.xp) : Math.max(bank.xp || 0, num(data.xp));
   bank.boss = Math.min(BOSSES.length, replace ? num(data.boss) : Math.max(bank.boss || 0, num(data.boss)));
+  // le pass de combat : la saison la plus récente ; pour la même saison, on garde le meilleur des deux
+  const bp = data.bp && typeof data.bp === "object" && typeof data.bp.key === "string" ? data.bp : null;
+  const ints = function (l) { return Array.isArray(l) ? l.map(num).filter(function (t) { return t >= 1 && t <= BP_TIERS; }) : []; };
+  if (bp && (replace || !bank.bp || bp.key > bank.bp.key)) {
+    bank.bp = { key: bp.key, xp: num(bp.xp), free: ints(bp.free), prem: ints(bp.prem), premium: !!bp.premium };
+  } else if (bp && bank.bp && bp.key === bank.bp.key) {
+    bank.bp.xp = Math.max(bank.bp.xp, num(bp.xp));
+    bank.bp.free = Array.from(new Set(bank.bp.free.concat(ints(bp.free))));
+    bank.bp.prem = Array.from(new Set(bank.bp.prem.concat(ints(bp.prem))));
+    bank.bp.premium = bank.bp.premium || !!bp.premium;
+  } else if (replace) { bank.bp = null; }
   const obj = function (v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; };
   const maxMerge = function (mine, theirs) {
     const out = replace ? {} : Object.assign({}, mine);
@@ -5078,7 +5266,7 @@ function mergeBank(data, replace) {
 }
 function bankData() {
   const d = { aura: bank.aura, owned: bank.owned, equipped: bank.equipped, level: bank.level, levelStars: bank.levelStars, claimed: bank.claimed || 0, giftDay: bank.giftDay || "",
-    xp: bank.xp || 0, boss: bank.boss || 0, stats: bank.stats, ach: bank.ach, missions: bank.missions, gift: bank.gift, defi: bank.defi, offers: bank.offers };
+    xp: bank.xp || 0, boss: bank.boss || 0, bp: bank.bp || null, stats: bank.stats, ach: bank.ach, missions: bank.missions, gift: bank.gift, defi: bank.defi, offers: bank.offers };
   CONSUMABLES.forEach(function (k) { d[k] = bank[k] || 0; });
   return d;
 }
@@ -5099,6 +5287,7 @@ function itemOf(rayon, id) {
 function isOwned(rayon, item) {
   if (item.vip) { return ownerMode || hasPass(item.vip); }
   if (item.premium) { return ownerMode || offerOwned(item.premium); }
+  if (item.season) { return ownerMode || bank.owned.indexOf(rayon + ":" + item.id) >= 0; }
   return ownerMode || item.price === 0 || bank.owned.indexOf(rayon + ":" + item.id) >= 0;
 }
 // Pose sur la table les cartes, le tapis et la mascotte choisis
@@ -5254,6 +5443,7 @@ function swatchStyle(rayon, item) {
 function rarityOf(item) {
   if (item.vip) { return ["vip", "VIP " + passOf(item.vip).name.replace("Pass ", "")]; }
   if (item.premium) { return ["premium", "Magasin"]; }
+  if (item.season) { return ["season", item.free ? "Pass gratuit" : "Pass de combat"]; }
   if (item.price === 0) { return ["base", "de base"]; }
   if (item.price < 1000) { return ["commun", "commun"]; }
   if (item.price < 2500) { return ["rare", "rare"]; }
@@ -5378,7 +5568,7 @@ function renderShop() {
     name.textContent = item.name;
     const price = document.createElement("span");
     price.className = "price";
-    price.textContent = equipped ? "équipé" : owned ? "à toi" : item.vip ? passOf(item.vip).name : item.premium ? offerOf(item.premium).name : fmt(priceOf(shopTab, item)) + " ✨";
+    price.textContent = equipped ? "équipé" : owned ? "à toi" : item.vip ? passOf(item.vip).name : item.premium ? offerOf(item.premium).name : item.season ? "Pass " + MONTH_NAMES[item.season - 1] : fmt(priceOf(shopTab, item)) + " ✨";
     b.append(sw, name, tag, price);
     if (promo) {
       const old = document.createElement("s");
@@ -5397,11 +5587,15 @@ function renderShop() {
 }
 // L'ordre dans la boutique : le premier (gratuit), puis du moins cher au plus cher, et les objets VIP à la fin
 function shopSorted(rayon) {
+  const month = seasonNow().month;
   return SHOP[rayon].map(function (item, i) { return { item: item, i: i }; }).sort(function (a, b) {
-    const key = function (x) { return x.i === 0 ? -1 : x.item.premium ? 2e9 + x.i : x.item.vip ? 1e9 + x.i : x.item.price; };
+    const key = function (x) { return x.i === 0 ? -1 : x.item.season ? 3e9 + x.i : x.item.premium ? 2e9 + x.i : x.item.vip ? 1e9 + x.i : x.item.price; };
     const ka = key(a), kb = key(b);
     return ka - kb || a.i - b.i;
-  }).map(function (x) { return x.item; });
+  }).map(function (x) { return x.item; }).filter(function (item) {
+    // les objets du pass : ceux du mois en cours, et ceux qu'on a déjà gagnés (le créateur voit tout)
+    return !item.season || ownerMode || item.season === month || isOwned(rayon, item);
+  });
 }
 function shopList() { return shopTab === "packs" ? PAYMENTS.packs : shopTab === "pass" ? PAYMENTS.passes : shopTab === "offres" ? PAYMENTS.offers : SHOP[shopTab]; }
 const MONEY_TABS = ["packs", "pass", "offres"];
@@ -5437,6 +5631,13 @@ function updateShopAction() {
   if (shopTab === "packs") { updatePackAction(item, button, hint); return; }
   if (shopTab === "pass") { updatePassAction(item, button, hint); return; }
   if (shopTab === "offres") { updateOfferAction(item, button, hint); return; }
+  if (item.season && !isOwned(shopTab, item)) {
+    const current = item.season === seasonNow().month;
+    button.textContent = current ? "Voir le pass de combat" : "Pass " + monthDe(item.season);
+    button.disabled = !current;
+    hint.textContent = "Un objet du pass de combat " + monthDe(item.season) + (item.free ? " (parcours gratuit)" : " (parcours Premium)") + " : on le gagne en jouant ce mois-là.";
+    return;
+  }
   if (item.premium && !isOwned(shopTab, item)) {
     button.textContent = "Voir le " + offerOf(item.premium).name;
     button.disabled = false;
@@ -5491,6 +5692,7 @@ function shopAction() {
   if (shopTab === "pass") { buyPass(item); return; }
   if (shopTab === "offres") { buyOffer(item); return; }
   if (item.premium && !isOwned(shopTab, item)) { const id = item.premium; goShopTab("offres"); selectItem(id); return; }
+  if (item.season && !isOwned(shopTab, item)) { closeShop(); openBattlePass("now"); return; }
   if (item.vip && !isOwned(shopTab, item)) { goShopTab("pass"); return; }
   const cost = priceOf(shopTab, item);
   if (shopTab === "bonus") {
@@ -5925,6 +6127,31 @@ function renderOffers(box) {
   intro.className = "shop-hint offers-intro";
   intro.textContent = "Des étoiles, des bonus et des objets qu'on ne trouve que dans le Magasin. Paiement sécurisé, toujours avec un adulte.";
   box.append(intro);
+  // le pass de combat du mois, en premier
+  const now = seasonNow();
+  const bpc = document.createElement("button");
+  bpc.className = "offer-card o-bp";
+  bpc.style.background = now.season.bg;
+  const bph = document.createElement("span");
+  bph.className = "offer-head";
+  const bpi = document.createElement("span");
+  bpi.className = "offer-icon";
+  bpi.textContent = "⚔️";
+  const bpn = document.createElement("b");
+  bpn.textContent = "Pass de combat " + monthDe(now.month);
+  const bpt = document.createElement("span");
+  bpt.className = "rarity r-pack";
+  bpt.textContent = "nouveau chaque mois";
+  const bpp = document.createElement("span");
+  bpp.className = "offer-price";
+  bpp.textContent = bpPremium() && !ownerMode ? "à toi" : PAYMENTS.battlepass.price;
+  bph.append(bpi, bpn, bpt, bpp);
+  const bpchips = document.createElement("span");
+  bpchips.className = "offer-chips";
+  [now.season.icon + " " + now.season.name, "30 paliers", "7 objets exclusifs", "+23 300 ✨", "plein de bonus"].forEach(function (t) { const c = document.createElement("span"); c.textContent = t; bpchips.append(c); });
+  bpc.append(bph, bpchips);
+  bpc.addEventListener("click", function () { closeShop(); openBattlePass("now"); });
+  box.append(bpc);
   PAYMENTS.offers.forEach(function (o) {
     const b = document.createElement("button");
     const mine = o.once && offerOwned(o.id) && !ownerMode;
@@ -6045,6 +6272,7 @@ function listenWallet(user) {
     if (!snap.exists()) { applyPass(null); return; }
     applyPass(snap.data().sub || null);
     applyWalletOffers(snap.data().offers || null);
+    applyWalletBp(snap.data().bp || null);
     const bought = Math.max(0, Number(snap.data().bought) || 0);
     const delta = bought - (bank.claimed || 0);
     if (delta <= 0) { return; }
@@ -7837,6 +8065,7 @@ function levelReward(l) {
 function addXp(n) {
   const before = playerLevel().level;
   bank.xp = (bank.xp || 0) + Math.max(0, Math.round(n));
+  bpGain(n);
   const after = playerLevel().level;
   for (let l = before + 1; l <= after; l++) {
     const r = levelReward(l);
@@ -8032,6 +8261,8 @@ const SUCCES = [
   { id: "maths3", icon: "🔢", name: "Matheux", text: "Gagne 3 parties de Maths", aura: 800, ok: function (s) { return (s.w_maths || 0) >= 3; } },
   { id: "anglais3", icon: "🇬🇧", name: "Bilingue", text: "Gagne 3 parties d'Anglais", aura: 800, ok: function (s) { return (s.w_anglais || 0) >= 3; } },
   { id: "party4", icon: "🎉", name: "C'est la fête", text: "Joue une partie à 4 joueurs", aura: 500, ok: function (s) { return (s.party4 || 0) >= 1; } },
+  { id: "bp10", icon: "⚔️", name: "Combattant", text: "Atteins le palier 10 d'un pass de combat", aura: 600, ok: function (s) { return (s.bpMax || 0) >= 10; } },
+  { id: "bp30", icon: "🏆", name: "Saison complète", text: "Atteins le palier 30 d'un pass de combat", aura: 3000, ok: function (s) { return (s.bpMax || 0) >= 30; } },
   { id: "allmodes", icon: "🌈", name: "Touche-à-tout", text: "Joue à tous les modes (sauf la battle)", aura: 2500, ok: function (s) { return ["chill", "levels", "robot", "duo", "survie", "defi", "boss", "subite", "photo", "chrono", "maths", "anglais"].every(function (m) { return (s["g_" + m] || 0) > 0; }); } },
 ];
 function checkSucces() {
@@ -8121,6 +8352,7 @@ function updateHub() {
   document.querySelector("#tryhardBtn small").textContent = done + "/" + LEVELS.length + " niveaux";
   document.querySelector('#modes [data-mode="tryhard"] small').textContent = done + "/" + LEVELS.length + " niveaux";
   document.querySelector("#resumeBtn").hidden = !canResume();
+  updateBpBanner();
 }
 function canResume() { return paused && !battle && tiles.length > 0 && pairs < pairCount && !(versus && versus.done); }
 function pauseGame() {
@@ -8337,6 +8569,7 @@ function renderStats(box) {
     ["⚔️", "Battles gagnées", (s.battleWins || 0) + " sur " + (s.battles || 0)],
     ["⏱️", "Record de survie", (s.survieBest || 0) + " paires"],
     ["🐉", "Boss battus", (bank.boss || 0) + "/" + BOSSES.length],
+    ["⚔️", "Pass de combat (ce mois-ci)", "palier " + bpTier() + "/" + BP_TIERS + (bpPremium() ? " ⭐" : "")],
     ["💀", "Record de mort subite", (s.subiteBest || 0) + " paires"],
     ["📸", "Record de mémoire photo", (s.photoRounds || 0) + " manches"],
     ["🏁", "Contre-la-montre (8 / 12 / 16)", CHRONO.map(function (c) { return s["chrono" + c.pairs] ? formatTime(s["chrono" + c.pairs]) : "—"; }).join(" / ")],
@@ -8906,6 +9139,309 @@ document.querySelectorAll("#modes [data-mode]").forEach(function (b) {
 document.querySelector("#modesClose").addEventListener("click", function () { sfx.ui(); showScreen("intro"); });
 document.querySelector("#allModesBtn").addEventListener("click", function () { audioReady(); openModes(); });
 document.querySelector("#bossBtn").addEventListener("click", function () { audioReady(); openSetup("boss"); });
+
+// =====================================================================
+// ===== LE PASS DE COMBAT : une nouvelle saison chaque mois         =====
+// =====================================================================
+const MONTH_NAMES = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+function monthDe(m) { return (/^[aeiouo]/.test(MONTH_NAMES[m - 1]) ? "d'" : "de ") + MONTH_NAMES[m - 1]; }
+// La saison en cours, à l'heure de Paris (la même pour tout le monde)
+function seasonNow() {
+  let y, m, d;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const get = function (t) { return Number(parts.find(function (p) { return p.type === t; }).value); };
+    y = get("year"); m = get("month"); d = get("day");
+  } catch (e) {
+    const now = new Date();
+    y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate();
+  }
+  const days = new Date(y, m, 0).getDate();
+  return { key: y + "-" + String(m).padStart(2, "0"), wallet: "s" + y + "_" + String(m).padStart(2, "0"), month: m, left: days - d + 1, season: SEASONS[m - 1] };
+}
+let walletBp = {};   // les pass Premium payés, d'après le serveur (wallets/{uid}.bp)
+function bpState() {
+  const s = seasonNow();
+  if (!bank.bp || bank.bp.key !== s.key) { bank.bp = { key: s.key, xp: 0, free: [], prem: [], premium: false }; }
+  return bank.bp;
+}
+function bpTier() { return Math.min(BP_TIERS, 1 + Math.floor(bpState().xp / BP_TIER_XP)); }
+function bpPremium() { return ownerMode || !!bpState().premium || !!walletBp[seasonNow().wallet]; }
+// Les récompenses de chaque palier : gratuites (une sur deux environ) et Premium (à chaque palier)
+function bpRewards(month) {
+  const id = function (slot) { return seasonItemId(month, slot); };
+  return {
+    free: {
+      1: { aura: 300 }, 3: { peeks: 2 }, 5: { aura: 500 }, 7: { item: ["titres", id("titrefree")] }, 9: { hints: 2 }, 11: { aura: 700 },
+      13: { shields: 2 }, 15: { item: ["tables", id("table")] }, 17: { aura: 1000 }, 19: { boosts: 1 }, 21: { aura: 1200 },
+      23: { peeks: 2, hints: 2 }, 25: { aura: 1500 }, 27: { shields: 3 }, 30: { aura: 2500 },
+    },
+    prem: {
+      1: { item: ["cartes", id("carte")] }, 2: { aura: 600 }, 3: { peeks: 3 }, 4: { item: ["effets", id("effet")] }, 5: { aura: 800 },
+      6: { hints: 3 }, 7: { item: ["tapis", id("tapis")] }, 8: { aura: 1000 }, 9: { shields: 3 }, 10: { item: ["mascottes", id("mascotte")] },
+      11: { aura: 1000 }, 12: { boosts: 2 }, 13: { aura: 1200 }, 14: { peeks: 5 }, 15: { item: ["themes", id("theme")] },
+      16: { aura: 1200 }, 17: { hints: 5 }, 18: { aura: 1500 }, 19: { shields: 5 }, 20: { item: ["titres", id("titre")] },
+      21: { aura: 1500 }, 22: { boosts: 2 }, 23: { aura: 2000 }, 24: { peeks: 5, hints: 5, shields: 5 }, 25: { aura: 2000 },
+      26: { boosts: 3 }, 27: { aura: 2500 }, 28: { peeks: 5, hints: 5 }, 29: { aura: 3000 }, 30: { item: ["cartes", id("legende")], aura: 5000 },
+    },
+  };
+}
+function itemById(rayon, id) { return SHOP[rayon].find(function (it) { return it.id === id; }); }
+// Ce qu'on voit d'une récompense : une icône et un petit texte
+function rewardView(r) {
+  if (r.item) {
+    const it = itemById(r.item[0], r.item[1]);
+    const icon = it.emoji || (it.title ? it.icon : "") || (r.item[0] === "themes" ? it.symbols[0] : "") || (it.emojis ? it.emojis[0] : "") || RAYON_ICONS[r.item[0]];
+    return { icon: icon, text: it.name, swatch: ["cartes", "tapis", "tables"].indexOf(r.item[0]) >= 0 ? swatchStyle(r.item[0], it).replace(/; (font-size|outline|outline-offset|border-radius): [^;]*/g, "") : "", item: it, extra: r.aura ? "+" + fmt(r.aura) + " ✨" : "" };
+  }
+  const icons = { peeks: "👀", hints: "💡", shields: "🛡️", boosts: "⚡" };
+  const k = CONSUMABLES.find(function (c) { return r[c]; });
+  if (!r.aura && k) { return { icon: icons[k], text: rewardText(r) }; }
+  return { icon: "✨", text: rewardText(r) };
+}
+function bpGain(n) {
+  const st = bpState(), before = bpTier();
+  st.xp = st.xp + Math.max(0, Math.round(n));
+  const after = bpTier();
+  bank.stats.bpMax = Math.max(bank.stats.bpMax || 0, after);
+  if (after > before) { toast(seasonNow().season.icon, "Pass de combat : palier " + after + " !", "va chercher ta récompense"); }
+}
+function bpClaimable() {
+  const st = bpState(), tier = bpTier(), r = bpRewards(seasonNow().month), prem = bpPremium();
+  let n = 0;
+  for (let t = 1; t <= tier; t++) {
+    if (r.free[t] && st.free.indexOf(t) < 0) { n++; }
+    if (prem && r.prem[t] && st.prem.indexOf(t) < 0) { n++; }
+  }
+  return n;
+}
+function bpClaim(t, track, quiet) {
+  const st = bpState(), r = bpRewards(seasonNow().month)[track][t];
+  const list = st[track];
+  if (!r || t > bpTier() || list.indexOf(t) >= 0 || (track === "prem" && !bpPremium())) { return false; }
+  list.push(t);
+  if (r.item) {
+    const key = r.item[0] + ":" + r.item[1];
+    if (bank.owned.indexOf(key) < 0) { bank.owned.push(key); }
+    if (!quiet) { toast("🎁", "Nouveau : " + itemById(r.item[0], r.item[1]).name, "dans la boutique, rayon " + r.item[0]); }
+  }
+  applyReward(r);
+  return true;
+}
+function bpClaimAll() {
+  const tier = bpTier();
+  let got = 0;
+  for (let t = 1; t <= tier; t++) {
+    if (bpClaim(t, "free", true)) { got++; }
+    if (bpClaim(t, "prem", true)) { got++; }
+  }
+  if (got) {
+    celebrateBuy();
+    launchConfetti();
+    toast("🎁", got + " récompense" + (got > 1 ? "s" : "") + " récupérée" + (got > 1 ? "s" : ""), "les objets sont dans la boutique");
+    checkSucces();
+    saveBank();
+    refreshBank();
+  }
+  renderBattlePass();
+}
+
+// ----- la fenêtre du pass -----
+let bpTab = "now";
+function openBattlePass(tab) {
+  bpTab = tab || "now";
+  sfx.ui();
+  renderBattlePass();
+  showScreen("bpass");
+  const cur = document.querySelector("#bpBody .bp-row.current");
+  if (cur) { requestAnimationFrame(function () { cur.scrollIntoView({ block: "center" }); }); }
+}
+function renderBattlePass() {
+  document.querySelectorAll("#bpTabs button").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === bpTab); });
+  const box = document.querySelector("#bpBody");
+  box.innerHTML = "";
+  const now = seasonNow(), s = now.season, st = bpState(), tier = bpTier(), prem = bpPremium();
+  const button = document.querySelector("#bpAction"), hint = document.querySelector("#bpHint");
+  if (bpTab === "year") {
+    renderSeasonsYear(box, now);
+    button.textContent = "Retour au pass " + monthDe(now.month);
+    button.disabled = false;
+    button.onclick = function () { bpTab = "now"; sfx.ui(); renderBattlePass(); };
+    hint.textContent = "Chaque mois, un nouveau pass avec de nouveaux objets. Les objets récupérés restent à toi pour toujours.";
+    updateHub();
+    return;
+  }
+  // l'en-tête de la saison
+  const head = document.createElement("div");
+  head.className = "bp-head";
+  head.style.background = s.bg;
+  const big = document.createElement("span");
+  big.className = "bp-big";
+  big.textContent = s.icon;
+  const info = document.createElement("div");
+  info.className = "bp-info";
+  const sub = document.createElement("small");
+  sub.textContent = "Saison " + monthDe(now.month) + " · encore " + now.left + " jour" + (now.left > 1 ? "s" : "");
+  const nm = document.createElement("b");
+  nm.textContent = s.name;
+  const bar = document.createElement("span");
+  bar.className = "xpbar dark";
+  const fill = document.createElement("i");
+  const into = tier >= BP_TIERS ? BP_TIER_XP : st.xp % BP_TIER_XP;
+  fill.style.width = Math.round(into / BP_TIER_XP * 100) + "%";
+  bar.append(fill);
+  const lvl = document.createElement("small");
+  lvl.textContent = "Palier " + tier + "/" + BP_TIERS + (tier >= BP_TIERS ? " : pass terminé ! 🏆" : " · " + into + "/" + BP_TIER_XP + " XP");
+  info.append(sub, nm, bar, lvl);
+  const pill = document.createElement("button");
+  pill.className = "bp-pill" + (prem ? " on" : "");
+  pill.textContent = prem ? "Premium ✓" : "Premium " + PAYMENTS.battlepass.price;
+  pill.addEventListener("click", function () { if (!prem) { buyBattlePass(); } });
+  head.append(big, info, pill);
+  box.append(head);
+  // les paliers
+  const rewards = bpRewards(now.month);
+  const list = document.createElement("div");
+  list.className = "bp-list";
+  const legend = document.createElement("div");
+  legend.className = "bp-row bp-legend";
+  ["Palier", "Gratuit", "Premium ⭐"].forEach(function (t) { const c = document.createElement("span"); c.textContent = t; legend.append(c); });
+  list.append(legend);
+  for (let t = 1; t <= BP_TIERS; t++) {
+    const row = document.createElement("div");
+    row.className = "bp-row" + (t === tier ? " current" : "") + (t > tier ? " locked" : "");
+    const num = document.createElement("span");
+    num.className = "bp-num";
+    num.textContent = t;
+    row.append(num, bpCell(t, "free", rewards.free[t], st, tier, true), bpCell(t, "prem", rewards.prem[t], st, tier, prem));
+    list.append(row);
+  }
+  box.append(list);
+  const n = bpClaimable();
+  button.disabled = false;
+  if (n > 0) {
+    button.textContent = "Tout récupérer (" + n + ")";
+    button.onclick = bpClaimAll;
+  } else if (!prem) {
+    button.textContent = PAYMENTS.battlepass.link || ownerMode ? "Débloquer le Premium : " + PAYMENTS.battlepass.price : "Premium bientôt disponible";
+    button.disabled = !PAYMENTS.battlepass.link;
+    button.onclick = buyBattlePass;
+  } else {
+    button.textContent = tier >= BP_TIERS ? "Pass terminé, bravo ! 🏆" : "Joue pour monter de palier";
+    button.disabled = tier >= BP_TIERS;
+    button.onclick = function () { sfx.ui(); showScreen("intro"); };
+  }
+  hint.textContent = prem
+    ? "Chaque partie donne de l'XP (" + BP_TIER_XP + " XP par palier). Le pass change le 1er du mois."
+    : "Premium : 7 objets exclusifs de la saison, " + fmt(23300) + " ✨ et plein de bonus. Un seul paiement de " + PAYMENTS.battlepass.price + " pour le mois, pas d'abonnement.";
+  updateHub();
+}
+function bpCell(t, track, r, st, tier, open) {
+  const cell = document.createElement("button");
+  cell.className = "bp-cell " + track;
+  if (!r) { cell.classList.add("empty"); cell.disabled = true; return cell; }
+  const v = rewardView(r);
+  const done = st[track].indexOf(t) >= 0;
+  const ready = !done && t <= tier && open;
+  cell.classList.toggle("done", done);
+  cell.classList.toggle("ready", ready);
+  cell.classList.toggle("closed", !open);
+  const ic = document.createElement("span");
+  ic.className = "bp-ic";
+  if (v.swatch) { ic.setAttribute("style", v.swatch); } else { ic.textContent = v.icon; }
+  const tx = document.createElement("span");
+  tx.className = "bp-tx";
+  tx.textContent = v.text + (v.extra ? " " + v.extra : "");
+  const st2 = document.createElement("span");
+  st2.className = "bp-st";
+  st2.textContent = done ? "✓" : !open ? "🔒" : ready ? "Prendre" : "";
+  cell.append(ic, tx, st2);
+  cell.disabled = !ready;
+  cell.setAttribute("aria-label", "Palier " + t + ", " + (track === "free" ? "gratuit" : "Premium") + " : " + v.text + (done ? ", récupéré" : ready ? ", à récupérer" : ""));
+  cell.addEventListener("click", function () {
+    if (bpClaim(t, track)) { celebrateBuy(); checkSucces(); saveBank(); refreshBank(); renderBattlePass(); }
+  });
+  return cell;
+}
+// Les 12 saisons de l'année
+function renderSeasonsYear(box, now) {
+  const intro = document.createElement("p");
+  intro.className = "shop-progress";
+  intro.textContent = "Un pass différent chaque mois, avec ses 9 objets à gagner.";
+  box.append(intro);
+  const grid = document.createElement("div");
+  grid.className = "season-grid";
+  for (let k = 0; k < 12; k++) {
+    const m = ((now.month - 1 + k) % 12) + 1, s = SEASONS[m - 1];
+    const c = document.createElement("div");
+    c.className = "season-card" + (k === 0 ? " now" : "");
+    c.style.background = s.bg;
+    const top = document.createElement("div");
+    top.className = "sc-top";
+    const ic = document.createElement("span");
+    ic.className = "sc-icon";
+    ic.textContent = s.icon;
+    const t = document.createElement("div");
+    const mo = document.createElement("small");
+    mo.textContent = k === 0 ? "En ce moment · " + MONTH_NAMES[m - 1] : MONTH_NAMES[m - 1].charAt(0).toUpperCase() + MONTH_NAMES[m - 1].slice(1) + (k === 1 ? " · le mois prochain" : "");
+    const nm = document.createElement("b");
+    nm.textContent = s.name;
+    t.append(mo, nm);
+    top.append(ic, t);
+    const items = document.createElement("div");
+    items.className = "sc-items";
+    ["carte", "legende", "theme", "tapis", "mascotte", "effet", "titre", "titrefree", "table"].forEach(function (slot) {
+      const rayon = { carte: "cartes", legende: "cartes", theme: "themes", tapis: "tapis", mascotte: "mascottes", effet: "effets", titre: "titres", titrefree: "titres", table: "tables" }[slot];
+      const it = itemById(rayon, seasonItemId(m, slot));
+      const chip = document.createElement("span");
+      chip.className = "sc-chip" + (isOwned(rayon, it) ? " mine" : "");
+      const sw = document.createElement("i");
+      const style = ["cartes", "tapis", "tables"].indexOf(rayon) >= 0 ? swatchStyle(rayon, it).replace(/; (font-size|outline|outline-offset|border-radius): [^;]*/g, "") : "";
+      if (style) { sw.setAttribute("style", style); } else { sw.textContent = it.emoji || it.icon || (it.symbols ? it.symbols[0] : "") || (it.emojis ? it.emojis[0] : ""); }
+      chip.append(sw, document.createTextNode(it.name));
+      chip.title = it.name + (slot === "titrefree" || slot === "table" ? " (gratuit)" : " (Premium)");
+      items.append(chip);
+    });
+    c.append(top, items);
+    grid.append(c);
+  }
+  box.append(grid);
+}
+function buyBattlePass() {
+  if (ownerMode || bpPremium()) { return; }
+  if (!PAYMENTS.battlepass.link) { toast("⏳", "Bientôt disponible", "le Premium du pass arrive très vite"); return; }
+  if (!currentUser) { authMode = "signup"; openAccount("bpass"); return; }
+  openParentGate({ link: PAYMENTS.battlepass.link, label: "le pass de combat " + monthDe(seasonNow().month) + " (Premium) pour " + PAYMENTS.battlepass.price });
+}
+// Le serveur dit quels pass Premium sont payés
+function applyWalletBp(bp) {
+  walletBp = bp && typeof bp === "object" ? bp : {};
+  const st = bpState();
+  if (walletBp[seasonNow().wallet] && !st.premium) {
+    st.premium = true;
+    saveBank();
+    toast("⭐", "Pass Premium débloqué !", "toutes les récompenses Premium sont à toi");
+    if (currentScreen === "bpass") { renderBattlePass(); }
+    updateHub();
+  }
+}
+function updateBpBanner() {
+  const now = seasonNow(), s = now.season, tier = bpTier(), st = bpState();
+  const b = document.querySelector("#bpBanner");
+  b.style.background = s.bg;
+  document.querySelector("#bpbIcon").textContent = s.icon;
+  document.querySelector("#bpbText").textContent = s.name + " · palier " + tier + "/" + BP_TIERS + (bpPremium() ? " · Premium ⭐" : "");
+  document.querySelector("#bpbXp").style.width = (tier >= BP_TIERS ? 100 : Math.round(st.xp % BP_TIER_XP / BP_TIER_XP * 100)) + "%";
+  const n = bpClaimable();
+  const dot = document.querySelector("#bpbDot");
+  dot.hidden = n === 0;
+  dot.textContent = n;
+}
+document.querySelectorAll("#bpTabs button").forEach(function (b) {
+  b.addEventListener("click", function () { bpTab = b.dataset.tab; sfx.ui(); renderBattlePass(); });
+});
+document.querySelector("#bpClose").addEventListener("click", function () { sfx.ui(); showScreen("intro"); });
+document.querySelector("#bpBanner").addEventListener("click", function () { audioReady(); openBattlePass("now"); });
 
 function start() {
   if (!gl) { document.querySelector("#nogl").hidden = false; return; }

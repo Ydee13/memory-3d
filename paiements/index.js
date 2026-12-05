@@ -16,7 +16,8 @@ const db = getFirestore();
 // Le prix payé (en centimes, avant taxes) → ce qu'on donne.
 // Garde exactement les mêmes que PAYMENTS.packs et PAYMENTS.offers dans index.html (et que worker.js).
 const PRODUCTS = {
-  99: { aura: 2500 }, 249: { aura: 7000 }, 499: { aura: 16000 }, 999: { aura: 35000 }, 1999: { aura: 80000 }, 4999: { aura: 220000 },
+  99: { aura: 2500 }, 249: { aura: 7000 }, 499: { aura: 16000 }, 899: { aura: 35000 }, 1999: { aura: 80000 }, 4999: { aura: 220000 },
+  999: { aura: 0, battlepass: true },   // le pass de combat Premium du mois en cours
   199: { aura: 6000, offer: "depart" }, 299: { aura: 3000, offer: "licornes" }, 349: { aura: 4000, offer: "pirates" },
   599: { aura: 20000, offer: "champion" }, 799: { aura: 25000, offer: "royal" }, 1499: { aura: 60000, offer: "ultime" },
 };
@@ -70,8 +71,8 @@ functions.http("stripeWebhook", async function (req, res) {
     return;
   }
   const product = PRODUCTS[session.amount_subtotal];
-  const aura = product && product.aura;
-  if (!uid || !aura) {
+  const aura = product ? product.aura : 0;
+  if (!uid || !product) {
     console.error("Paiement sans joueur ou pack inconnu", session.id, session.amount_subtotal);
     res.json({ inconnu: true });
     return;
@@ -89,6 +90,11 @@ functions.http("stripeWebhook", async function (req, res) {
     });
     const gift = { bought: FieldValue.increment(aura), purchases: FieldValue.increment(1), updated: FieldValue.serverTimestamp() };
     if (product.offer) { gift.offers = { [product.offer]: FieldValue.increment(1) }; }
+    if (product.battlepass) {
+      const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit" }).formatToParts(new Date((session.created || Date.now() / 1000) * 1000));
+      const get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+      gift.bp = { ["s" + get("year") + "_" + get("month")]: true };
+    }
     tx.set(wallet, gift, { merge: true });
   });
   res.json({ ok: true });
